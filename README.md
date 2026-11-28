@@ -24,6 +24,7 @@ Adres (Pages açıldıktan sonra): https://tecviddedektif.github.io/Ahi_Evran_Ha
 - **Mini quiz:** her quizin 10 soruluk havuzu var, her açılışta 6'sı karışık gelir; her soruda 4 seçenek. Cevaplanan soruya "Geri" ile dönülür: verilen cevap ve açıklama görünür ama değiştirilemez. Sonuç ekranında "Cevaplara bak".
 - **Ezber karnem** (`#/ezber`): yıllık Kur'an planındaki bütün ezberler (dualar, sûreler, âyetler; `ezber/plan.js`). Ana sayfada "Mijn ezberkaart · Ezber karnem" şeridi. Her kutu bir ezber: gri (henüz değil), sarı yıldız ("Ezberledim", çocuk kendisi işaretler, cihazda kalır), yeşil (hoca derste dinledi). Kutuya dokununca o ezberin sayfası açılır (`#/ezber/fatiha`): metin ve Hüsarî sesi (sitede varsa), ezber yardımcısı, "Ezberledim", "Namazda okudum". Giriş yapan çocuk sınıf hedefini ve kendi yeşil kutularını görür, "Ezber belgem"i yazdırabilir.
   - **Ezber yardımcısı:** her ezber bölümünde (hafta sayfası, ödev, ezber sayfası) dört düğme: Hepsi, Bir atlayarak, İlk harfler, Hepsi gizli. Gizli kelimeye dokununca görünür.
+  - **Tekrar düğmesi:** her âyetin "Dinle" düğmesinin yanında. Basınca âyet durmadan baştan çalar (aralarda 1,2 saniye, `TEKRAR_ARA`), düğmede kaç kez çaldığı yazar ("3×"). Düğmeye yine dokununca, başka bir ses başlayınca ya da sayfa değişince durur.
   - **Haftanın tekrarı:** açık en yeni haftadan önceki, metni sitede olan bir ezber; takvim haftasına göre değişir, o hafta herkes aynısını görür. "Tekrar ettim" bu cihazda saklanır, rozet verir.
   - **Hoca onayı:** "Sınıfım"da bir çocuğun adına dokun, "Ezber karnesi" kutularından derste dinlediğine dokun (bir daha dokununca kalkar). Haftalık görünümdeki "Ezber" düğmesi de aynı yere yazar. Her onay 50 puan: sitedeki bir haftanın ezberiyse o haftaya, değilse (önceki dualar ve sûreler) sadece "Genel"e.
   - **Sınıf hedefi:** bütün çocukların hoca onaylı ezberlerinin toplamı; hedef sayısı `ezber/plan.js` içinde (`hedef: 100`).
@@ -108,7 +109,7 @@ Kurulum ya da derleme yok. `index.html` dosyasını tarayıcıda açmak yeter.
 - **Harekeler** (`#/elifba/hareke`): üstün, esre, ötre; harf seçilince örnekleri değişir; "Hangi hareke?" oyunu.
 - **Elif-Ba karnesi:** harf hem yazılınca (en az 2 yıldız) hem 2 kez doğru tanınınca yeşil olur. İlerleme sadece cihazda (`dersler-elifba`).
 - **Rozetler** ("Elif-Ba" grubu): İlk harfim, On harf, İyi kulak, Harekeler, Elif-Ba tamam.
-- **Ses:** Hocanın kaydı varsa o çalar: `ses/harf/<id>.mp3` dosyasını ekle, `elifba/harfler.js` içindeki `kayit` listesine harfin `id`'sini yaz. Kayıt yoksa cihazın Arapça sesi okur; cihazda Arapça ses yoksa harfin adı yazılır ("hocan okusun"). Kayıt için en kolayı: harflerin adlarını sırayla, aralarında bir saniye durarak tek bir ses kaydında okumak; kayıt araçlarla parçalara bölünür.
+- **Ses:** Harfe dokununca, başlıktaki harfe dokununca ve harfi çizip "Bitti" deyince (yıldız alırsa) harfin adı söylenir; çizimden sonra ad büyük yazıyla da çıkar. Sesler `ses/harf/<id>.mp3`, Türkçe Elif-Ba okunuşuyla ("Elif, Be, Te, Se, Cim … Lamelif, Ye"). Bilgisayar sesiyle üretildi: [Piper](https://github.com/OHF-Voice/piper1-gpl) ses motoru, Türkçe "fahrettin" sesi (veri seti CC0, serbest kullanım). Üretme aracı `araclar/ses/harf_ses.py` (tek heceli adlar tek başına kesik çıktığı için "Harfin adı: Be." cümlesi söyletilip son kelime kesilir). Bir hoca kendi sesiyle okursa aynı adla dosyanın üstüne koymak yeter. Dosyası olmayan harfte (`elifba/harfler.js` içindeki `kayit` listesinde yoksa) cihazın Arapça sesi okur; o da yoksa harfin adı yazılır.
 - Harfler ve adları `elifba/harfler.js` içinde.
 
 ## Hocalar için
@@ -163,7 +164,7 @@ Konu renkleri (`renk`): `ibadet` yeşil, `siyer` turuncu, `kuran` mavi, `ezber` 
 | `hikaye` | Hepsi birden görünen adım adım anlatım | `baslik`, `adimlar`, `anlam` (`baslik`, `eslesmeler`) |
 | `kartlar` | Dokununca dönen soru-cevap kartları | `kartlar` (`on`, `arka`) |
 | `quiz` | Çoktan seçmeli sorular, yıldız verir; her seferinde havuzdan `goster` kadar (varsayılan 6) | `sorular` (`soru`, `secenekler`, `dogru`, isteğe bağlı `aciklama` ve `ar`: soruda gösterilecek Arapça âyet ya da kelime; seçenek de `{ ar: '...' }` olabilir) |
-| `ezber` | Âyetler (her birinde "Dinle") ve "doğru sıraya diz" oyunu, yıldız verir | `ayetler` (`ar`, `ses`: `ses/ayet/` içindeki dosya, ör. `'112-1'`, `okunus` (gösterilmez), `nl`, `tr`) |
+| `ezber` | Âyetler (her birinde "Dinle" ve "Tekrar") ve "doğru sıraya diz" oyunu, yıldız verir | `ayetler` (`ar`, `ses`: `ses/ayet/` içindeki dosya, ör. `'112-1'`, `okunus` (gösterilmez), `nl`, `tr`) |
 | `sirala` | Adımları doğru sıraya dizme oyunu (abdest, namaz), yıldız verir | `baslik`, isteğe bağlı `aciklama`, `adimlar` (`simge`, `nl`, `tr`; doğru sırayla) |
 | `medd` | "Hangi med?" oyunu, yıldız verir | `secenekler`, `kelimeler` (`tur`, `yazi`, `okunus`, `nl`, `tr`, `kaynak`), isteğe bağlı `adet`: her türden eşit sayıda seçilecek kelime sayısı |
 | `baglanti` | Başka bir sayfaya düğme; `#/` ile başlayan adres site içinde açılır | `metin`, `dugme`, `adres` |

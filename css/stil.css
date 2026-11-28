@@ -674,6 +674,14 @@ p.soru-ar, .soru p.soru-ar { font-family:var(--f-ar); font-weight:400; font-size
 .odev-parca > p { margin:0 0 10px; max-width:62ch }
 .odev-parca > p .tr { display:block; font-size:15px }
 .ayetler .ayet-dinle { margin:2px 0 6px }
+/* Âyetin Dinle + Tekrar düğmeleri yan yana; tekrar açıkken düğme dolu, kaç kez çaldığı yanında */
+.ayet-ses { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:2px 0 6px }
+.ayet-ses .dinle { margin:0 }
+.tekrarla svg { width:20px; height:20px }
+.tekrarla.caliyor svg { animation:tekrar-don 2.4s linear infinite }
+.tekrarla .kac { font-weight:800; font-size:14px; background:var(--zemin); color:var(--kuran); border-radius:999px; padding:1px 8px; min-width:2.4em; text-align:center }
+.tekrarla .kac:empty { display:none }
+@keyframes tekrar-don { to { transform:rotate(360deg) } }
 .dugme.secim { margin-top:14px }
 .dugme.secim[aria-pressed="true"] { background:var(--ok); border-color:var(--ok); color:var(--zemin) }
 .avci { display:grid; gap:8px; border-top:1px solid var(--cizgi); padding-top:14px; margin-top:14px }
@@ -925,6 +933,13 @@ button.ek-ic:disabled { opacity:.6 }
 .bicimler small .tr { display:block; color:var(--tr); font-weight:600 }
 .panel-dugmeler { margin:0 }
 .yaz-sayfa h1 .ar { font-size:1.3em; color:#e8590c; margin-right:6px }
+.yaz-baslik { font:inherit; color:inherit; background:none; border:0; padding:0 4px; border-radius:12px; cursor:pointer; text-align:inherit }
+.yaz-baslik:focus-visible { outline:3px solid #e8590c; outline-offset:2px }
+.yaz-hoparlor { font-size:.55em; vertical-align:.25em }
+/* Çizim bitince harfin adı büyük çıkar (ses de o anda gelir) */
+.yaz-ad { display:block; font-family:var(--f-bas); font-weight:800; font-size:clamp(30px,8vw,44px); line-height:1.25; color:#e8590c; animation:harf-cik .45s cubic-bezier(.2,1.4,.4,1) }
+.yaz-ad .ar { font-size:1.15em; margin-right:.2em }
+@keyframes harf-cik { from { opacity:0; transform:scale(.6) } }
 .yaz-alan { position:relative; width:100%; max-width:440px; margin:6px auto 10px; background:var(--kart); border:2px solid var(--cizgi); border-radius:18px; overflow:hidden }
 .yaz-alan canvas { position:absolute; top:0; left:50%; transform:translateX(-50%) }
 .yaz-cizim { cursor:crosshair }
