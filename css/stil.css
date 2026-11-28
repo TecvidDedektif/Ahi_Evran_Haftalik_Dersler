@@ -878,13 +878,92 @@ button.ek-ic:disabled { opacity:.6 }
 }
 
 /* ---------- Yaş grupları ---------- */
-.grup-sec { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:22px 0 16px }
+.grup-sec { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:8px; margin:22px 0 16px }
 .grup-d { font:inherit; color:var(--metin); background:var(--kart); border:2px solid var(--cizgi); border-radius:14px; padding:10px 6px; cursor:pointer; text-align:center; line-height:1.15 }
 .grup-yas { display:block; font-family:var(--f-bas); font-weight:800; font-size:clamp(16px,4.4vw,20px) }
 .grup-d small { display:block; font-weight:600; font-size:13px; color:var(--tr); margin-top:2px }
-.grup-d.g-7-9 { --g:#e8590c } .grup-d.g-10-12 { --g:#0d9488 } .grup-d.g-13-15 { --g:#2563eb }
+.grup-d.g-7-9 { --g:#e8590c } .grup-d.g-10-12 { --g:#0d9488 } .grup-d.g-13-15, .grup-d.g-10-15 { --g:#2563eb }
 .grup-d[aria-pressed="true"] { background:var(--g); border-color:var(--g); color:#fff }
 .grup-d[aria-pressed="true"] small { color:#fff; opacity:.9 }
 .grup-d:focus-visible { outline:3px solid var(--g); outline-offset:2px }
 .grup-bos { background:var(--kart); border:1px dashed var(--cizgi); border-radius:14px; padding:14px 16px; line-height:1.45 }
 .grup-bos .tr { display:block; color:var(--tr); margin-top:4px }
+
+/* ---------- Elif-Ba ---------- */
+.elifba-serit { background:#e8590c; color:#fff }
+.elifba-serit small.tr { color:#fff; opacity:.9 }
+.elifba-serit-harf { font-family:var(--f-ar); font-size:30px; line-height:1; margin-left:auto; padding:0 10px; opacity:.9 }
+.elifba h1, .yaz-sayfa h1, .hareke-sayfa h1, .dinle-oyun h1, .rehber h1 { font-family:var(--f-bas); font-weight:800; font-size:clamp(26px,5vw,34px); line-height:1.15; margin:0 0 6px }
+.elifba h1 .tr, .hareke-sayfa h1 .tr, .dinle-oyun h1 .tr, .rehber h1 .tr { display:block; font-weight:600; font-size:.6em; color:var(--tr); margin-top:2px }
+.eb-etkinlik { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:0 0 16px }
+.eb-kart { display:flex; flex-direction:column; align-items:center; text-align:center; gap:2px; background:var(--kart); border:2px solid var(--renk); border-radius:16px; padding:12px 6px; text-decoration:none; color:var(--metin); line-height:1.15 }
+.eb-kart b { font-weight:800; font-size:15px }
+.eb-kart small { font-size:13px; color:var(--tr); font-weight:600 }
+.eb-simge { font-size:28px; line-height:1.2; font-family:var(--f-ar) }
+.harf-tablo { list-style:none; margin:0 0 14px; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(74px, 1fr)); gap:8px }
+.harf-d { position:relative; width:100%; min-height:104px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; background:var(--kart); color:var(--metin); border:2px solid var(--cizgi); border-radius:16px; cursor:pointer; font:inherit; padding:4px }
+.harf-ar { font-size:36px; line-height:2.1; font-weight:700; margin-top:-14px }
+.harf-ad { font-size:13px; font-weight:700; color:var(--soluk); margin-top:0 }
+.harf-isaret { position:absolute; top:5px; left:6px; width:20px; height:20px; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:900; color:#fff }
+.harf-k.d-tam .harf-d { border-color:var(--ok); background:var(--okbg) }
+.harf-k.d-tam .harf-isaret { background:var(--ok) }
+.harf-k.d-ben .harf-d { border-color:var(--yildiz) }
+.harf-k.d-ben .harf-isaret { background:var(--yildiz); color:#3a2a00 }
+.harf-d.secili { box-shadow:0 0 0 3px #e8590c }
+.harf-d:active { transform:scale(.96) }
+.karne-lejant .d-tam .ek-simge { background:var(--ok); border-color:var(--ok) }
+.harf-panel { position:fixed; left:0; right:0; bottom:0; z-index:30; background:var(--kart); border-top:2px solid #e8590c; border-radius:20px 20px 0 0; box-shadow:0 -10px 30px rgba(0,0,0,.18); padding:14px 18px calc(16px + env(safe-area-inset-bottom)); max-width:720px; margin:0 auto }
+.panel-kapat { position:absolute; top:8px; right:12px; width:40px; height:40px; border-radius:50%; border:1px solid var(--cizgi); background:var(--zemin); color:var(--metin); font-size:24px; line-height:1; cursor:pointer }
+.panel-bas { display:flex; align-items:center; gap:16px; margin-right:48px }
+.panel-harf { font-size:76px; line-height:1.7; font-weight:700; color:#e8590c; margin:-14px 0 -10px }
+.panel-ad b { display:block; font-family:var(--f-bas); font-weight:800; font-size:30px }
+.panel-ad small { display:block; color:var(--soluk); font-size:13px }
+.bicimler { list-style:none; margin:8px 0 10px; padding:0; display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; direction:rtl }
+.bicimler li { display:flex; flex-direction:column; align-items:center; background:var(--zemin); border-radius:12px; padding:6px 2px; direction:ltr }
+.bicimler .ar { font-size:34px; line-height:1.9 }
+.bicimler small { font-size:12px; font-weight:700; text-align:center; line-height:1.15 }
+.bicimler small .tr { display:block; color:var(--tr); font-weight:600 }
+.panel-dugmeler { margin:0 }
+.yaz-sayfa h1 .ar { font-size:1.3em; color:#e8590c; margin-right:6px }
+.yaz-alan { position:relative; width:100%; max-width:440px; margin:6px auto 10px; background:var(--kart); border:2px solid var(--cizgi); border-radius:18px; overflow:hidden }
+.yaz-alan canvas { position:absolute; top:0; left:50%; transform:translateX(-50%) }
+.yaz-cizim { cursor:crosshair }
+.yaz-dugmeler, .yaz-gec { text-align:center }
+.yaz-gec .dugme { margin:0 4px }
+.yaz-sonuc { text-align:center; font-weight:700; min-height:1.5em }
+.yaz-sonuc .tr { display:block; font-weight:600; color:var(--tr) }
+.dinle-oyun { text-align:center }
+.dinle-secenek { list-style:none; margin:16px 0 8px; padding:0; display:grid; grid-template-columns:repeat(3, 1fr); gap:10px }
+.dinle-d { width:100%; aspect-ratio:1; border:3px solid var(--cizgi); border-radius:20px; background:var(--kart); color:var(--metin); cursor:pointer; font:inherit }
+.dinle-d .ar { font-size:clamp(46px,13vw,72px); line-height:1.6; font-weight:700 }
+.dinle-d.dogru { border-color:var(--ok); background:var(--okbg) }
+.dinle-d.yanlis { border-color:var(--no); background:var(--nobg); opacity:.55 }
+.hedef-ad { color:#e8590c }
+.dinle-sonuc { font-size:20px; min-height:1.5em }
+.hareke-harfler { display:flex; gap:6px; overflow-x:auto; padding:4px 2px 10px; margin-bottom:6px }
+.hareke-harf { flex:none; width:52px; height:52px; border-radius:12px; border:2px solid var(--cizgi); background:var(--kart); color:var(--metin); cursor:pointer; font:inherit }
+.hareke-harf .ar { font-size:26px; line-height:1.6 }
+.hareke-harf[aria-pressed="true"] { border-color:#e8590c; background:#e8590c; color:#fff }
+.hareke-kartlar { list-style:none; margin:0 0 16px; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px }
+.hareke-kartlar li { background:var(--kart); border:1px solid var(--cizgi); border-radius:16px; padding:10px 14px; text-align:center }
+.hece { display:block; font-size:60px; line-height:1.7; color:#e8590c; font-weight:700 }
+.hece.buyuk { font-size:96px; margin:4px 0 }
+.hareke-kartlar b { font-family:var(--f-bas); font-weight:800; font-size:20px }
+.hareke-kartlar p { margin:4px 0 0; font-size:14px }
+.hareke-kartlar p .tr { display:block; color:var(--tr) }
+.hareke-oyun { text-align:center }
+.ho-secenek .dugme { margin:4px }
+.ho-d.dogru { background:var(--ok); border-color:var(--ok); color:#fff }
+.ho-d.yanlis { opacity:.45 }
+.hoca-link { text-align:center; margin:26px 0 8px }
+.hoca-link a { color:var(--soluk); font-weight:700 }
+.hoca-link small { display:block; font-weight:600 }
+
+/* ---------- Hocalar için ---------- */
+.rehber-liste { list-style:none; margin:0; padding:0 }
+.rehber-liste li { display:flex; gap:14px; background:var(--kart); border:1px solid var(--cizgi); border-radius:16px; padding:14px 16px; margin-bottom:10px }
+.rehber-simge { font-size:28px; line-height:1.2 }
+.rehber-liste h2 { font-family:var(--f-bas); font-weight:800; font-size:20px; margin:0 0 4px }
+.rehber-liste p { margin:0 0 4px; line-height:1.5 }
+.rehber-liste p.tr { color:var(--tr); font-size:14px }
+@media (max-width:420px) { .eb-etkinlik { grid-template-columns:1fr; } .eb-kart { flex-direction:row; justify-content:flex-start; gap:10px; text-align:left } .eb-kart small { margin-left:auto } }

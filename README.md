@@ -91,11 +91,29 @@ js/tablo.js           ortak puan tablosu ve canlı yarış (Firebase)
 js/ses.js             oyun sesleri
 tecvid/kurallar.js    tecvid bölümünün bütün içeriği
 ezber/plan.js         yıllık ezber planı (ezber karnesi), Fâtiha, Nâs ve Felak'ın metni
+elifba/harfler.js     Elif-Ba harfleri, adları, hoca kayıtlarının listesi
 firestore.rules       puan tablosu ve canlı yarışın güvenlik kuralları
 ikon.svg              sekme simgesi
 ```
 
 Kurulum ya da derleme yok. `index.html` dosyasını tarayıcıda açmak yeter.
+
+## Elif-Ba
+
+`#/elifba`: Elif-Ba'daki çocuklar için, haftalara bağlı değil. Ana sayfada turuncu "Elif-Ba" şeridi.
+
+- **Harf tablosu:** 29 harf (lamelif dahil), sağdan sola. Dokununca adını söyler ve altta bir pencere açılır: harfin dört yazılışı (tek başına, başta, ortada, sonda), "Dinle", "Yaz".
+- **Parmakla yaz** (`#/elifba/yaz/cim`): harfin silik hâlinin üstünden parmakla geçilir; "Bitti" deyince harfin ne kadarının kaplandığı ve çizginin harfin dışına ne kadar taştığı ölçülür, 0–3 yıldız.
+- **Dinle ve bul** (`#/elifba/dinle`): 10 tur; harfin adı söylenir, 3 harften doğrusu seçilir (biri benzer şekilli harf).
+- **Harekeler** (`#/elifba/hareke`): üstün, esre, ötre; harf seçilince örnekleri değişir; "Hangi hareke?" oyunu.
+- **Elif-Ba karnesi:** harf hem yazılınca (en az 2 yıldız) hem 2 kez doğru tanınınca yeşil olur. İlerleme sadece cihazda (`dersler-elifba`).
+- **Rozetler** ("Elif-Ba" grubu): İlk harfim, On harf, İyi kulak, Harekeler, Elif-Ba tamam.
+- **Ses:** Hocanın kaydı varsa o çalar: `ses/harf/<id>.mp3` dosyasını ekle, `elifba/harfler.js` içindeki `kayit` listesine harfin `id`'sini yaz. Kayıt yoksa cihazın Arapça sesi okur; cihazda Arapça ses yoksa harfin adı yazılır ("hocan okusun"). Kayıt için en kolayı: harflerin adlarını sırayla, aralarında bir saniye durarak tek bir ses kaydında okumak; kayıt araçlarla parçalara bölünür.
+- Harfler ve adları `elifba/harfler.js` içinde.
+
+## Hocalar için
+
+`#/hocalar`: ana sayfanın en altındaki "Voor leraren · Hocalar için" bağlantısı. Siteyi derste kullanmanın kısa rehberi. Hoca kodu bu sayfada yazmaz; hocalar Mecit hocadan ister.
 
 ## Ezber planı
 
@@ -115,16 +133,17 @@ Firestore kuralları ezber karnesi için `ezberler` koleksiyonunu da içerir. Ku
 
 ## Yaş grupları
 
-Ana sayfada üç grup var, Hollanda Diyanet Vakfı eğitim portalındaki gibi: **7–9**, **10–12**, **13–15 yaş**. Çocuk grubunu bir kez seçer, cihaz hatırlar (`dersler-grup`); ana sayfada, sınıf tablosunda, canlı yarışta ve ödevin teslim gününde o grubun haftaları kullanılır. İlk açılışta 13–15 seçilidir.
+Ana sayfada iki grup var: **7–9 yaş** ve **10–15 yaş**. Çocuk grubunu bir kez seçer, cihaz hatırlar (`dersler-grup`); ana sayfada, sınıf tablosunda, canlı yarışta ve ödevin teslim gününde o grubun haftaları kullanılır. İlk açılışta 10–15 seçilidir.
 
+- 10–15, Hollanda Diyanet Vakfı'nın 13–15 yaş planını izler. 10–12'nin Temel Dinî Bilgiler planı 15. haftaya kadar 13–15'le aynı; 16. haftadan sonra ("Günlük hayatımızda dinimin yeri") gerekirse ayrıca eklenir.
 - Gruplar ve haftaları `haftalar/liste.js` içinde (`DERS.gruplar([...])`).
-- 13–15'in hafta dosyaları eskisi gibi `hafta-12.js`; küçüklerinki grubun adıyla başlar: `7-9-hafta-12.js` (`id: '7-9-hafta-12'`), `10-12-hafta-12.js`.
-- Temel Dinî Bilgiler ve Peygamberimizin Hayatı her grubun kendi yıllık planından gelir. **Kur'an-ı Kerim planı 7–15 yaş için ortak**: küçüklerin haftası Kur'an ve ezber konularını 13–15'in aynı haftasından alır:
+- 10–15'in hafta dosyaları `hafta-12.js`; 7–9'unkiler `7-9-hafta-12.js` (`id: '7-9-hafta-12'`).
+- Temel Dinî Bilgiler ve Peygamberimizin Hayatı her grubun kendi yıllık planından gelir. **Kur'an-ı Kerim planı 7–15 yaş için ortak**: 7–9'un haftası Kur'an ve ezber konularını 10–15'in aynı haftasından alır:
   ```js
   ortak: { hafta: 'hafta-12', konular: ['kuran', 'ezber'] },
   ```
   Bu konular iki grupta aynıdır; yıldızlar ve ödev her grubun haftasında ayrı tutulur.
-- Küçükler için: kısa cümleler, 3 seçenekli sorular, mini quizde 5 soru (`goster: 5`), Zor yarış yok, ödevde tecvid avı yok.
+- 7–9 için: kısa cümleler, 3 seçenekli sorular, mini quizde 5 soru (`goster: 5`), Zor yarış yok, ödevde tecvid avı yok.
 - Bir grubun henüz haftası yoksa ana sayfada "yakında" yazar; Kur'an, ezber karnesi ve tecvid yine kullanılır.
 
 Açık olan en yeni hafta ana sayfada "Bu hafta" etiketiyle görünür; henüz açılmamış haftalar onun üstünde kilitli durur.
