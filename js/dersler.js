@@ -47,6 +47,7 @@
      dersler-rozet    rozetler ve onlar için sayılanlar (okunan hikâyeler, yarışlar, haftalar)
      dersler-odev     ödevler: ezberledim, bulunan tecvid kelimeleri, test puanı, namaz çizelgesi, görevler
      dersler-gonderildi  sınıf tablosuna en son gönderilen yıldız, ödev ve rozet sayıları (tekrar göndermemek için)
+     dersler-grup     seçilen yaş grubu (7-9, 10-12, 13-15)
      dersler-ezber    ezber karnesi: "Ezberledim", "Namazda okudum", haftanın tekrarı, son görülen hoca onayları
    ============================================================ */
 
@@ -55,6 +56,12 @@ window.DERS = {
   sira: [],
   haftaEkle: function (h) { this.haftalar[h.id] = h; },
   liste: function (l) { this.sira = l; },
+  // Yaş grupları (haftalar/liste.js): her grubun kendi haftaları; sira bütün grupların haftaları
+  grup: [],
+  gruplar: function (l) {
+    var self = this; this.grup = l; this.sira = [];
+    l.forEach(function (g) { (g.haftalar || []).forEach(function (id) { self.sira.push(id); }); });
+  },
   tecvid: null,
   tecvidEkle: function (t) { this.tecvid = t; },
   ezberPlan: null,
@@ -1359,7 +1366,8 @@ window.DERS = {
     }
 
     function varsayilanHafta() {
-      var l = D.sira.filter(function (id) { return D.haftalar[id]; });
+      var l = grupHaftalari();
+      if (!l.length) l = D.sira.filter(function (id) { return D.haftalar[id]; });
       for (var i = 0; i < l.length; i++) if (kilitBekliyor(D.haftalar[l[i]])) return l[i];     // bugünün dersi: henüz açılmamış ilk hafta
       return l[l.length - 1];
     }
@@ -1381,7 +1389,10 @@ window.DERS = {
           (yarim ? '<section class="blok yarim"><p><b>Er is nog een wedstrijd bezig (code ' + esc(yarim.pin) + ').</b> <span class="tr" lang="tr">Yarım kalan bir yarış var (kod ' + esc(yarim.pin) + ').</span></p>' +
             '<button type="button" class="dugme ana devam">Verder spelen<small>Devam et</small></button></section>' : '') +
           '<section class="blok"><h3>Week<small class="tr" lang="tr">Hafta</small></h3>' +
-          dugmeler('hafta', D.sira.slice().reverse().filter(function (id) { return D.haftalar[id]; }).map(function (id) { var x = D.haftalar[id]; return { v: id, nl: 'Week ' + esc(x.no), tr: esc(x.no) + '. hafta' }; })) +
+          dugmeler('hafta', (grupHaftalari().length ? grupHaftalari() : D.sira.filter(function (id) { return D.haftalar[id]; })).slice().reverse().map(function (id) {
+            var x = D.haftalar[id], g = grupAdi(x);
+            return { v: id, nl: 'Week ' + esc(x.no) + (g ? ' · ' + esc(g.ad.nl) : ''), tr: esc(x.no) + '. hafta' + (g ? ' · ' + esc(g.ad.tr) : '') };
+          })) +
           '<h3>Vragen<small class="tr" lang="tr">Sorular</small></h3>' +
           dugmeler('zor', [{ v: false, nl: 'Normaal', tr: 'Normal' }, { v: true, nl: 'Moeilijk', tr: 'Zor', kapali: !(h.zor || []).length }]) +
           '<h3>Aantal vragen<small class="tr" lang="tr">Kaç soru</small></h3>' +
@@ -2039,7 +2050,7 @@ window.DERS = {
     }).length;
   }
   function odevTeslim(h) {                    // bir sonraki dersin günü
-    var s = D.haftalar[D.sira[D.sira.indexOf(h.id) + 1]];
+    var l = grupBul(h.grup) ? grupBul(h.grup).haftalar : D.sira, s = D.haftalar[l[l.indexOf(h.id) + 1]];
     var t = s && s.acilis ? acilisi(s) : (acilisi(h) ? acilisi(h) + 7 * 864e5 : 0);
     if (!t) return null;
     var g = { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Amsterdam' };
@@ -2213,7 +2224,7 @@ window.DERS = {
   var PUAN = { yildiz: 10, avci: 10, test: 5, zor: 5, ezber: 50, rozet: 20 };
   var sinifBen = null;                 // { uid, ad } ya da { uid, yok: true } (hoca ya da listede olmayan)
   var gonderZamani = null;
-  function tabloHaftalari() { return D.sira.map(function (id) { return D.haftalar[id]; }).filter(function (h) { return h && !kilitBekliyor(h); }); }
+  function tabloHaftalari() { return grupHaftalari().map(function (id) { return D.haftalar[id]; }).filter(function (h) { return h && !kilitBekliyor(h); }); }
   function yerelIlerleme(h) {
     var k = odevler[h.id] || {};
     return { yildiz: haftaYildizi(h).kazanilan, avci: (k.tecvid || []).filter(Boolean).length, test: k.test || 0 };
@@ -2529,7 +2540,9 @@ window.DERS = {
   function planListe() { return (D.ezberPlan && D.ezberPlan.liste) || []; }
   function planOge(id) { return planListe().filter(function (x) { return x.id === id; })[0] || null; }
   function noHaftasi(no) {
-    for (var i = 0; i < D.sira.length; i++) { var h = D.haftalar[D.sira[i]]; if (h && Number(h.no) === Number(no)) return h; }
+    var l = grupHaftalari().concat(D.sira);
+    for (var i = 0; i < l.length; i++) { var h = D.haftalar[l[i]]; if (h && Number(h.no) === Number(no) && ezberBlogu(h)) return h; }
+    for (i = 0; i < l.length; i++) { h = D.haftalar[l[i]]; if (h && Number(h.no) === Number(no)) return h; }
     return null;
   }
   function planHaftasi(x) { var h = x && noHaftasi(x.hafta); return h && ezberBlogu(h) ? h : null; }   // ezberi sitede olan hafta
@@ -2826,12 +2839,32 @@ window.DERS = {
     '<path fill="currentColor" d="M9 38v-9.5a10.5 10.5 0 0 1 21 0V38zM33 38V17l2.5-5 2.5 5v21zM6 38h36v2.5H6z"/>' +
     '<path class="hilal" d="M21.4 6.6a4.6 4.6 0 1 0 3.4 7.4 3.7 3.7 0 0 1-3.4-7.4z"/></svg>';
 
+  // ---------- Yaş grupları ----------
+  function grupListe() { return D.grup && D.grup.length ? D.grup : [{ id: 'hepsi', ad: { nl: '', tr: '' }, haftalar: D.sira }]; }
+  function grupBul(id) { return grupListe().filter(function (g) { return g.id === id; })[0] || null; }
+  function grupSecili() {
+    var g = grupBul(oku('dersler-grup', ''));
+    if (g) return g;
+    var l = grupListe(); return grupBul('13-15') || l[l.length - 1];
+  }
+  function grupHaftalari(g) { return ((g || grupSecili()).haftalar || []).filter(function (id) { return D.haftalar[id]; }); }
+  function grupAdi(h) { var g = h && grupBul(h.grup); return g && D.grup.length > 1 ? g : null; }
+  function grupSecici() {
+    if (!D.grup || D.grup.length < 2) return '';
+    var s = grupSecili();
+    return '<div class="grup-sec" role="group" aria-label="Leeftijd · Yaş grubu">' + D.grup.map(function (g) {
+      return '<button type="button" class="grup-d g-' + esc(g.id) + '" data-g="' + esc(g.id) + '" aria-pressed="' + (g === s) + '">' +
+        '<span class="grup-yas">' + esc(g.ad.nl) + '</span><small lang="tr">' + esc(g.ad.tr) + '</small></button>';
+    }).join('') + '</div>';
+  }
+
   function anaSayfa() {
     document.title = 'Ahi Evran Camii · Haftalık Dersler';
     ust.className = 'ust bant';
     ust.innerHTML = '<div class="kap"><a class="marka" href="#/">' + AMBLEM + '<span>Ahi Evran Camii<small>Weekendles<span class="tr" lang="tr"> · Hafta sonu dersleri</span></small></span></a></div>';
     var ilk = true;                   // "Bu hafta" rozeti açık olan en yeni haftaya
-    var kartlar = D.sira.slice().reverse().map(function (id) {
+    var grup = grupSecili(), gl = grupHaftalari(grup);
+    var kartlar = gl.slice().reverse().map(function (id) {
       var h = D.haftalar[id];
       if (!h) return '';
       if (kilitli(h)) return kilitKarti(h);
@@ -2853,7 +2886,12 @@ window.DERS = {
       '<a class="yaris-serit canli-serit" href="#/canli"><span>Live wedstrijd in de les<small class="tr" lang="tr">Derste canlı yarış</small></span><span class="ok" aria-hidden="true">›</span></a>' +
       (D.tecvid ? '<a class="yaris-serit tecvid-serit" href="#/tecvid"><span>Tecvid: alle regels op één plek<small class="tr" lang="tr">Tecvid: bütün kurallar tek yerde</small></span><span class="ok" aria-hidden="true">›</span></a>' : '') +
       rozetSeridi() + ezberSeridi() + sinifSeridi() +
-      kartlar + '</div>';
+      grupSecici() +
+      (kartlar || '<p class="grup-bos">De lessen voor ' + esc(grup.ad.nl) + ' komen binnenkort. De Koran, de ezberkaart en de tecvid kun je al gebruiken.' +
+        '<span class="tr" lang="tr">' + esc(grup.ad.tr) + ' dersleri yakında geliyor. Kur’an, ezber karnesi ve tecvid şimdiden kullanılabilir.</span></p>') + '</div>';
+    govde.querySelectorAll('.grup-d').forEach(function (b) {
+      b.addEventListener('click', function () { yaz('dersler-grup', b.dataset.g); anaSayfa(); });
+    });
   }
 
   function haftaSayfasi(h, konuId) {
@@ -2862,7 +2900,7 @@ window.DERS = {
     document.title = 'Week ' + h.no + ' · Ahi Evran Camii';
     ust.className = 'ust';
     ust.innerHTML = '<div class="kap"><a class="geri" href="#/">‹ Alle weken<small class="tr" lang="tr">Tüm haftalar</small></a>' +
-      '<span class="marka kucuk">Week ' + esc(h.no) + '<small class="tr" lang="tr">' + esc(h.no) + '. hafta</small></span></div>';
+      '<span class="marka kucuk">Week ' + esc(h.no) + (grupAdi(h) ? ' · ' + esc(grupAdi(h).ad.nl) : '') + '<small class="tr" lang="tr">' + esc(h.no) + '. hafta' + (grupAdi(h) ? ' · ' + esc(grupAdi(h).ad.tr) : '') + '</small></span></div>';
     var sekmeler = h.konular.map(function (k) {
       return '<a class="sekme renk-' + esc(k.renk) + '" href="#/' + esc(h.id) + '/' + esc(k.id) + '"' + (k === konu ? ' aria-current="page"' : '') + '>' +
         nl(k.kisa) + '<small lang="tr">' + tr(k.kisa) + '</small></a>';
@@ -3025,9 +3063,20 @@ window.DERS = {
         document.head.appendChild(s);
       });
     })).then(function () {
+      grupListe().forEach(function (g) { (g.haftalar || []).forEach(function (id) { if (D.haftalar[id]) D.haftalar[id].grup = g.id; }); });
       D.sira.forEach(function (id) {
         var h = D.haftalar[id];
         if (h && h.acilis && isNaN(acilisi(h))) hatalar.push('haftalar/' + id + '.js: acilis yanlış yazılmış, örnek: 2026-11-28T13:00');
+        // ortak: { hafta, konular }: başka bir grubun haftasındaki konular (Kur'an ve ezber planı 7–15 yaş için ortak)
+        if (h && h.ortak) {
+          var o = D.haftalar[h.ortak.hafta];
+          if (!o) { hatalar.push('haftalar/' + id + '.js: ortak hafta bulunamadı (' + h.ortak.hafta + ')'); return; }
+          (h.ortak.konular || []).forEach(function (kid) {
+            var k = o.konular.filter(function (x) { return x.id === kid; })[0];
+            if (k && !h.konular.some(function (x) { return x.id === kid; })) h.konular.push(k);
+            else if (!k) hatalar.push('haftalar/' + id + '.js: ortak konu bulunamadı (' + kid + ')');
+          });
+        }
       });
       yonlendir();
       rozetKontrol();               // daha önce kazanılmış ama henüz verilmemiş rozetler
