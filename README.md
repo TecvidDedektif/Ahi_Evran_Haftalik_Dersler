@@ -84,7 +84,7 @@ Firestore Database > Data > `haftalar` > `hafta-10` > `skorlar` > satırı seç 
 index.html            sayfanın iskeleti
 css/stil.css          görünüm
 js/dersler.js         uygulama (sayfalar, sohbet, oyunlar, kalem, yarış)
-haftalar/liste.js     hangi haftalar var, hangi sırayla
+haftalar/liste.js     yaş grupları ve haftaları, hangi sırayla
 haftalar/hafta-10.js  10. haftanın bütün içeriği
 fonts/                yazı tipleri (lisansları yanında)
 js/tablo.js           ortak puan tablosu ve canlı yarış (Firebase)
@@ -111,7 +111,21 @@ Firestore kuralları ezber karnesi için `ezberler` koleksiyonunu da içerir. Ku
    acilis: '2026-11-28T13:00',   // yıl-ay-gün, T, saat:dakika (Hollanda saati)
    ```
    `acilis` yazılmazsa hafta hemen açık olur. Yanlış yazılırsa hafta kilitlenmez ve ana sayfada uyarı çıkar.
-3. `haftalar/liste.js` içindeki listeye `'hafta-11'` ekle.
+3. `haftalar/liste.js` içinde haftanın grubunun listesine `'hafta-11'` ekle.
+
+## Yaş grupları
+
+Ana sayfada üç grup var, Hollanda Diyanet Vakfı eğitim portalındaki gibi: **7–9**, **10–12**, **13–15 yaş**. Çocuk grubunu bir kez seçer, cihaz hatırlar (`dersler-grup`); ana sayfada, sınıf tablosunda, canlı yarışta ve ödevin teslim gününde o grubun haftaları kullanılır. İlk açılışta 13–15 seçilidir.
+
+- Gruplar ve haftaları `haftalar/liste.js` içinde (`DERS.gruplar([...])`).
+- 13–15'in hafta dosyaları eskisi gibi `hafta-12.js`; küçüklerinki grubun adıyla başlar: `7-9-hafta-12.js` (`id: '7-9-hafta-12'`), `10-12-hafta-12.js`.
+- Temel Dinî Bilgiler ve Peygamberimizin Hayatı her grubun kendi yıllık planından gelir. **Kur'an-ı Kerim planı 7–15 yaş için ortak**: küçüklerin haftası Kur'an ve ezber konularını 13–15'in aynı haftasından alır:
+  ```js
+  ortak: { hafta: 'hafta-12', konular: ['kuran', 'ezber'] },
+  ```
+  Bu konular iki grupta aynıdır; yıldızlar ve ödev her grubun haftasında ayrı tutulur.
+- Küçükler için: kısa cümleler, 3 seçenekli sorular, mini quizde 5 soru (`goster: 5`), Zor yarış yok, ödevde tecvid avı yok.
+- Bir grubun henüz haftası yoksa ana sayfada "yakında" yazar; Kur'an, ezber karnesi ve tecvid yine kullanılır.
 
 Açık olan en yeni hafta ana sayfada "Bu hafta" etiketiyle görünür; henüz açılmamış haftalar onun üstünde kilitli durur.
 

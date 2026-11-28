@@ -876,3 +876,15 @@ button.ek-ic:disabled { opacity:.6 }
   .belge-kagit { margin:10mm; border-color:#5b2a99; outline-color:#5b2a99; color:#000; background:#fff; break-inside:avoid }
   .belge-tur, .belge-ad, .belge-alt b { color:#000 }
 }
+
+/* ---------- Yaş grupları ---------- */
+.grup-sec { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:22px 0 16px }
+.grup-d { font:inherit; color:var(--metin); background:var(--kart); border:2px solid var(--cizgi); border-radius:14px; padding:10px 6px; cursor:pointer; text-align:center; line-height:1.15 }
+.grup-yas { display:block; font-family:var(--f-bas); font-weight:800; font-size:clamp(16px,4.4vw,20px) }
+.grup-d small { display:block; font-weight:600; font-size:13px; color:var(--tr); margin-top:2px }
+.grup-d.g-7-9 { --g:#e8590c } .grup-d.g-10-12 { --g:#0d9488 } .grup-d.g-13-15 { --g:#2563eb }
+.grup-d[aria-pressed="true"] { background:var(--g); border-color:var(--g); color:#fff }
+.grup-d[aria-pressed="true"] small { color:#fff; opacity:.9 }
+.grup-d:focus-visible { outline:3px solid var(--g); outline-offset:2px }
+.grup-bos { background:var(--kart); border:1px dashed var(--cizgi); border-radius:14px; padding:14px 16px; line-height:1.45 }
+.grup-bos .tr { display:block; color:var(--tr); margin-top:4px }
