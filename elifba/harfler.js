@@ -5,16 +5,20 @@
      id         kısa ad (ilerleme bu adla saklanır, sonradan değiştirme)
      ar         harfin tek başına yazılışı
      ad         Elif-Ba'daki adı
-     soyle      cihazın Arapça sesine okutulan adı (hoca kaydı yoksa)
+     soyle      cihazın Arapça sesine okutulan adı (ses dosyası olmayan harfte yedek)
      baglanmaz  sonraki harfe bağlanmayan harfler (elif, dal, zel, ra, ze, vav, lamelif)
      benzer     "Dinle ve bul" oyununda karıştırılabilecek harfler
 
-   kayit: hocanın kaydettiği harf sesleri. ses/harf/<id>.mp3 dosyası eklenince id buraya yazılır;
-          o harfte cihazın sesi yerine hocanın sesi çalar.
+   kayit: ses dosyası olan harfler (ses/harf/<id>.mp3). Buradaki harflerde dosya çalar,
+          olmayanlarda cihazın Arapça sesi okur.
+          Şimdiki dosyalar Türkçe Elif-Ba okunuşuyla ("be, te, se, cim") bilgisayar sesiyle üretildi:
+          Piper ses motoru, Türkçe "fahrettin" sesi (veri seti CC0). Üretme aracı: araclar/ses/harf_ses.py.
+          Bir hoca kendi sesiyle okursa aynı adla dosyanın üstüne konur; başka bir şey değişmez.
    ============================================================ */
 
 DERS.elifbaEkle({
-  kayit: [],
+  kayit: ['elif', 'be', 'te', 'se', 'cim', 'ha', 'hi', 'dal', 'zel', 'ra', 'ze', 'sin', 'shin', 'sad', 'dad',
+    'ti', 'zi', 'ayn', 'gayn', 'fe', 'kaf', 'kef', 'lam', 'mim', 'nun', 'vav', 'he', 'lamelif', 'ye'],
 
   harfler: [
     { id: 'elif', ar: 'ا', ad: 'Elif', soyle: 'أَلِف', baglanmaz: true },

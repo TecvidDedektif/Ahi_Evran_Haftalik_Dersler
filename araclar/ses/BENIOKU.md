@@ -53,3 +53,17 @@ Muallim kıraatinde her âyetten sonra uzun bir durak olduğu için kesim temizd
 
 Âyetin ortasında bir durak varsa (Hüsarî durup nefes alır) `ayet_kes.py` sadece ilk parçayı alır. Böyle âyetlerde
 iki parça ayrı kesilip araya 0,7 sn sessizlik konarak birleştirildi (2026-11: 110:3, "vestağfirh"ten sonra; 1:7, "aleyhim"den sonra). 114:6'da Hüsarî son âyeti tekrar ediyor; sadece ilk okuyuş alındı.
+
+## Elif-Ba harf sesleri (`harf_ses.py`)
+
+`ses/harf/<id>.mp3`: 29 harfin adı, Türkçe Elif-Ba okunuşuyla ("Elif, Be, Te, Se, Cim … Lamelif, Ye").
+Bilgisayar sesiyle üretilir: Piper ses motoru (`pip install piper-tts`), Türkçe "fahrettin" sesi
+(`tr_TR-fahrettin-medium.onnx` ve `.onnx.json`, rhasspy/piper-voices; veri seti CC0, serbest kullanım).
+
+    python3 harf_ses.py <tr_TR-fahrettin-medium.onnx> ../../ses/harf          # hepsi
+    python3 harf_ses.py <model> ../../ses/harf 1.35 be,vav                     # sadece bazıları
+
+Tek heceli adlar ("Be.") tek başına söyletilince sonu kesik çıkıyor; araç "Harfin adı: Be." cümlesini
+söyletip son kelimeyi keser. Her satırda kelimenin ses zarfı yazar: baştan sona bir kelime görünmeli.
+Bir hoca kendi sesiyle okursa dosyayı aynı adla değiştirmek yeter (`elifba/harfler.js` içindeki `kayit`
+listesi zaten bütün harfleri içeriyor).
