@@ -1,10 +1,11 @@
 /* ============================================================
    Tecvid kelimelerinin sesi
 
-   Okuyan: Mahmud Halil el-Husarî, muallim (öğretici) kıraat, Hafs.
-   Kaynak: QuranicAudio / Quran.com (download.quranicaudio.com, kelime zamanları api.qurancdn.com).
-   Her kelime âyetteki yerinden kesildi: ses/kelime/<sûre>-<âyet>-<kelime sırası>.mp3
-   Munfasıl örneklerinde iki kelime birlikte (birbirine bağlanarak) okunur.
+   Sesler sitede tutulmaz; Quran.com'un (Quran Foundation) sunucusundan doğrudan çalınır (şartları:
+   dosyalar başka yerde barındırılmaz, kaynak ve okuyan belirtilir).
+   Tek kelimeler: Quran.com'un kelime kelime kaydı. Munfasıl gibi iki kelimelik örnekler ve birkaç kelime:
+   Mahmud Halil el-Husarî, muallim (öğretici) kıraat, Hafs; sûre kaydındaki yeri aşağıdaki SES_KAYNAK'ta.
+   Kimlik: <sûre>-<âyet>-<kelime sırası> (iki kelimede iki sıra).
    Kesim araçları ve nasıl yeni kelime ekleneceği: araclar/ses/BENIOKU.md
 
    Anahtar, kelimenin sitedeki yazısıdır (yazi); aynı yazı haftalarda ve tecvid bölümünde
@@ -92,4 +93,71 @@ window.KELIME_SES = {
   "أَعُ(و)ذُ": "114-1-2",   // 114:1 vav eûzü
   "فِ(ى)": "114-5-3",   // 114:5 ye fî
   "صُدُ(و)رِ": "114-5-4",   // 114:5 vav sudûri
+};
+
+/* Husarî'nin muallim kıraatinden çalınan parçalar: sûrenin kaydında [sûre, baş, son] saniye
+   (iki parçalı âyette [sûre, baş1, son1, baş2, son2]: Husarî âyetin ortasında uzun durduğu için iki parça
+   arasına 0,7 sn konur). Kayıt: https://download.quranicaudio.com/qdc/khalil_al_husary/muallim/<sûre>.mp3
+   (128 kbps sabit bit hızı; tarayıcı istenen yere doğrudan atlar). Bu listede olmayan tek kelimeler
+   Quran.com'un kelime kelime kaydından çalar: https://audio.qurancdn.com/wbw/SSS_AAA_KKK.mp3
+   Zamanlar, eski kesimlerin sûre kaydındaki yerinden bulundu (araclar/ses/BENIOKU.md). */
+window.SES_KAYNAK = {
+  "ayet/1-1": [1, 0.19, 4.27],
+  "ayet/1-2": [1, 7.98, 12.32],
+  "ayet/1-3": [1, 16.25, 19.19],
+  "ayet/1-4": [1, 22.12, 25.08],
+  "ayet/1-5": [1, 28.03, 33.33],
+  "ayet/1-6": [1, 37.2, 40.99],
+  "ayet/1-7": [1, 44.49, 48.65, 52.54, 61.05],
+  "ayet/110-1": [110, 0.14, 6.84],
+  "ayet/110-2": [110, 9.95, 20.38],
+  "ayet/110-3": [110, 22.94, 29.07, 32.71, 38.11],
+  "ayet/111-1": [111, 0.39, 7.18],
+  "ayet/111-2": [111, 8.9, 16.74],
+  "ayet/111-3": [111, 18.74, 24.11],
+  "ayet/111-4": [111, 25.81, 31.75],
+  "ayet/111-5": [111, 33.86, 39.64],
+  "ayet/112-1": [112, 0.04, 3.48],
+  "ayet/112-2": [112, 6.06, 8.92],
+  "ayet/112-3": [112, 12.0, 15.64],
+  "ayet/112-4": [112, 18.02, 23.04],
+  "ayet/113-1": [113, 0.09, 4.47],
+  "ayet/113-2": [113, 6.5, 10.38],
+  "ayet/113-3": [113, 12.47, 18.29],
+  "ayet/113-4": [113, 20.16, 26.79],
+  "ayet/113-5": [113, 28.81, 34.438],
+  "ayet/114-1": [114, 0.13, 4.781],
+  "ayet/114-2": [114, 7.6, 10.33],
+  "ayet/114-3": [114, 12.48, 15.59],
+  "ayet/114-4": [114, 17.45, 23.86],
+  "ayet/114-5": [114, 26.04, 32.89],
+  "ayet/114-6": [114, 35.28, 40.03],
+  "2-21-1": [2, 536.07, 540.19],
+  "36-10-1": [36, 114.35, 117.11],
+  "36-14-8-9": [36, 232.256, 237.706],
+  "36-14-9-10": [36, 234.57, 239.68],
+  "36-15-2-3": [36, 246.71, 250.421],
+  "36-24-1-2": [36, 429.8, 433.06],
+  "36-28-1-2": [36, 477.854, 481.644],
+  "36-47-12-13": [36, 847.75, 851.19],
+  "36-50-4-5": [36, 923.959, 927.359],
+  "36-50-5-6": [36, 925.651, 928.271],
+  "36-52-8-9": [36, 966.7, 968.19],
+  "36-60-4-5": [36, 1092.774, 1096.244],
+  "36-65-3-4": [36, 1180.35, 1184.01],
+  "36-65-5-6": [36, 1183.96, 1188.07],
+  "36-66-4-5": [36, 1214.63, 1218.001],
+  "36-71-8-9": [36, 1320.72, 1325.14],
+  "36-73-4": [36, 1355.77, 1357.65],
+  "36-79-4-5": [36, 1476.976, 1480.706],
+  "36-82-3-4": [36, 1553.6, 1556.57],
+  "36-83-8": [36, 1576.67, 1578.79],
+  "48-1-1-2-3": [48, 0.17, 3.98],
+  "48-4-1-2-3": [48, 51.58, 55.8],
+  "48-4-8-9": [48, 66.42, 71.06],
+  "48-8-1-2": [48, 218.46, 223.47],
+  "51-21-1-2": [51, 200.78, 204.92],
+  "69-3-1-2": [69, 15.64, 19.43],
+  "108-1-1-2": [108, 0.0, 4.77],
+  "111-1-2-3": [111, 1.46, 4.49],
 };

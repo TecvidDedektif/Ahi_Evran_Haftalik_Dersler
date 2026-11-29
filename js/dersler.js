@@ -505,6 +505,45 @@ window.DERS = {
   var TEKRAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l3 3-3 3"/><path d="M4 12V10a4 4 0 0 1 4-4h12"/><path d="M7 21l-3-3 3-3"/><path d="M20 12v2a4 4 0 0 1-4 4H4"/></svg>';
   var TEKRAR_ARA = 1200;                               // tekrarlar arasında bekleme (ms): çocuk içinden söylesin
   var kelimeSesi = null, kelimeDugmesi = null, tekrarZamani = null;
+  // ---- Kur'an sesleri: Quran.com'un (Quran Foundation) sunucusundan doğrudan çalınır, sitede kopyası tutulmaz ----
+  // kelime/<s>-<a>-<k>: Quran.com kelime kelime kaydı. SES_KAYNAK'taki parçalar (iki kelimelik örnekler, âyetler):
+  // Husarî'nin sûre kaydından [sûre, baş, son] (iki parçalı âyette ikinci parça 0,7 sn sonra). harf/, hece/: sitede.
+  var KURAN_SES = { wbw: 'https://audio.qurancdn.com/wbw/', husari: 'https://download.quranicaudio.com/qdc/khalil_al_husary/muallim/', ayet: 'https://mirrors.quranicaudio.com/everyayah/Husary_Muallim_128kbps/' };
+  function uc(n) { return ('00' + n).slice(-3); }
+  function sesAdresi(ad) {
+    var i = ad.indexOf('/'), tur = i === -1 ? 'kelime' : ad.slice(0, i), id = ad.slice(i + 1);
+    if (tur !== 'kelime' && tur !== 'ayet') return { ad: ad, src: 'ses/' + ad + '.mp3' };
+    var k = (window.SES_KAYNAK || {})[tur === 'ayet' ? 'ayet/' + id : id], p = id.split('-');
+    if (k) return { ad: tur + '/' + id, src: KURAN_SES.husari + k[0] + '.mp3', parca: k.length > 3 ? [[k[1], k[2]], [k[3], k[4]]] : [[k[1], k[2]]] };
+    if (tur === 'ayet') return { ad: 'ayet/' + id, src: KURAN_SES.ayet + uc(p[0]) + uc(p[1]) + '.mp3' };   // listede olmayan âyet: âyet dosyası
+    return { ad: 'kelime/' + id, src: KURAN_SES.wbw + uc(p[0]) + '_' + uc(p[1]) + '_' + uc(p[2]) + '.mp3' };
+  }
+  // Ses nesnesi. Dokunulmadan indirilmez (preload none). Sûre kaydından bir parçaysa parçanın başından çalar,
+  // sonunda durup 'ended' gönderir; a.basaSar() tekrar için başa alır. Dışarıdan pause() araya giren bekleyişi de keser.
+  function sesYap(ad) {
+    var s = sesAdresi(ad), a = new Audio();
+    a.preload = 'none'; a.setAttribute('data-ad', s.ad);
+    a.src = s.parca ? s.src + '#t=' + s.parca[0][0] : s.src;
+    a.basaSar = function () { try { a.currentTime = 0; } catch (e) {} };
+    if (!s.parca) return a;
+    var i = 0, izle = null, ara = null, asilDur = a.pause.bind(a);
+    function birak() { clearInterval(izle); izle = null; }
+    a.pause = function () { clearTimeout(ara); birak(); i = 0; asilDur(); };
+    a.basaSar = function () { clearTimeout(ara); i = 0; try { a.currentTime = s.parca[0][0]; } catch (e) {} };
+    a.addEventListener('loadedmetadata', function () { if (Math.abs(a.currentTime - s.parca[i][0]) > 0.3) try { a.currentTime = s.parca[i][0]; } catch (e) {} });
+    a.addEventListener('playing', function () {
+      birak();
+      izle = setInterval(function () {
+        if (a.currentTime < s.parca[i][1] - 0.01) return;
+        birak(); asilDur();
+        if (i + 1 < s.parca.length) {
+          i++;
+          ara = setTimeout(function () { try { a.currentTime = s.parca[i][0]; } catch (e) {} var p = a.play(); if (p && p.catch) p.catch(function () {}); }, 700);
+        } else { i = 0; a.dispatchEvent(new Event('ended')); }
+      }, 25);
+    });
+    return a;
+  }
   function sesAdi(yazi) { return window.KELIME_SES && window.KELIME_SES[yazi]; }
   function dinleDugmesi(yazi, sinif) { return sesDugmesi(sesAdi(yazi), sinif); }
   function sesDugmesi(a, sinif) {
@@ -536,13 +575,13 @@ window.DERS = {
     try { if (harfSesi) harfSesi.pause(); } catch (e) {}
     if (ayni) return;
     try {
-      var a = new Audio('ses/' + (ad.indexOf('/') === -1 ? 'kelime/' + ad : ad) + '.mp3'), kac = 0;
+      var a = sesYap(ad), kac = 0;
       kelimeSesi = a; kelimeDugmesi = dugme || null;
       if (dugme) { dugme.classList.add('caliyor'); if (tekrar) dugme.setAttribute('aria-pressed', 'true'); }
       var cal = function () {
         kac++;
         if (tekrar && dugme) { var k = dugme.querySelector('.kac'); if (k) k.textContent = kac + '×'; }
-        try { a.currentTime = 0; } catch (e) {}
+        a.basaSar();
         var p = a.play(); if (p && p.catch) p.catch(function () { if (kelimeSesi === a) kelimeSusur(); });
       };
       a.addEventListener('ended', function () {
@@ -3297,7 +3336,7 @@ window.DERS = {
     kelimeSusur();
     try {
       if (harfSesi) harfSesi.pause();
-      var a = harfSesi = new Audio('ses/kelime/' + ad + '.mp3');
+      var a = harfSesi = sesYap('kelime/' + ad);
       a.addEventListener('ended', son); a.addEventListener('error', son);
       var p = a.play(); if (p && p.catch) p.catch(son);
     } catch (e) { son(); }
@@ -3488,7 +3527,7 @@ window.DERS = {
       ['📖', 'Ezber karnesi', 'Yıllık plandaki bütün dualar ve sûreler. Çocuk evde dinleyip çalışır, “Ezberledim” der. Derste size okuyunca “Sınıfım” sayfasında onaylarsınız; kutu yeşil olur. Her âyetin yanında “Dinle” ve “Tekrar” düğmesi var; “Tekrar” âyeti durmadan baştan okutur, kaç kez dinlediği yazar. Ezber yardımcısı kelimeleri gizleyerek ezberletir. Her hafta eski bir sûre “haftanın tekrarı” olur.', 'Ezberkaart: de leraar keurt in de les goed wat het kind uit het hoofd leest.'],
       ['📝', 'Ödevler', 'Her haftanın ödevi var: ezber, haftanın testi, hayatta uygulama görevleri (7–9 yaşta tecvid avı yok). Teslim bir sonraki ders. Çocuk derste telefonundan gösterir; ödev bilgisi sunucuya gitmez.', 'Huiswerk: het kind laat het in de les zien op de telefoon.'],
       ['✍️', 'Elif-Ba', 'Harf tablosu (dokununca adını söyler), parmakla harf yazma, “Dinle ve bul” ve harekeler oyunu. Haftalara bağlı değil; her çocuk kendi hızında. Harfin adı Arapça okunuşuyla (bâ, tâ, sâ, cîm) yapay zekâ sesiyle okunur; harfi çizip “Bitti” deyince de adı söylenir. Harekeler sayfasında her heceye (بَ بِ بُ) dokununca okunur. Harekeler’den sonra “Hece okuma” (heceleri birleştirip Kur’an kelimesi okuma) ve “Cezm” dersleri var; örnek kelimeler Kur’an’dan, dokununca okunur, her dersin bir oyunu ve rozeti var. Bir hoca kendi sesiyle okursa onunla değiştiririz.', 'Elif-Ba: letters, schrijven met de vinger, luister-en-vind en harekeler.'],
-      ['🛡️', 'Gizlilik', 'Sunucuda sadece “Sınıfım”a giriş yapan çocukların ön adı, puanları, rozetleri ve hocanın ezber onayları durur; bunları sadece sınıf görür. Namaz çizelgesi, ödevler ve Elif-Ba ilerlemesi çocuğun cihazında kalır.', 'Privacy: alleen voornaam, punten, badges en ezber-goedkeuringen staan op de server.'],
+      ['🛡️', 'Gizlilik', 'Sunucuda sadece “Sınıfım”a giriş yapan çocukların ön adı, puanları, rozetleri ve hocanın ezber onayları durur; bunları sadece sınıf görür. Namaz çizelgesi, ödevler ve Elif-Ba ilerlemesi çocuğun cihazında kalır. Kur’an sesleri (âyetler ve kelimeler) sitede tutulmaz, Quran.com’un sunucusundan çalınır; dinlerken cihaz sesi oradan alır.', 'Privacy: alleen voornaam, punten, badges en ezber-goedkeuringen staan op de server.'],
     ];
     govde.innerHTML = '<div class="rehber"><h1>Hocalar için<span class="tr" lang="tr">Voor leraren</span></h1>' +
       '<p class="giris">Ahi Evran Camii hafta sonu dersleri için hazırlandı. Siteyi derste nasıl kullanabileceğiniz, kısaca.</p>' +

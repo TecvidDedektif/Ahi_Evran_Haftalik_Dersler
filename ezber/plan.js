@@ -6,7 +6,7 @@
      hafta   plandaki hafta. O hafta sitede varsa metin ve ses haftanın ezber bölümünden gelir.
      tur     dua · sure · ayet
      ayetler haftası sitede olmayan (site başlamadan önce ezberlenmiş) sûrelerin metni ve sesi:
-             ses: '1-1' -> ses/ayet/1-1.mp3 (Hüsarî)
+             ses: '1-1' -> Hüsarî (muallim), Quran.com sunucusundan (tecvid/sesler.js: SES_KAYNAK)
 
    hedef: sınıfın ortak hedefi (bütün çocukların hoca onaylı ezberlerinin toplamı)
    Arapça metinler doğrulanmış mushaf metninden (build/make_ezber_plan.py).

@@ -1,7 +1,7 @@
 /* Elif-Ba: Harekeler'den sonraki dersler (Hece okuma, Cezm …)
 
-   Her derste örnek kelimeler Kur'an'dan alındı. Ses: ses/kelime/<sûre>-<âyet>-<kelime>.mp3,
-   Quran.com'un kelime kelime kaydı (araclar/ses/elifba_kelime.py). Âyet sonundaki kelimeler durularak
+   Her derste örnek kelimeler Kur'an'dan alındı. Ses: Quran.com'un kelime kelime kaydı, doğrudan onların
+   sunucusundan çalar (ses: '<sûre>-<âyet>-<kelime>' → audio.qurancdn.com/wbw/). Âyet sonundaki kelimeler durularak
    okunduğu için ("halak") harekesi tam duyulsun diye hepsi âyetin ortasından seçildi.
    Metin quran-json 3.1.2 (Uthmani) ile karşılaştırıldı, sitenin yazımıyla (ۡ → ْ).
 
