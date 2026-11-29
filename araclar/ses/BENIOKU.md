@@ -42,6 +42,17 @@ Gerekenler: Python 3 + numpy, ffmpeg, curl, ve üç alan adına erişim:
 Kesimlerden emin olunmayanlar spektrogramla tek tek kontrol edildi (2026-11: 110:1 câe, 79:34 câet,
 1:7 ed-dâllîn düzeltildi). Yeni kelimelerde de şüpheli olanlara bakmak iyi olur.
 
+## Elif-Ba derslerinin kelimeleri (`elifba_kelime.py`)
+
+Hece okuma, Cezm gibi Elif-Ba derslerinin örnek kelimeleri (`elifba/dersler.js`) Quran.com'un kelime kaydından,
+yukarıdaki 7. adımın "tek kelime" yoluyla aynı biçimde kesilir:
+
+    python3 elifba_kelime.py ../../ses/kelime 96:2:1 105:1:4        # sûre:âyet:kelime (kelimenin âyetteki gerçek sırası)
+
+Âyet sonundaki kelimeler durarak okunur (الْقَارِعَةُ "el-kâria" değil "el-kâriah", خَلَقَ "halak"); âyetin ortasındakiler tam
+okunur (لَكَ'de son "k"den sonra 0,2 sn'lik ünlü var). Harekesi tam duyulsun diye Elif-Ba kelimeleri âyetin ortasından seçilir.
+Araç her kelimenin uçlarındaki gürlüğü yazar; "son" -8 dB'den yüksekse kayıt kesik bitiyor olabilir.
+
 ## Ezber sûrelerinin âyet sesi
 
 Ezber bloğundaki her âyetin altındaki "Dinle" düğmesi `ses/ayet/<sûre>-<âyet>.mp3` dosyasını çalar (Hüsarî, muallim).

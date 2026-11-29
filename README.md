@@ -93,6 +93,7 @@ js/ses.js             oyun sesleri
 tecvid/kurallar.js    tecvid bölümünün bütün içeriği
 ezber/plan.js         yıllık ezber planı (ezber karnesi), Fâtiha, Nâs ve Felak'ın metni
 elifba/harfler.js     Elif-Ba harfleri, adları, hoca kayıtlarının listesi
+elifba/dersler.js     Elif-Ba dersleri (Hece okuma, Cezm): Kur'an'dan örnek kelimeler, sesleri ve anlamları
 firestore.rules       puan tablosu ve canlı yarışın güvenlik kuralları
 ikon.svg              sekme simgesi
 ```
@@ -107,6 +108,9 @@ Kurulum ya da derleme yok. `index.html` dosyasını tarayıcıda açmak yeter.
 - **Parmakla yaz** (`#/elifba/yaz/cim`): harfin silik hâlinin üstünden parmakla geçilir; "Bitti" deyince harfin ne kadarının kaplandığı ve çizginin harfin dışına ne kadar taştığı ölçülür, 0–3 yıldız.
 - **Dinle ve bul** (`#/elifba/dinle`): 10 tur; harfin adı söylenir, 3 harften doğrusu seçilir (biri benzer şekilli harf).
 - **Harekeler** (`#/elifba/hareke`): üstün, esre, ötre; harf seçilince örnekleri değişir, karta dokununca hece okunur; "Hangi hareke?" oyunu.
+- **Hece okuma** (`#/elifba/hece`): sadece üstün, esre, ötre olan Kur'an kelimeleri (خَلَقَ, كَتَبَ, وَوَجَدَكَ …). Her kelimenin heceleri ayrı taşlar: heceye dokununca hece sesi (`ses/hece/`), kelimeye dokununca kelimenin sesi; "Stuk voor stuk / Hece hece dinle" önce heceleri sonra kelimeyi okur. Oyun "Kelimeyi hecele": kelime yazılı, heceler ve iki yanıltıcı hece (aynı harf, başka hareke) karışık; çocuk heceleri sağdan sola sırayla seçer, kelime dolunca okunur. 8 kelime; ilk seferde doğru 7+ → 3 yıldız ve "Heceleyen" rozeti.
+- **Cezm** (`#/elifba/cezm`): cezmli harf harekesizdir, önceki harfle birlikte okunur. Örnek: قُ + لْ = قُلْ (قُ'ye dokununca hece, قُلْ'e dokununca kelime okunur). Kelimelerde cezmli harf mor (tecvid bölümündeki sükûn rengi). Oyun "Cezmli harfi bul": kelimede cezmli harfe dokun (نَشْرَحْ'te iki tane), bulununca kelime okunur. 8 kelime; 3 yıldız → "Cezm avcısı" rozeti.
+- **Ders kelimeleri** `elifba/dersler.js`: Kur'an'dan, quran-json ile karşılaştırılmış; sesleri `ses/kelime/<sûre>-<âyet>-<kelime>.mp3`, Quran.com'un kelime kelime kaydı (`araclar/ses/elifba_kelime.py`). Âyet sonundaki kelimeler durularak okunduğu için ("halak") hepsi âyetin ortasından seçildi; her kelimenin anlamı ve yeri altında yazar. Yeni ders eklemek için aynı dosyaya `DERS.elifbaDersEkle({ id, kelimeler })`; sayfası `js/dersler.js` içinde.
 - **Elif-Ba karnesi:** harf hem yazılınca (en az 2 yıldız) hem 2 kez doğru tanınınca yeşil olur. İlerleme sadece cihazda (`dersler-elifba`).
 - **Rozetler** ("Elif-Ba" grubu): İlk harfim, On harf, İyi kulak, Harekeler, Elif-Ba tamam.
 - **Ses:** Harfe dokununca, başlıktaki harfe dokununca ve harfi çizip "Bitti" deyince (yıldız alırsa) harfin adı söylenir; çizimden sonra ad büyük yazıyla da çıkar. Sesler `ses/harf/<id>.mp3`, Arapça okunuşla ("elif, bâ, tâ, sâ, cîm … lâm elif, yâ"). Mecit hocanın Google AI Studio (Gemini konuşma sesi) ile ürettiği tek kayıttan harf harf kesildi (29 Kasım 2026).

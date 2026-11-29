@@ -909,13 +909,13 @@ button.ek-ic:disabled { opacity:.6 }
 .elifba-serit { background:#e8590c; color:#fff }
 .elifba-serit small.tr { color:#fff; opacity:.9 }
 .elifba-serit-harf { font-family:var(--f-ar); font-size:30px; line-height:1; margin-left:auto; padding:0 10px; opacity:.9 }
-.elifba h1, .yaz-sayfa h1, .hareke-sayfa h1, .dinle-oyun h1, .rehber h1 { font-family:var(--f-bas); font-weight:800; font-size:clamp(26px,5vw,34px); line-height:1.15; margin:0 0 6px }
-.elifba h1 .tr, .hareke-sayfa h1 .tr, .dinle-oyun h1 .tr, .rehber h1 .tr { display:block; font-weight:600; font-size:.6em; color:var(--tr); margin-top:2px }
-.eb-etkinlik { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:0 0 16px }
+.elifba h1, .yaz-sayfa h1, .hareke-sayfa h1, .eb-ders h1, .dinle-oyun h1, .rehber h1 { font-family:var(--f-bas); font-weight:800; font-size:clamp(26px,5vw,34px); line-height:1.15; margin:0 0 6px }
+.elifba h1 .tr, .hareke-sayfa h1 .tr, .eb-ders h1 .tr, .dinle-oyun h1 .tr, .rehber h1 .tr { display:block; font-weight:600; font-size:.6em; color:var(--tr); margin-top:2px }
+.eb-etkinlik { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin:0 0 16px }
 .eb-kart { display:flex; flex-direction:column; align-items:center; text-align:center; gap:2px; background:var(--kart); border:2px solid var(--renk); border-radius:16px; padding:12px 6px; text-decoration:none; color:var(--metin); line-height:1.15 }
 .eb-kart b { font-weight:800; font-size:15px }
 .eb-kart small { font-size:13px; color:var(--tr); font-weight:600 }
-.eb-simge { font-size:28px; line-height:1.2; font-family:var(--f-ar) }
+.eb-simge { font-size:28px; line-height:1.45; font-family:var(--f-ar) }
 .harf-tablo { list-style:none; margin:0 0 14px; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(74px, 1fr)); gap:8px }
 .harf-d { position:relative; width:100%; min-height:104px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; background:var(--kart); color:var(--metin); border:2px solid var(--cizgi); border-radius:16px; cursor:pointer; font:inherit; padding:4px }
 .harf-ar { font-size:36px; line-height:2.1; font-weight:700; margin-top:-14px }
@@ -981,6 +981,51 @@ button.ek-ic:disabled { opacity:.6 }
 .hece-hoparlor { position:absolute; top:6px; right:8px; font-size:18px; opacity:.6 }
 .hece-hepsi { text-align:center; margin:-4px 0 16px }
 .hareke-oyun { text-align:center }
+/* Elif-Ba dersleri: Hece okuma, Cezm. Arapça Scheherazade New ile (esre her harfte altta) */
+.ar.eb-yazi { font-family:'Scheherazade New','Amiri',serif; font-weight:700 }
+.eb-kelimeler { list-style:none; margin:0 0 16px; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:10px }
+.eb-kelimeler li { background:var(--kart); border:1px solid var(--cizgi); border-radius:16px; padding:10px 12px 12px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:2px }
+.hece-dizi { display:flex; flex-wrap:wrap; justify-content:center; gap:6px }
+.hece-parca { min-width:54px; padding:0 8px; border:2px solid var(--cizgi); border-radius:12px; background:var(--zemin); color:#e8590c; font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent }
+.hece-parca .ar { display:block; font-size:34px; line-height:1.75 }
+.hece-parca.caliyor { border-color:#e8590c; background:#e8590c1f }
+.eb-kelime { font:inherit; color:var(--metin); background:none; border:2px dashed transparent; border-radius:14px; padding:0 14px; cursor:pointer; -webkit-tap-highlight-color:transparent }
+.eb-kelime .ar { display:block; font-size:54px; line-height:1.85 }
+.eb-kelime.caliyor { border-color:#e8590c; background:#e8590c14 }
+.hece-parca:focus-visible, .eb-kelime:focus-visible, .eb-adim:focus-visible, .eb-hedef .kume:focus-visible { outline:3px solid #e8590c; outline-offset:2px }
+.kume.yak, .kume.tamam { color:#e8590c }
+.kume.sukun { color:var(--sukun) }
+.eb-anlam { margin:0; font-size:15px; font-weight:600 }
+.eb-anlam .tr { display:block; font-weight:500; color:var(--tr) }
+.eb-kaynak { margin:2px 0 4px; font-size:13px; color:var(--soluk) }
+.eb-adim { font:inherit; font-size:14px; font-weight:700; color:var(--metin); background:var(--zemin); border:1px solid var(--cizgi); border-radius:999px; padding:5px 14px; cursor:pointer; line-height:1.2 }
+.eb-adim small { display:block; font-weight:500; font-size:12px; color:var(--tr) }
+.eb-oyun { text-align:center }
+.eb-oyun-not { margin:0 0 6px; font-size:14px }
+.eb-oyun-not .tr { display:block; color:var(--tr) }
+.eb-hedef { margin:0; font-size:76px; line-height:1.9; color:var(--soluk) }
+.eb-hedef.caliyor .kume { color:#e8590c }
+.cezm-hedef { color:var(--metin) }
+.cezm-hedef .kume { cursor:pointer; border-radius:8px; -webkit-tap-highlight-color:transparent }
+.cezm-hedef .kume.bulundu, .cezm-hedef.caliyor .kume.sukun { color:var(--sukun) }
+.cezm-hedef.caliyor .kume:not(.sukun) { color:var(--metin) }
+.kume.yanlis { color:var(--no); animation:kume-yanlis .5s }
+@keyframes kume-yanlis { 50% { opacity:.35 } }
+.eb-taslar { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:6px 0 4px }
+.eb-tas .ar { font-size:40px }
+.eb-tas.kullanildi { opacity:.25; cursor:default }
+.eb-tas.yanlis { border-color:var(--no); background:var(--nobg); animation:salla .3s }
+.eb-sonuc { min-height:1.5em; margin:6px 0 0 }
+.eb-sonuc .tr { color:var(--tr) }
+.cezm-ornek { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:0 10px; background:var(--kart); border:1px solid var(--cizgi); border-radius:16px; padding:8px 10px 10px; margin:0 0 14px }
+.cezm-arti { font-size:28px; font-weight:800; color:var(--soluk) }
+.cezm-tek { font-size:46px; line-height:1.7 }
+.cezm-ornek .eb-kelime { padding:0 8px }
+.cezm-not { flex-basis:100%; margin:0; text-align:center; font-size:14px }
+.cezm-not .ar { font-size:22px; line-height:1 }
+.cezm-not .tr { display:block; color:var(--tr) }
+.ar.sukun { color:var(--sukun) }
+@media (prefers-reduced-motion:reduce) { .kume.yanlis, .eb-tas.yanlis { animation:none } }
 .ho-secenek .dugme { margin:4px }
 .ho-d.dogru { background:var(--ok); border-color:var(--ok); color:#fff }
 .ho-d.yanlis { opacity:.45 }
