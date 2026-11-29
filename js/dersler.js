@@ -2884,7 +2884,8 @@ window.DERS = {
   // =========================================================
   // ELİF-BA (#/elifba): harfler, parmakla yazma, dinle ve bul, harekeler (elifba/harfler.js)
   //   Haftalara bağlı değil; her çocuk kendi hızında. İlerleme sadece bu cihazda (dersler-elifba).
-  //   Ses: harfin ses dosyası varsa o (ses/harf/<id>.mp3, Türkçe Elif-Ba okunuşu), yoksa cihazın Arapça sesi;
+  //   Ses: harfin ses dosyası varsa o (ses/harf/<id>.mp3, Arapça okunuş), yoksa cihazın Arapça sesi;
+  //   harekeli heceler ses/hece/<id>-<ustun|esre|otre>.mp3;
   //   o da yoksa harfin adı yazılır.
   // =========================================================
   function harfListe() { return (D.elifba && D.elifba.harfler) || []; }
@@ -2927,6 +2928,18 @@ window.DERS = {
       speechSynthesis.speak(u);
       return true;
     } catch (e) { return false; }
+  }
+  // Harekeli heceyi okur: ses/hece/<harf>-<ustun|esre|otre>.mp3 (bütün harflerde var, lamelif hariç).
+  function heceSoyle(harfId, harekeId, bitince) {
+    var oldu = false;
+    function son() { if (!oldu && bitince) { oldu = true; bitince(); } }
+    kelimeSusur();
+    try {
+      if (harfSesi) harfSesi.pause();
+      var a = harfSesi = new Audio('ses/hece/' + harfId + '-' + harekeId + '.mp3');
+      a.addEventListener('ended', son); a.addEventListener('error', son);
+      var p = a.play(); if (p && p.catch) p.catch(son);
+    } catch (e) { son(); }
   }
   // Harfin dört yazılışı: görünmez birleştiriciyle (ZWJ) başta, ortada, sonda biçimleri
   function harfBicimleri(h) {
@@ -3175,15 +3188,28 @@ window.DERS = {
     var gecerli = true; temizlik.push(function () { gecerli = false; });
     function ciz() {
       govde.innerHTML = '<div class="hareke-sayfa"><h1>Harekeler<span class="tr" lang="tr">Üstün, esre, ötre</span></h1>' +
-        '<p class="giris">Kies een letter en kijk hoe het tekentje de klank verandert. Je leraar leest ze voor. <span class="tr" lang="tr">Bir harf seç; küçük işaretin sesi nasıl değiştirdiğine bak. Hocan okusun, sen tekrar et.</span></p>' +
+        '<p class="giris">Kies een letter en tik op een kaart: je hoort hoe het tekentje de klank verandert. Zeg het na! <span class="tr" lang="tr">Bir harf seç, karta dokun: küçük işaretin sesi nasıl değiştirdiğini duy. Sen de tekrar et!</span></p>' +
         '<div class="hareke-harfler" dir="rtl">' + l.map(function (h) {
           return '<button type="button" class="hareke-harf' + (h === harf ? ' secili' : '') + '" data-id="' + esc(h.id) + '" aria-pressed="' + (h === harf) + '"><span class="ar" lang="ar">' + esc(h.ar) + '</span></button>';
         }).join('') + '</div>' +
         '<ul class="hareke-kartlar">' + HAREKELER.map(function (k) {
-          return '<li><span class="ar hece" lang="ar">' + esc(harf.ar + k.isaret) + '</span><b>' + k.ad + '</b><p>' + k.nl + '<span class="tr" lang="tr">' + k.tr + '</span></p></li>';
+          return '<li><button type="button" class="hece-dinle" data-h="' + k.id + '" aria-label="' + esc(harf.ad + ' ' + k.ad) + ' – dinle"><span class="ar hece" lang="ar">' + esc(harf.ar + k.isaret) + '</span><span class="hece-hoparlor" aria-hidden="true">🔊</span></button><b>' + k.ad + '</b><p>' + k.nl + '<span class="tr" lang="tr">' + k.tr + '</span></p></li>';
         }).join('') + '</ul>' +
+        '<p class="hece-hepsi"><button type="button" class="dugme ana hece-uc">🔊 Alle drie<small>Üçünü dinle</small></button></p>' +
         '<section class="blok hareke-oyun"><h3>Welke hareke?<small class="tr" lang="tr">Hangi hareke?</small></h3><div class="ho-yer"></div></section></div>';
       govde.querySelectorAll('.hareke-harf').forEach(function (b) { b.addEventListener('click', function () { harf = harfBul(b.dataset.id); ciz(); }); });
+      function isikla(id) { govde.querySelectorAll('.hece-dinle').forEach(function (x) { x.classList.toggle('caliyor', x.dataset.h === id); }); }
+      govde.querySelectorAll('.hece-dinle').forEach(function (b) {
+        b.addEventListener('click', function () { isikla(b.dataset.h); heceSoyle(harf.id, b.dataset.h, function () { isikla(null); }); });
+      });
+      govde.querySelector('.hece-uc').addEventListener('click', function () {
+        var sira = HAREKELER.map(function (k) { return k.id; }), i = 0;
+        (function sonraki() {
+          if (!gecerli || i >= sira.length) { isikla(null); return; }
+          var id = sira[i++]; isikla(id);
+          heceSoyle(harf.id, id, function () { setTimeout(sonraki, 350); });
+        })();
+      });
       oyun(govde.querySelector('.ho-yer'));
     }
     function oyun(yer) {
@@ -3199,7 +3225,8 @@ window.DERS = {
               if (ilk) dogru++;
               b.classList.add('dogru'); yer.querySelectorAll('.ho-d').forEach(function (x) { x.disabled = true; });
               if (window.SES) SES.cal('dogru');
-              n++; setTimeout(function () { if (n < TUR) soru(); else bitir(); }, 700);
+              setTimeout(function () { if (gecerli) heceSoyle(h.id, k.id); }, 350);
+              n++; setTimeout(function () { if (n < TUR) soru(); else bitir(); }, 1400);
             } else { ilk = false; b.classList.add('yanlis'); b.disabled = true; if (window.SES) SES.cal('yanlis'); }
           });
         });
@@ -3230,7 +3257,7 @@ window.DERS = {
       ['🏁', 'Derste canlı yarış', 'Ana sayfada “Derste canlı yarış”. Hoca ekranında hafta, soru sayısı ve süre seçilir; çocuklar kendi telefonlarında kodu girip katılır. Doğru ve hızlı cevap çok puan getirir. Yarışı başlatmak için hoca hesabı gerekir; hesap için Mecit hocaya yazın.', 'Live wedstrijd: kinderen doen mee met hun telefoon. Voor het starten is een leraarsaccount nodig.'],
       ['📖', 'Ezber karnesi', 'Yıllık plandaki bütün dualar ve sûreler. Çocuk evde dinleyip çalışır, “Ezberledim” der. Derste size okuyunca “Sınıfım” sayfasında onaylarsınız; kutu yeşil olur. Her âyetin yanında “Dinle” ve “Tekrar” düğmesi var; “Tekrar” âyeti durmadan baştan okutur, kaç kez dinlediği yazar. Ezber yardımcısı kelimeleri gizleyerek ezberletir. Her hafta eski bir sûre “haftanın tekrarı” olur.', 'Ezberkaart: de leraar keurt in de les goed wat het kind uit het hoofd leest.'],
       ['📝', 'Ödevler', 'Her haftanın ödevi var: ezber, haftanın testi, hayatta uygulama görevleri (7–9 yaşta tecvid avı yok). Teslim bir sonraki ders. Çocuk derste telefonundan gösterir; ödev bilgisi sunucuya gitmez.', 'Huiswerk: het kind laat het in de les zien op de telefoon.'],
-      ['✍️', 'Elif-Ba', 'Harf tablosu (dokununca adını söyler), parmakla harf yazma, “Dinle ve bul” ve harekeler oyunu. Haftalara bağlı değil; her çocuk kendi hızında. Harfin adı Türkçe Elif-Ba okunuşuyla (be, te, se, cim) bilgisayar sesiyle okunur; harfi çizip “Bitti” deyince de adı söylenir. Bir hoca kendi sesiyle okursa onunla değiştiririz.', 'Elif-Ba: letters, schrijven met de vinger, luister-en-vind en harekeler.'],
+      ['✍️', 'Elif-Ba', 'Harf tablosu (dokununca adını söyler), parmakla harf yazma, “Dinle ve bul” ve harekeler oyunu. Haftalara bağlı değil; her çocuk kendi hızında. Harfin adı Arapça okunuşuyla (bâ, tâ, sâ, cîm) yapay zekâ sesiyle okunur; harfi çizip “Bitti” deyince de adı söylenir. Harekeler sayfasında her heceye (بَ بِ بُ) dokununca okunur. Bir hoca kendi sesiyle okursa onunla değiştiririz.', 'Elif-Ba: letters, schrijven met de vinger, luister-en-vind en harekeler.'],
       ['🛡️', 'Gizlilik', 'Sunucuda sadece “Sınıfım”a giriş yapan çocukların ön adı, puanları, rozetleri ve hocanın ezber onayları durur; bunları sadece sınıf görür. Namaz çizelgesi, ödevler ve Elif-Ba ilerlemesi çocuğun cihazında kalır.', 'Privacy: alleen voornaam, punten, badges en ezber-goedkeuringen staan op de server.'],
     ];
     govde.innerHTML = '<div class="rehber"><h1>Hocalar için<span class="tr" lang="tr">Voor leraren</span></h1>' +

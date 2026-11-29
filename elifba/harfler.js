@@ -11,8 +11,9 @@
 
    kayit: ses dosyası olan harfler (ses/harf/<id>.mp3). Buradaki harflerde dosya çalar,
           olmayanlarda cihazın Arapça sesi okur.
-          Şimdiki dosyalar Türkçe Elif-Ba okunuşuyla ("be, te, se, cim") bilgisayar sesiyle üretildi:
-          Piper ses motoru, Türkçe "fahrettin" sesi (veri seti CC0). Üretme aracı: araclar/ses/harf_ses.py.
+          Şimdiki dosyalar Arapça okunuşla ("elif, bâ, tâ, sâ, cîm") Google AI Studio'nun konuşma
+          sesiyle (Gemini TTS) Mecit hoca tarafından üretildi (29 Kasım 2026); tek kayıttan harf harf kesildi.
+          Harekeli heceler (بَ بِ بُ …) aynı yolla: ses/hece/<id>-<ustun|esre|otre>.mp3 (lamelif hariç 28 harf).
           Bir hoca kendi sesiyle okursa aynı adla dosyanın üstüne konur; başka bir şey değişmez.
    ============================================================ */
 

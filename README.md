@@ -106,10 +106,11 @@ Kurulum ya da derleme yok. `index.html` dosyasını tarayıcıda açmak yeter.
 - **Harf tablosu:** 29 harf (lamelif dahil), sağdan sola. Dokununca adını söyler ve altta bir pencere açılır: harfin dört yazılışı (tek başına, başta, ortada, sonda), "Dinle", "Yaz".
 - **Parmakla yaz** (`#/elifba/yaz/cim`): harfin silik hâlinin üstünden parmakla geçilir; "Bitti" deyince harfin ne kadarının kaplandığı ve çizginin harfin dışına ne kadar taştığı ölçülür, 0–3 yıldız.
 - **Dinle ve bul** (`#/elifba/dinle`): 10 tur; harfin adı söylenir, 3 harften doğrusu seçilir (biri benzer şekilli harf).
-- **Harekeler** (`#/elifba/hareke`): üstün, esre, ötre; harf seçilince örnekleri değişir; "Hangi hareke?" oyunu.
+- **Harekeler** (`#/elifba/hareke`): üstün, esre, ötre; harf seçilince örnekleri değişir, karta dokununca hece okunur; "Hangi hareke?" oyunu.
 - **Elif-Ba karnesi:** harf hem yazılınca (en az 2 yıldız) hem 2 kez doğru tanınınca yeşil olur. İlerleme sadece cihazda (`dersler-elifba`).
 - **Rozetler** ("Elif-Ba" grubu): İlk harfim, On harf, İyi kulak, Harekeler, Elif-Ba tamam.
-- **Ses:** Harfe dokununca, başlıktaki harfe dokununca ve harfi çizip "Bitti" deyince (yıldız alırsa) harfin adı söylenir; çizimden sonra ad büyük yazıyla da çıkar. Sesler `ses/harf/<id>.mp3`, Türkçe Elif-Ba okunuşuyla ("Elif, Be, Te, Se, Cim … Lamelif, Ye"). Bilgisayar sesiyle üretildi: [Piper](https://github.com/OHF-Voice/piper1-gpl) ses motoru, Türkçe "fahrettin" sesi (veri seti CC0, serbest kullanım). Üretme aracı `araclar/ses/harf_ses.py` (tek heceli adlar tek başına kesik çıktığı için "Harfin adı: Be." cümlesi söyletilip son kelime kesilir). Bir hoca kendi sesiyle okursa aynı adla dosyanın üstüne koymak yeter. Dosyası olmayan harfte (`elifba/harfler.js` içindeki `kayit` listesinde yoksa) cihazın Arapça sesi okur; o da yoksa harfin adı yazılır.
+- **Ses:** Harfe dokununca, başlıktaki harfe dokununca ve harfi çizip "Bitti" deyince (yıldız alırsa) harfin adı söylenir; çizimden sonra ad büyük yazıyla da çıkar. Sesler `ses/harf/<id>.mp3`, Arapça okunuşla ("elif, bâ, tâ, sâ, cîm … lâm elif, yâ"). Mecit hocanın Google AI Studio (Gemini konuşma sesi) ile ürettiği tek kayıttan harf harf kesildi (29 Kasım 2026).
+- **Hece sesleri:** Harekeler sayfasında her kart (بَ بِ بُ) dokununca okunur, "Üçünü dinle" üçünü sırayla okur; "Hangi hareke?" oyununda doğru cevaptan sonra hece okunur. Dosyalar `ses/hece/<id>-<ustun|esre|otre>.mp3` (lamelif hariç 28 harf × 3 = 84 hece), aynı yolla üretildi.
 - Harfler ve adları `elifba/harfler.js` içinde.
 
 ## Hocalar için
