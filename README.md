@@ -110,6 +110,7 @@ Kurulum ya da derleme yok. `index.html` dosyasını tarayıcıda açmak yeter.
 - **Elif-Ba karnesi:** harf hem yazılınca (en az 2 yıldız) hem 2 kez doğru tanınınca yeşil olur. İlerleme sadece cihazda (`dersler-elifba`).
 - **Rozetler** ("Elif-Ba" grubu): İlk harfim, On harf, İyi kulak, Harekeler, Elif-Ba tamam.
 - **Ses:** Harfe dokununca, başlıktaki harfe dokununca ve harfi çizip "Bitti" deyince (yıldız alırsa) harfin adı söylenir; çizimden sonra ad büyük yazıyla da çıkar. Sesler `ses/harf/<id>.mp3`, Arapça okunuşla ("elif, bâ, tâ, sâ, cîm … lâm elif, yâ"). Mecit hocanın Google AI Studio (Gemini konuşma sesi) ile ürettiği tek kayıttan harf harf kesildi (29 Kasım 2026).
+- **Hece yazısı:** Harekeli heceler (kartlar ve "Hangi hareke?" oyunu) Scheherazade New yazı tipiyle yazılır (SIL, Open Font License, `fonts/`). Sitenin genel yazı tipi Amiri esreyi ح خ ع غ ج gibi harflerde harfin çanağının içine koyuyor, çocuk göremiyordu; Scheherazade New esreyi her harfte harfin altına koyar.
 - **Hece sesleri:** Harekeler sayfasında her kart (بَ بِ بُ) dokununca okunur, "Üçünü dinle" üçünü sırayla okur; "Hangi hareke?" oyununda doğru cevaptan sonra hece okunur. Dosyalar `ses/hece/<id>-<ustun|esre|otre>.mp3` (lamelif hariç 28 harf × 3 = 84 hece), aynı yolla üretildi.
 - Harfler ve adları `elifba/harfler.js` içinde.
 
