@@ -170,8 +170,10 @@ window.DERS = {
       return p;
     });
   }
+  // renkli: false = düz; 'med' = sadece med harfi mavi (cevaptan önce: nereye bakacağını gösterir,
+  // cevabı vermez); true = hepsi renkli, kutulu (cevaptan sonra).
   function kelimeCiz(yazi, renkli, kopru) {
-    var html = '';
+    var html = '', tam = renkli === true;
     kelimeCoz(yazi).forEach(function (parcalar, si) {
       if (si > 0) html += '<span class="ara" aria-hidden="true"><span class="kopru"></span></span>';
       var ic = '';
@@ -180,11 +182,11 @@ window.DERS = {
         var t = p.y;
         if (i > 0 && ileri(parcalar[i - 1].y) && geri(p.y)) t = ZWJ + t;
         if (i < parcalar.length - 1 && ileri(p.y) && geri(parcalar[i + 1].y)) t = t + ZWJ;
-        ic += p.r ? '<span class="' + p.r + '">' + esc(t) + '</span>' : esc(t);
+        ic += p.r && (tam || p.r === 'med') ? '<span class="' + p.r + '">' + esc(t) + '</span>' : esc(t);
       });
       html += '<span class="kutu">' + ic + '</span>';
     });
-    return '<div class="kelime' + (renkli ? ' kutulu' : '') + (renkli && kopru ? ' koprulu' : '') + '" lang="ar">' + html + '</div>';
+    return '<div class="kelime' + (tam ? ' kutulu' : '') + (tam && kopru ? ' koprulu' : '') + '" lang="ar">' + html + '</div>';
   }
 
   // =========================================================
@@ -455,9 +457,11 @@ window.DERS = {
   function meddKur(kok, b, yer) {
     var ic = kok.querySelector('.oyun-ic'), liste, sira, dogru;
     function soru() {
-      var k = liste[sira];
+      var k = liste[sira], ses = sesAdi(k.yazi);     // ses varsa kelimeye dokununca hoca (Husarî) okur
       ic.innerHTML = '<p class="sayac">Woord ' + (sira + 1) + ' van ' + liste.length + '<span class="tr" lang="tr"> · Kelime ' + (sira + 1) + ' / ' + liste.length + '</span></p>' +
-        '<div class="medd-kelime"><div class="kelime-yer">' + kelimeCiz(k.yazi, false) + '</div><p class="kaynak">' + esc(k.kaynak) + '</p></div>' +
+        '<div class="medd-kelime">' + (ses ? '<button type="button" class="kelime-yer kelime-ses" data-ses="' + esc(ses) + '" aria-label="' + esc(k.okunus || '') + ' · Luister · Dinle">' : '<div class="kelime-yer">') +
+          kelimeCiz(k.yazi, 'med') + (ses ? '</button>' : '</div>') +
+          '<p class="kaynak">' + esc(k.kaynak) + (ses ? ' <span class="kelime-ses-ipucu" aria-hidden="true">' + DINLE_SVG + '</span>' : '') + '</p></div>' +
         meddDugmeleri(b.secenekler) + '<div class="sonuc" role="status"></div>';
       ic.querySelectorAll('.secenek').forEach(function (d) {
         d.addEventListener('click', function () {
@@ -547,7 +551,7 @@ window.DERS = {
     } catch (e) { kelimeSusur(); }
   }
   document.addEventListener('click', function (e) {
-    var d = e.target.closest && e.target.closest('.dinle');
+    var d = e.target.closest && e.target.closest('.dinle, .kelime-ses');
     if (d && d.dataset.ses) { e.preventDefault(); kelimeCal(d.dataset.ses, d, d.classList.contains('tekrarla')); }
   });
 
@@ -833,7 +837,7 @@ window.DERS = {
         '<div class="sure" role="timer" aria-label="Tijd · Süre"><div class="sure-yol"><div class="sure-cubuk"></div></div><span class="sure-sn">' + YARIS.sure + '</span></div>' +
         '<section class="blok oyun"><p class="konu-etiket">' + nl(s.konu.kisa) + '<span class="tr" lang="tr"> · ' + tr(s.konu.kisa) + '</span></p>' +
         (s.medd
-          ? '<div class="soru"><p>Welke medd zie je?</p><p class="tr" lang="tr">Hangi med?</p></div><div class="medd-kelime"><div class="kelime-yer">' + kelimeCiz(s.medd.yazi, false) + '</div><p class="kaynak">' + esc(s.medd.kaynak) + '</p></div>' + meddDugmeleri(s.secenekler)
+          ? '<div class="soru"><p>Welke medd zie je?</p><p class="tr" lang="tr">Hangi med?</p></div><div class="medd-kelime"><div class="kelime-yer">' + kelimeCiz(s.medd.yazi, 'med') + '</div><p class="kaynak">' + esc(s.medd.kaynak) + '</p></div>' + meddDugmeleri(s.secenekler)
           : '<div class="soru">' + soruAr(s.soru.ar) + iki(s.soru.soru) + '</div><div class="secenekler">' + secenekler.map(function (c) { return '<button type="button" class="secenek" data-d="' + (c.dogru ? 1 : 0) + '">' + secenekYazi(c.x) + '</button>'; }).join('') + '</div>') +
         '<div class="sonuc" role="status"></div></section>' + skorMini(oi) + '</div>';
       window.scrollTo(0, 0);
@@ -1539,7 +1543,7 @@ window.DERS = {
         '<span class="konu-etiket">' + esc(s.konu.nl) + '<span class="tr" lang="tr"> · ' + esc(s.konu.tr) + '</span></span></div>';
     }
     function canliSoruMetni(s, renkli) {
-      return '<div class="canli-soru">' + (s.ar && !s.tur ? soruAr(s.ar) : '') + (s.ar && s.tur ? '<div class="medd-kelime"><div class="kelime-yer">' + kelimeCiz(s.ar, !!renkli, renkli && MEDD[s.tur] ? MEDD[s.tur].kopru : false) + '</div>' +
+      return '<div class="canli-soru">' + (s.ar && !s.tur ? soruAr(s.ar) : '') + (s.ar && s.tur ? '<div class="medd-kelime"><div class="kelime-yer">' + kelimeCiz(s.ar, renkli ? true : 'med', renkli && MEDD[s.tur] ? MEDD[s.tur].kopru : false) + '</div>' +
         (s.kaynak ? '<p class="kaynak">' + esc(s.kaynak) + '</p>' : '') + '</div>' : '') +
         '<p class="soru-nl">' + esc(s.soru.nl) + '</p>' + (s.soru.tr ? '<p class="tr soru-tr" lang="tr">' + esc(s.soru.tr) + '</p>' : '') + '</div>';
     }
@@ -1753,7 +1757,7 @@ window.DERS = {
         var no = o.no, gorulme = Date.now(), sure = o.sure * 1000 - 300;
         if (cevaplar[no] != null) { gonderildi(cevaplar[no]); return; }
         ic.innerHTML = '<p class="oyuncu-no">Vraag ' + (no + 1) + ' / ' + o.toplam + '<span class="tr" lang="tr"> · Soru ' + (no + 1) + ' / ' + o.toplam + '</span></p>' + canliSure(o.sure) +
-          '<div class="oyuncu-soru">' + (o.soru && o.soru.ar ? (/[()\[\]{}]/.test(o.soru.ar) ? '<div class="kelime-yer">' + kelimeCiz(o.soru.ar, false) + '</div>' : soruAr(o.soru.ar)) : '') +
+          '<div class="oyuncu-soru">' + (o.soru && o.soru.ar ? (/[()\[\]{}]/.test(o.soru.ar) ? '<div class="kelime-yer">' + kelimeCiz(o.soru.ar, 'med') + '</div>' : soruAr(o.soru.ar)) : '') +
           '<p>' + esc(o.soru ? o.soru.nl : '') + '</p>' + (o.soru && o.soru.tr ? '<p class="tr" lang="tr">' + esc(o.soru.tr) + '</p>' : '') + '</div>' +
           '<div class="cevap-dugmeler n' + o.secenekler.length + '">' + o.secenekler.map(function (c, i) {
             return '<button type="button" class="cd cs' + i + '" data-i="' + i + '">' + sekil(i) + '<span><b>' + esc(c.nl) + '</b>' + (c.tr ? '<small lang="tr">' + esc(c.tr) + '</small>' : '') + '</span></button>';
