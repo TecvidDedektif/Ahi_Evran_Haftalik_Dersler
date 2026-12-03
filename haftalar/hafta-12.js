@@ -14,6 +14,11 @@
    Mini quiz (tur: 'quiz'): 10 soruluk havuz, her açılışta 6'sı gelir, 4 seçenek. Doğru seçenek ilk yazılır.
      ar: '...'         soruda gösterilecek Arapça (âyet ya da kelime). Latin okunuş ekrana yazılmaz.
 
+   Sürpriz ses (tur: 'surpriz'): sadece hoca koduyla görünür. Hoca derste kendi cihazından bir ses kaydı
+     seçer; kayıt siteye yüklenmez. Kayıt çalarken sahneler sırayla değişir, sonunda "Bu ses kimin?" sorulur.
+     sahneler: [{ arka, ogeler, nl, tr }]   arka: gece | safak | gunduz | ikindi | aksam | sevinc
+                                            ogeler: 1–3 emoji (ilki büyük, ortada)
+
    Ödevler: dosyanın sonundaki odev: {...} (#/hafta-12/odev).
 
    Zor yarış: dosyanın sonundaki zor: [...] listesi (40 soru, her oyunda 20'si). Doğru seçenek her zaman ilk yazılır.
@@ -141,6 +146,18 @@ DERS.haftaEkle({
             { soru: { nl: 'Op welke van deze dagen mag je NIET vasten?', tr: 'Bu günlerden hangisinde oruç tutulMAZ?' },
               secenekler: [{ nl: 'De eerste dag van het Ramadanfeest', tr: 'Ramazan bayramının birinci günü' }, { nl: 'Op maandag', tr: 'Pazartesi' }, { nl: 'Op donderdag', tr: 'Perşembe' }, { nl: 'Op de dag van Âşûrâ', tr: 'Âşûrâ günü' }],
               dogru: 0, aciklama: { nl: 'Op de bayramdagen vast je niet. Op maandag en donderdag vastte de Profeet (s.a.s.) juist graag.', tr: 'Bayram günlerinde oruç tutulmaz. Pazartesi ve perşembe ise Peygamberimizin (s.a.s.) severek oruç tuttuğu günlerdir.' } },
+          ],
+        },
+        {
+          tur: 'surpriz',
+          baslik: { nl: 'Verrassing: wie vertelt dit verhaal?', tr: 'Sürpriz: Bu hikâyeyi kim anlatıyor?' },
+          sahneler: [
+            { arka: 'gece', ogeler: ['🌙', '✨', '🥣'], nl: 'Midden in de nacht: we staan op voor de sahur.', tr: 'Gece vakti: sahura kalkıyoruz.' },
+            { arka: 'safak', ogeler: ['🌅', '🤲', '🕌'], nl: 'De ochtend begint. We maken de intentie: het vasten is begonnen.', tr: 'Sabah oluyor. Niyet ettik, orucumuz başladı.' },
+            { arka: 'gunduz', ogeler: ['☀️', '🎒', '💪'], nl: 'Op school: geen eten, geen drinken… maar wel geduld.', tr: 'Okulda: yemek yok, su yok… ama sabır var.' },
+            { arka: 'ikindi', ogeler: ['📖', '🕌', '⏳'], nl: 'In de middag: Koran lezen en bidden. De tijd gaat langzaam.', tr: 'İkindi vakti: Kur’an okuyoruz, namaz kılıyoruz. Zaman yavaş geçiyor.' },
+            { arka: 'aksam', ogeler: ['🍽️', '🌴', '🥛'], nl: 'De ezan van de avond! We breken het vasten met een dadel.', tr: 'Akşam ezanı! Orucumuzu hurmayla açıyoruz.' },
+            { arka: 'sevinc', ogeler: ['😊', '✨', '🌙'], nl: 'Wie vast heeft twee vreugdes: bij de iftar en wanneer hij zijn Heer ontmoet.', tr: 'Oruçlunun iki sevinci var: iftar ettiğinde ve Rabbine kavuştuğunda.' },
           ],
         },
       ],

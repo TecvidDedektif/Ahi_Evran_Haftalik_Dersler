@@ -1041,3 +1041,46 @@ button.ek-ic:disabled { opacity:.6 }
 .rehber-liste p { margin:0 0 4px; line-height:1.5 }
 .rehber-liste p.tr { color:var(--tr); font-size:14px }
 @media (max-width:420px) { .eb-etkinlik { grid-template-columns:1fr; } .eb-kart { flex-direction:row; justify-content:flex-start; gap:10px; text-align:left } .eb-kart small { margin-left:auto } }
+
+/* ============================================================
+   Sürpriz ses (tur: 'surpriz'): sadece hoca koduyla görünür
+   ============================================================ */
+.blok.surpriz { border:2px dashed var(--ezber) }
+.sp-not { font-size:13px; color:var(--soluk); margin:0 0 12px }
+.sp-not .tr { display:block }
+.sp-hazirla { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 12px }
+.sp-dosya { cursor:pointer }
+.sp-ad { -webkit-text-security:disc; font:inherit; padding:10px 12px; border:1.5px solid var(--cizgi); border-radius:10px; background:var(--kart); color:var(--metin); flex:1 1 160px; max-width:260px; min-width:0 }
+.sp-dosya-ad { flex-basis:100%; margin:0; font-size:13px; font-weight:600; color:var(--ibadet); overflow-wrap:anywhere }
+.sp-dosya-ad:empty { display:none }
+.sp-sahneler { position:relative; border-radius:14px; overflow:hidden; background:#172033 }
+.surpriz.caliyor .sp-sahneler { box-shadow:0 0 0 3px var(--ezber) }
+.surpriz.caliyor .sp-hazirla { visibility:hidden }
+.sp-sahne { margin:0; min-height:300px; display:flex; flex-direction:column }
+.sp-sahne[hidden], .sp-tahmin[hidden] { display:none }
+.sp-resim { position:relative; flex:1; min-height:230px }
+.sp-o { position:absolute; line-height:1 }
+.sp-o1 { font-size:104px; left:50%; top:50%; margin:-52px 0 0 -52px; width:104px; text-align:center }
+.sp-o2 { font-size:54px; right:12%; top:12% }
+.sp-o3 { font-size:46px; left:10%; bottom:10% }
+.sp-sahne figcaption { padding:12px 16px 14px; background:rgba(15,21,34,.6); color:#fff; font-weight:700; font-size:18px; line-height:1.35 }
+.sp-sahne figcaption small.tr { color:#bfeef2; font-weight:500 }
+.sp-gece { background:linear-gradient(#0d1633, #2b3a76) }
+.sp-safak { background:linear-gradient(#34407e, #f2a35e) }
+.sp-gunduz { background:linear-gradient(#58b4ff, #d6efff) }
+.sp-ikindi { background:linear-gradient(#ffcf70, #f59a4a) }
+.sp-aksam { background:linear-gradient(#3a2768, #ea7046) }
+.sp-sevinc { background:linear-gradient(#167a4e, #6fd3a0) }
+.surpriz.caliyor .sp-sahne:not([hidden]) .sp-o1 { animation:sp-gel .6s ease-out both }
+.surpriz.caliyor .sp-o2 { animation:sp-yuz 2.6s ease-in-out infinite alternate }
+.surpriz.caliyor .sp-o3 { animation:sp-yuz 3.2s ease-in-out .4s infinite alternate }
+@keyframes sp-gel { from { opacity:0; transform:scale(.7) } }
+@keyframes sp-yuz { to { transform:translateY(-10px) } }
+.sp-tahmin { min-height:300px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:20px; text-align:center; color:#fff; background:linear-gradient(#7b3fc4, #1f63d6) }
+.sp-soru { font-family:var(--f-bas); font-size:30px; font-weight:800; margin:0 }
+.sp-soru small.tr { color:#e7dcff; font-size:20px }
+.sp-cevap { font-family:var(--f-bas); font-size:46px; font-weight:800; margin:0; animation:sp-pop .5s ease-out both }
+@keyframes sp-pop { from { opacity:0; transform:scale(.4) } }
+.sp-dugmeler { display:flex; justify-content:center; gap:8px; margin-top:12px }
+.sp-dugmeler .sp-geri, .sp-dugmeler .sp-ileri { min-width:52px; font-size:22px }
+@media (prefers-reduced-motion: reduce) { .surpriz .sp-o, .sp-cevap { animation:none !important } }
