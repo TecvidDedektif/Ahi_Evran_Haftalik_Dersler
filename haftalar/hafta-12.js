@@ -16,8 +16,10 @@
 
    Sürpriz ses (tur: 'surpriz'): sadece hoca koduyla görünür. Hoca derste kendi cihazından bir ses kaydı
      seçer; kayıt siteye yüklenmez. Kayıt çalarken sahneler sırayla değişir, sonunda "Bu ses kimin?" sorulur.
-     sahneler: [{ arka, ogeler, nl, tr }]   arka: gece | safak | gunduz | ikindi | aksam | sevinc
+     sahneler: [{ arka, ogeler, nl, tr }]   arka: mor | gece | safak | gunduz | ikindi | aksam | sevinc
                                             ogeler: 1–3 emoji (ilki büyük, ortada)
+                                            her resim, Türkçe cümlenin uzunluğu oranında ekranda kalır
+     kodOzet: '...'    ailenin önizleme kodunun özeti: aile #/surpriz sayfasında bu kodla sadece bu kutuyu açar
 
    Ödevler: dosyanın sonundaki odev: {...} (#/hafta-12/odev).
 
@@ -150,14 +152,17 @@ DERS.haftaEkle({
         },
         {
           tur: 'surpriz',
+          kodOzet: 'wfgxkp',                 // ailenin önizleme kodunun özeti (#/surpriz); kodun kendisi hiçbir dosyada yazmaz
           baslik: { nl: 'Verrassing: wie vertelt dit verhaal?', tr: 'Sürpriz: Bu hikâyeyi kim anlatıyor?' },
+          // Çocuk bu yedi cümleyi sırayla okur; her resim, okunan cümlenin uzunluğu kadar ekranda kalır.
           sahneler: [
-            { arka: 'gece', ogeler: ['🌙', '✨', '🥣'], nl: 'Midden in de nacht: we staan op voor de sahur.', tr: 'Gece vakti: sahura kalkıyoruz.' },
-            { arka: 'safak', ogeler: ['🌅', '🤲', '🕌'], nl: 'De ochtend begint. We maken de intentie: het vasten is begonnen.', tr: 'Sabah oluyor. Niyet ettik, orucumuz başladı.' },
-            { arka: 'gunduz', ogeler: ['☀️', '🎒', '💪'], nl: 'Op school: geen eten, geen drinken… maar wel geduld.', tr: 'Okulda: yemek yok, su yok… ama sabır var.' },
-            { arka: 'ikindi', ogeler: ['📖', '🕌', '⏳'], nl: 'In de middag: Koran lezen en bidden. De tijd gaat langzaam.', tr: 'İkindi vakti: Kur’an okuyoruz, namaz kılıyoruz. Zaman yavaş geçiyor.' },
-            { arka: 'aksam', ogeler: ['🍽️', '🌴', '🥛'], nl: 'De ezan van de avond! We breken het vasten met een dadel.', tr: 'Akşam ezanı! Orucumuzu hurmayla açıyoruz.' },
-            { arka: 'sevinc', ogeler: ['😊', '✨', '🌙'], nl: 'Wie vast heeft twee vreugdes: bij de iftar en wanneer hij zijn Heer ontmoet.', tr: 'Oruçlunun iki sevinci var: iftar ettiğinde ve Rabbine kavuştuğunda.' },
+            { arka: 'mor', ogeler: ['🎙️', '👋', '✨'], nl: 'Assalamu alaikum vrienden! Ik vertel jullie over een dag dat ik vastte.', tr: 'Esselâmü aleyküm arkadaşlar! Size bir oruç günümü anlatayım.' },
+            { arka: 'gece', ogeler: ['🌙', '😴', '🥣'], nl: 'Midden in de nacht maakte mijn moeder me wakker voor de sahur. Mijn ogen vielen dicht, maar ik stond op.', tr: 'Gece vakti annem beni sahura kaldırdı. Gözlerim kapanıyordu ama kalktım.' },
+            { arka: 'safak', ogeler: ['🌅', '🤲', '🕌'], nl: 'Het werd ochtend, ik maakte de intentie: mijn vasten was begonnen.', tr: 'Sabah oldu, niyet ettim; orucum başladı.' },
+            { arka: 'gunduz', ogeler: ['🏫', '🥪', '💪'], nl: 'Op school aten mijn vrienden, maar ik at niet en dronk zelfs geen water. Het was moeilijk, maar ik hield vol.', tr: 'Okulda arkadaşlarım yemek yerken ben yemedim, su bile içmedim. Zordu ama sabrettim.' },
+            { arka: 'ikindi', ogeler: ['📖', '🕌', '⏳'], nl: 'In de middag las ik Koran en bad ik. De tijd ging maar niet voorbij!', tr: 'İkindi vakti Kur’an okudum, namaz kıldım. Zaman hiç geçmiyordu!' },
+            { arka: 'aksam', ogeler: ['🍽️', '🌴', '🥛'], nl: 'Eindelijk klonk de ezan van de avond en brak ik mijn vasten met een dadel.', tr: 'Sonunda akşam ezanı okundu, orucumu hurmayla açtım.' },
+            { arka: 'sevinc', ogeler: ['😊', '✨', '🌙'], nl: 'Wat mooi zei onze Profeet (s.a.s.): “Wie vast heeft twee vreugdes: als hij zijn vasten breekt en als hij zijn Heer ontmoet.”', tr: 'Peygamberimiz (s.a.s.) ne güzel söylemiş: “Oruçlunun iki sevinci vardır: biri iftar ettiğinde, diğeri Rabbine kavuştuğunda.”' },
           ],
         },
       ],

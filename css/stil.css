@@ -1065,6 +1065,7 @@ button.ek-ic:disabled { opacity:.6 }
 .sp-o3 { font-size:46px; left:10%; bottom:10% }
 .sp-sahne figcaption { padding:12px 16px 14px; background:rgba(15,21,34,.6); color:#fff; font-weight:700; font-size:18px; line-height:1.35 }
 .sp-sahne figcaption small.tr { color:#bfeef2; font-weight:500 }
+.sp-mor { background:linear-gradient(#4b2a8f, #8a5ad6) }
 .sp-gece { background:linear-gradient(#0d1633, #2b3a76) }
 .sp-safak { background:linear-gradient(#34407e, #f2a35e) }
 .sp-gunduz { background:linear-gradient(#58b4ff, #d6efff) }
@@ -1084,3 +1085,7 @@ button.ek-ic:disabled { opacity:.6 }
 .sp-dugmeler { display:flex; justify-content:center; gap:8px; margin-top:12px }
 .sp-dugmeler .sp-geri, .sp-dugmeler .sp-ileri { min-width:52px; font-size:22px }
 @media (prefers-reduced-motion: reduce) { .surpriz .sp-o, .sp-cevap { animation:none !important } }
+.sp-kod { display:flex; gap:8px; align-items:center; margin:0 0 10px }
+.sp-kod input { font:inherit; font-size:22px; letter-spacing:.2em; padding:10px 14px; width:9em; border:1.5px solid var(--cizgi); border-radius:10px; background:var(--kart); color:var(--metin) }
+.sp-kod[hidden], .sp-kod-hata[hidden] { display:none }
+.sp-kod-hata { color:#c0392b; font-weight:600; margin:0 0 10px }
