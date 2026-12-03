@@ -598,6 +598,129 @@ window.DERS = {
   });
 
   // Renkli işaretli örnek kelimeler (tecvid kuralları için)
+  // ---------- Sürpriz ses: sadece hoca kodu girilince görünür ----------
+  // Hoca derste kendi cihazından bir ses kaydı seçer (ör. bir öğrencinin, izin alınmış sesi).
+  // Kayıt siteye yüklenmez, hiçbir yere gönderilmez ve saklanmaz; sadece bu sayfada çalar.
+  // Kayıt çalarken sahneler sırayla değişir: her sahne, Türkçe cümlesinin uzunluğu oranında ekranda kalır
+  // (çocuk cümleleri sırayla okur); sonunda "Bu ses kimin?" sorulur.
+  // Aile önizlemesi: bloğun kodOzet'i varsa aile #/surpriz sayfasında kendi koduyla sadece bu kutuyu açar.
+  // Hocanın yazdığı ad da saklanmaz ve ekranda nokta nokta görünür (sürpriz bozulmasın). Sahnesi olmayan blokta sadece mikrofon görünür.
+  BLOK.surpriz = function (b, yer, aile) {
+    if (!hocaModu() && !aile) return '';
+    var s = b.sahneler || [];
+    var sahne = function (x, i) {
+      return '<figure class="sp-sahne sp-' + esc(x.arka || 'gunduz') + '" data-agirlik="' + Math.max(1, (x.tr || '').length) + '"' + (i ? ' hidden' : '') + '>' +
+        '<div class="sp-resim" aria-hidden="true">' + (x.ogeler || []).map(function (o, j) { return '<span class="sp-o sp-o' + (j + 1) + '">' + esc(o) + '</span>'; }).join('') + '</div>' +
+        (nl(x) ? '<figcaption>' + ikiSatir(x) + '</figcaption>' : '') + '</figure>';
+    };
+    return '<section class="blok surpriz" data-surpriz="' + yer.bi + '">' +
+      '<h3><span aria-hidden="true">🎁 </span>' + ikiSatir(b.baslik) + '</h3>' +
+      '<p class="sp-not">Alleen zichtbaar met de leraarscode. De opname wordt niet geüpload. ' +
+      '<span class="tr" lang="tr">Sadece hoca koduyla görünür. Kayıt siteye yüklenmez, sadece bu cihazda çalar.</span></p>' +
+      (b.kodOzet && !aile ? '<p class="sp-not">Voor ouders: #/surpriz met een eigen code. <span class="tr" lang="tr">Veliler için önizleme: sitede #/surpriz sayfası, ayrı kodla.</span></p>' : '') +
+      '<div class="sp-hazirla">' +
+      '<label class="dugme sp-dosya">🎙️ Opname kiezen<small>Kaydı seç</small><input type="file" accept="audio/*" hidden></label>' +
+      '<input type="text" class="sp-ad" maxlength="30" autocomplete="off" placeholder="Wiens stem? · Kimin sesi?" aria-label="Wiens stem? Kimin sesi? (wordt niet bewaard · kaydedilmez)">' +
+      '<p class="sp-dosya-ad"></p></div>' +
+      '<div class="sp-sahneler" aria-live="polite">' +
+      (s.length ? s.map(sahne).join('') : sahne({ arka: 'gece', ogeler: ['🎙️'] }, 0)) +
+      '<div class="sp-tahmin" hidden><p class="sp-soru">Wiens stem was dit?<small class="tr" lang="tr">Bu ses kimin?</small></p>' +
+      '<button type="button" class="dugme ana sp-goster">Laat zien<small>Göster</small></button><p class="sp-cevap" hidden></p></div>' +
+      '</div>' +
+      '<div class="sp-dugmeler"><button type="button" class="dugme sp-geri" aria-label="Vorige · Önceki">‹</button>' +
+      '<button type="button" class="dugme ana sp-baslat" disabled>▶ Start<small>Başlat</small></button>' +
+      '<button type="button" class="dugme sp-ileri" aria-label="Volgende · Sonraki">›</button></div>' +
+      '<audio class="sp-ses" preload="auto"></audio></section>';
+  };
+  function surprizKur(kok) {
+    var ses = kok.querySelector('.sp-ses'), girdi = kok.querySelector('input[type=file]'), adKutu = kok.querySelector('.sp-ad');
+    var baslat = kok.querySelector('.sp-baslat'), tahmin = kok.querySelector('.sp-tahmin'), cevap = kok.querySelector('.sp-cevap');
+    var sahneler = [].slice.call(kok.querySelectorAll('.sp-sahne')), adres = null, sira = 0;
+    // her sahnenin kaydın içinde başladığı yer (0–1): cümle uzunluklarına göre
+    var toplam = 0, baslar = sahneler.map(function (x) { var b0 = toplam; toplam += Number(x.dataset.agirlik) || 1; return b0; });
+    baslar = baslar.map(function (b0) { return b0 / toplam; });
+    function dugme(n, t) { baslat.innerHTML = n + '<small>' + t + '</small>'; }
+    function goster(i) {
+      sira = Math.max(0, Math.min(i, sahneler.length - 1));
+      sahneler.forEach(function (x, j) { x.hidden = j !== sira; });
+      tahmin.hidden = true;
+    }
+    function sure() { return isFinite(ses.duration) && ses.duration > 0 ? ses.duration : 0; }
+    function dur() { ses.pause(); kok.classList.remove('caliyor'); }
+    function bitir() {
+      dur();
+      sahneler.forEach(function (x) { x.hidden = true; });
+      tahmin.hidden = false; cevap.hidden = true;
+      dugme('↺ Opnieuw', 'Tekrar');
+    }
+    function atla(i) { goster(i); var d = sure(); if (d) ses.currentTime = baslar[sira] * d; }
+    ses.addEventListener('timeupdate', function () {
+      var d = sure(); if (!d || ses.paused) return;
+      var t = ses.currentTime / d, i = 0;
+      while (i + 1 < baslar.length && t >= baslar[i + 1]) i++;
+      if (i !== sira) goster(i);
+    });
+    ses.addEventListener('ended', bitir);
+    girdi.addEventListener('change', function () {
+      var f = girdi.files && girdi.files[0];
+      if (!f) return;
+      dur();
+      if (adres) URL.revokeObjectURL(adres);
+      adres = URL.createObjectURL(f);
+      ses.src = adres;
+      kok.querySelector('.sp-dosya-ad').textContent = '✓ Opname klaar · Kayıt hazır';   // dosya adı yazılmaz: içinde çocuğun adı olabilir
+      baslat.disabled = false;
+      goster(0); dugme('▶ Start', 'Başlat');
+    });
+    baslat.addEventListener('click', function () {
+      if (!adres) return;
+      if (!ses.paused) { dur(); dugme('▶ Verder', 'Devam'); return; }
+      kelimeSusur();
+      if (!tahmin.hidden) { ses.currentTime = 0; goster(0); }
+      var p = ses.play();
+      if (p && p.catch) p.catch(function () { dur(); dugme('▶ Start', 'Başlat'); });
+      kok.classList.add('caliyor');
+      dugme('❚❚ Pauze', 'Duraklat');
+    });
+    kok.querySelector('.sp-geri').addEventListener('click', function () { if (!tahmin.hidden) atla(sahneler.length - 1); else atla(sira - 1); });
+    kok.querySelector('.sp-ileri').addEventListener('click', function () { if (sira >= sahneler.length - 1) bitir(); else atla(sira + 1); });
+    kok.querySelector('.sp-goster').addEventListener('click', function () {
+      cevap.textContent = adKutu.value.trim() || '?';
+      cevap.hidden = false;
+      if (window.SES) SES.cal('rekor');
+    });
+    temizlik.push(function () { ses.pause(); ses.removeAttribute('src'); if (adres) URL.revokeObjectURL(adres); });
+  }
+
+  // Aile önizlemesi (#/surpriz): hocanın verdiği kodla sadece o çocuğun sürpriz kutusu açılır.
+  // Kodun kendisi hiçbir dosyada yazmaz; haftanın dosyasında sadece özeti (kodOzet) durur.
+  function surprizSayfasi() {
+    document.title = 'Verrassing · Ahi Evran Camii';
+    ustGeri('#/', 'Alle weken', 'Tüm haftalar', 'Verrassing', 'Sürpriz');
+    govde.innerHTML = '<div class="sp-sayfa"><h1>Verrassing<span class="tr" lang="tr"> · Sürpriz kutusu</span></h1>' +
+      '<p class="giris">Typ de code die je van de leraar kreeg. De opname wordt niet geüpload: je kiest hem zelf op dit apparaat. ' +
+      '<span class="tr" lang="tr">Hocanın verdiği kodu yazın. Ses kaydı siteye yüklenmez; kaydı bu cihazdan kendiniz seçersiniz.</span></p>' +
+      '<form class="sp-kod"><input type="text" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="Code · Kod">' +
+      '<button type="submit" class="dugme ana">Openen<small>Aç</small></button></form>' +
+      '<p class="sp-kod-hata" hidden>Deze code klopt niet. <span class="tr" lang="tr">Kod yanlış.</span></p><div class="sp-yer"></div></div>';
+    var form = govde.querySelector('.sp-kod'), girdi = form.querySelector('input');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var o = ozetle('ahi-evran-surpriz:' + girdi.value.trim()), bulunan = null;
+      Object.keys(D.haftalar).forEach(function (hid) {
+        (D.haftalar[hid].konular || []).forEach(function (k) {
+          (k.bloklar || []).forEach(function (b) { if (b.tur === 'surpriz' && b.kodOzet && b.kodOzet === o) bulunan = b; });
+        });
+      });
+      govde.querySelector('.sp-kod-hata').hidden = !!bulunan;
+      if (!bulunan) return;
+      form.hidden = true;
+      var yer = govde.querySelector('.sp-yer');
+      yer.innerHTML = BLOK.surpriz(bulunan, { bi: 0 }, true);
+      surprizKur(yer.querySelector('.blok.surpriz'));
+    });
+  }
+
   BLOK.ornekler = function (b) {
     return '<section class="blok ornekler"><h3>' + ikiSatir(b.baslik || { nl: 'Voorbeelden', tr: 'Örnekler' }) + '</h3>' +
       '<p class="renk-anahtar"><span class="med">blauw</span> med-letter · <span class="hemze">rood</span> hemze · <span class="sukun">paars</span> sukûn of şedde' +
@@ -3638,6 +3761,7 @@ window.DERS = {
       var e = govde.querySelector('[data-ezber="' + bi + '"]'); if (e) ezberKur(e, b, yer);
       var si = govde.querySelector('[data-sirala="' + bi + '"]'); if (si) siralaKur(si, b, yer);
       var m = govde.querySelector('[data-medd="' + bi + '"]'); if (m) meddKur(m, b, yer);
+      var sp = govde.querySelector('[data-surpriz="' + bi + '"]'); if (sp) surprizKur(sp);
     });
   }
 
@@ -3738,6 +3862,7 @@ window.DERS = {
     else if (p[1] === 'ezber') { acik = null; kalemGoster(false); ezberSayfasi(p[2], p[3]); }
     else if (p[1] === 'elifba') { acik = null; kalemGoster(false); elifbaSayfasi(p[2], p[3]); }
     else if (p[1] === 'hocalar') { acik = null; kalemGoster(false); hocaRehberi(); }
+    else if (p[1] === 'surpriz') { acik = null; kalemGoster(false); surprizSayfasi(); }
     else if (!h) { acik = null; kalemGoster(false); anaSayfa(); }
     else if (kilitli(h)) { acik = null; kalemGoster(false); haftaKilidi(h); }
     else if (p[2] === 'yaris') { acik = null; kalemGoster(false); yarisSayfasi(h); }
