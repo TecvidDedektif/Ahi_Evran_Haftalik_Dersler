@@ -1119,3 +1119,8 @@ button.ek-ic:disabled { opacity:.6 }
 .ayetler.ym-yari .ayet .kw:nth-child(even):not(.ac).okunan, .ayetler.ym-gizli .ayet .kw:not(.ac).okunan { background:#ffe14d; box-shadow:0 0 0 3px #ffe14d }
 .ayetler.ym-ilk .ayet .kw.okunan .h1 { color:#1d1600 }
 @media (prefers-reduced-motion:reduce) { .ayet .kw { transition:none } }
+
+/* Ezber: âyet sesinin hızı */
+.y-hiz-satir { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:8px }
+.y-hiz-ad { font-weight:700; font-size:14px; margin-inline-end:4px }
+.y-hiz-ad small { display:block; font-weight:600; font-size:12px; color:var(--tr) }

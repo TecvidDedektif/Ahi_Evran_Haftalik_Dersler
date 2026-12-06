@@ -614,6 +614,7 @@ window.DERS = {
         kac++;
         if (tekrar && dugme) { var k = dugme.querySelector('.kac'); if (k) k.textContent = kac + '×'; }
         a.basaSar();
+        if (ad.indexOf('ayet/') === 0) { a.defaultPlaybackRate = a.playbackRate = ayetHizi(); a.preservesPitch = true; }   // ezber: yavaş dinleme
         var p = a.play(); if (p && p.catch) p.catch(function () { if (kelimeSesi === a) kelimeSusur(); });
       };
       a.addEventListener('ended', function () {
@@ -2918,11 +2919,20 @@ window.DERS = {
 
   // ---------- Ezber yardımcısı: kelimeleri gizle ----------
   var YARDIM = [['hepsi', 'Alles', 'Hepsi'], ['yari', 'Om en om', 'Bir atlayarak'], ['ilk', 'Eerste letter', 'İlk harfler'], ['gizli', 'Alles weg', 'Hepsi gizli']];
+  // Âyet sesinin hızı: Normal ya da Yavaş (0,75). Seçim bu cihazda kalır.
+  var HIZLAR = [[1, 'Normaal', 'Normal'], [0.75, '🐢 Langzaam', 'Yavaş']];
+  function ayetHizi() { var h = oku('dersler-hiz', 1); return h === 0.75 ? 0.75 : 1; }
+  function hizCiz() {
+    var h = ayetHizi();
+    return '<div class="y-hiz-satir" role="group" aria-label="Snelheid · Hız"><span class="y-hiz-ad">Snelheid<small class="tr" lang="tr">Hız</small></span>' + HIZLAR.map(function (x) {
+      return '<button type="button" class="y-mod y-hiz" data-hiz="' + x[0] + '" aria-pressed="' + (x[0] === h) + '">' + x[1] + '<small>' + x[2] + '</small></button>';
+    }).join('') + '</div>';
+  }
   function yardimciCiz() {
     return '<div class="yardimci" role="group" aria-label="Ezber yardımcısı"><p class="y-ad">Oefenen: verberg woorden<small class="tr" lang="tr">Ezber yardımcısı: kelimeleri gizle</small></p>' +
       '<div class="y-dugmeler">' + YARDIM.map(function (m, i) {
         return '<button type="button" class="y-mod" data-m="' + m[0] + '" aria-pressed="' + (i === 0) + '">' + m[1] + '<small>' + m[2] + '</small></button>';
-      }).join('') + '</div>' +
+      }).join('') + '</div>' + hizCiz() +
       '<p class="y-ipucu" hidden>Zeg de âyet uit je hoofd. Tik op een verborgen woord als je het niet meer weet. <span class="tr" lang="tr">Âyeti ezberden söyle. Hatırlamadığın gizli kelimeye dokun, görünür.</span></p></div>';
   }
   function ayetListesi(ayetler) {
@@ -2951,11 +2961,19 @@ window.DERS = {
     });
   }
   govde.addEventListener('click', function (e) {
+    var hz = e.target.closest ? e.target.closest('.y-hiz') : null;
+    if (hz) {
+      var yeni = Number(hz.dataset.hiz) === 0.75 ? 0.75 : 1;
+      yaz('dersler-hiz', yeni);
+      govde.querySelectorAll('.y-hiz').forEach(function (d) { d.setAttribute('aria-pressed', Number(d.dataset.hiz) === yeni ? 'true' : 'false'); });
+      if (kelimeSesi && kelimeSesi.getAttribute('data-ad').indexOf('ayet/') === 0) kelimeSesi.defaultPlaybackRate = kelimeSesi.playbackRate = yeni;   // çalarken de değişir
+      return;
+    }
     var b = e.target.closest ? e.target.closest('.y-mod') : null;
     if (b) {
       var kok = b.closest('.blok'), ol = kok && kok.querySelector('.ayetler'), m = b.dataset.m;
       if (!ol) return;
-      kok.querySelectorAll('.y-mod').forEach(function (d) { d.setAttribute('aria-pressed', d === b ? 'true' : 'false'); });
+      kok.querySelectorAll('.y-mod:not(.y-hiz)').forEach(function (d) { d.setAttribute('aria-pressed', d === b ? 'true' : 'false'); });
       ol.classList.remove('ym-yari', 'ym-ilk', 'ym-gizli');
       ol.querySelectorAll('.kw.ac').forEach(function (w) { w.classList.remove('ac'); });
       ilkBol(ol, m === 'ilk');
