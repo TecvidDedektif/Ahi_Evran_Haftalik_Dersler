@@ -30,6 +30,7 @@
      haftalar/<hafta>/ezber/<uid>     { ad, tamam }   eski haftalık ezber onayı (hâlâ okunur; yenisi ezberler/<uid>)
     ezberler/<uid>                   { ad, liste, son }   ezber karnesi: hocanın derste dinleyip onayladığı dualar ve sûreler
      rozetler/<uid>                   { ad, sayi, liste, son }   çocuğun rozetleri
+     girisler/<uid>                   { son }   çocuğun siteye son girdiği gün (günde bir yazılır); sadece hoca okur
      Namaz çizelgesi ve "Ezberledim" gönderilmez; sadece çocuğun cihazında kalır.
 
    Günde bir hak: deneme oyun BAŞLARKEN sunucuya yazılır. Kurallar aynı gün
@@ -303,6 +304,8 @@ window.TABLO = (function () {
     belge: function (yol) { return hocaOku(yol).then(function (r) { return r.durum === 404 ? null : alanlar(r.json.fields); }); },
     // Çocuk: kendi haftalık ilerlemesi ve rozetleri (sunucu saatiyle)
     ilerlemeYaz: function (hafta, uid, o) { return yazilar([guncelleme('haftalar/' + hafta + '/ilerleme/' + uid, o, null, ['son'])], true); },
+    // Çocuk: "bugün siteye girdim" (sadece sunucu saati yazılır)
+    girisYaz: function (uid) { return yazilar([guncelleme('girisler/' + uid, {}, null, ['son'])], true); },
     rozetYaz: function (uid, o) { return yazilar([guncelleme('rozetler/' + uid, o, null, ['son'])], true); },
     // Hoca: ezber karnesi onayları (bütün liste yazılır). eskiHafta: onay kalkınca o haftanın eski onayı da silinir.
     ezberlerYaz: function (uid, ad, liste, eskiHafta) {

@@ -472,7 +472,7 @@ DERS.haftaEkle({
     tecvid: [
       { kaynak: 'Fetih 6', hedef: 'lazim', dogru: [5],
         kelimeler: ['وَيُعَذِّبَ', 'ٱلْمُنَـٰفِقِينَ', 'وَٱلْمُنَـٰفِقَـٰتِ', 'وَٱلْمُشْرِكِينَ', 'وَٱلْمُشْرِكَـٰتِ', 'ٱلظَّآنِّينَ', 'بِٱللَّهِ', 'ظَنَّ', 'ٱلسَّوْءِ ۚ', 'عَلَيْهِمْ', 'دَآئِرَةُ', 'ٱلسَّوْءِ ۖ', 'وَغَضِبَ', 'ٱللَّهُ', 'عَلَيْهِمْ', 'وَلَعَنَهُمْ', 'وَأَعَدَّ', 'لَهُمْ', 'جَهَنَّمَ ۖ', 'وَسَآءَتْ', 'مَصِيرًۭا'],
-        aciklama: { nl: 'Na de med-letter komt een şedde: Lâzım, altijd 6 tellen.', tr: 'Med harfinden sonra şedde geliyor: Lâzım, her zaman 6 hareke.' } },
+        aciklama: { nl: 'Na de med-letter komt een şedde: Lâzım, altijd 4 elif lang.', tr: 'Med harfinden sonra şedde geliyor: Lâzım, her zaman 4 elif miktarı.' } },
       { kaynak: 'Fetih 6', hedef: 'lin', dogru: [8, 11],
         kelimeler: ['وَيُعَذِّبَ', 'ٱلْمُنَـٰفِقِينَ', 'وَٱلْمُنَـٰفِقَـٰتِ', 'وَٱلْمُشْرِكِينَ', 'وَٱلْمُشْرِكَـٰتِ', 'ٱلظَّآنِّينَ', 'بِٱللَّهِ', 'ظَنَّ', 'ٱلسَّوْءِ ۚ', 'عَلَيْهِمْ', 'دَآئِرَةُ', 'ٱلسَّوْءِ ۖ', 'وَغَضِبَ', 'ٱللَّهُ', 'عَلَيْهِمْ', 'وَلَعَنَهُمْ', 'وَأَعَدَّ', 'لَهُمْ', 'جَهَنَّمَ ۖ', 'وَسَآءَتْ', 'مَصِيرًۭا'],
         aciklama: { nl: 'Twee keer hetzelfde woord, allebei bij een stopteken. Stop je daar, dan is het Medd-i Lîn: sakin vav na een üstün, en de hemze wordt sakin.', tr: 'Aynı kelime iki kez, ikisi de durak işaretinde. Orada durursan Medd-i Lîn olur: üstünden sonra sakin vav, hemze de sakin olur.' } },
@@ -721,7 +721,7 @@ DERS.haftaEkle({
         'Munfasıl',
         'Lîn',
       ],
-      dogru: 0, aciklama: { nl: 'Na de med-letter komt een şedde: Lâzım, altijd 6 tellen.', tr: 'Med harfinden sonra şedde geliyor: Lâzım, her zaman 6 hareke.' } },
+      dogru: 0, aciklama: { nl: 'Na de med-letter komt een şedde: Lâzım, altijd 4 elif lang.', tr: 'Med harfinden sonra şedde geliyor: Lâzım, her zaman 4 elif miktarı.' } },
     { konu: 'kuran',
       soru: { nl: 'Welke medd zit hier in (âyet 6)?', tr: 'Burada hangi med var? (6. âyet)' }, ar: 'دَآئِرَةُ',
       secenekler: [
