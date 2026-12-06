@@ -1089,3 +1089,33 @@ button.ek-ic:disabled { opacity:.6 }
 .sp-kod input { font:inherit; font-size:22px; letter-spacing:.2em; padding:10px 14px; width:9em; border:1.5px solid var(--cizgi); border-radius:10px; background:var(--kart); color:var(--metin) }
 .sp-kod[hidden], .sp-kod-hata[hidden] { display:none }
 .sp-kod-hata { color:#c0392b; font-weight:600; margin:0 0 10px }
+
+/* Canlı yarış: son soru bonus etiketi */
+.bonus-etiket { display:inline-flex; flex-direction:column; align-items:center; padding:6px 14px; border-radius:999px; background:#ffd84d; color:#3a2a00; font-weight:800; font-size:clamp(15px,1.8vw,22px); line-height:1.15; animation:bonus-nabiz 1.2s ease-in-out infinite }
+.bonus-etiket .tr { font-weight:600; font-size:.8em }
+.oyuncu-no + .bonus-etiket { margin:0 auto 8px; display:flex; width:max-content }
+@keyframes bonus-nabiz { 50% { transform:scale(1.06) } }
+@media (prefers-reduced-motion:reduce) { .bonus-etiket { animation:none } }
+/* Quiz şıklarının harfi (A B C D) */
+.secenek:has(.sik-harf) { display:grid; grid-template-columns:auto 1fr; align-items:center; column-gap:.6em }
+.secenek .sik-yazi { min-width:0 }
+.secenek .sik-harf { display:inline-grid; place-items:center; width:1.8em; height:1.8em; border-radius:50%; background:rgba(0,0,0,.08); font-weight:800; font-size:.95em; line-height:1; vertical-align:middle }
+.secenek.dogru .sik-harf, .secenek.yanlis .sik-harf { background:rgba(255,255,255,.35) }
+
+/* Hoca: çocuğun son girişi */
+.cocuk-liste .son-giris { display:block; color:var(--ok) }
+.cocuk-liste .son-giris.eski { color:var(--soluk) }
+.cocuk-liste .son-giris.yok { color:var(--no) }
+
+/* Giriş uyarısı ve "girdin" işareti */
+.giris-uyari { display:block; margin:12px 0; padding:12px 14px; border-radius:12px; border:2px solid #e0a800; background:#fff4cc; color:#4a3500; text-decoration:none }
+.giris-uyari .tr { display:block; font-weight:600; margin-top:2px }
+.sinif-serit .girdin { display:block; color:var(--ok); font-weight:700 }
+.uyari-not { font-weight:700; color:var(--no) }
+
+/* Âyet dinlerken okunan kelime sarı (YouTube'daki gibi göz takibi) */
+.ayet .kw { border-radius:6px; transition:background-color .12s ease, box-shadow .12s ease }
+.ayet .kw.okunan { background:#ffe14d; color:#1d1600; box-shadow:0 0 0 3px #ffe14d }
+.ayetler.ym-yari .ayet .kw:nth-child(even):not(.ac).okunan, .ayetler.ym-gizli .ayet .kw:not(.ac).okunan { background:#ffe14d; box-shadow:0 0 0 3px #ffe14d }
+.ayetler.ym-ilk .ayet .kw.okunan .h1 { color:#1d1600 }
+@media (prefers-reduced-motion:reduce) { .ayet .kw { transition:none } }

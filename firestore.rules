@@ -97,6 +97,15 @@ service cloud.firestore {
       allow delete: if hoca();
     }
 
+    // girisler/<uid>: çocuğun siteye son girdiği an. Çocuk sadece kendi satırına, sadece sunucu saatini yazar; sadece hoca okur.
+    match /girisler/{uid} {
+      allow get, list: if hoca();
+      allow create, update: if request.auth != null && request.auth.uid == uid && listede(uid)
+        && request.resource.data.keys().hasOnly(['son'])
+        && request.resource.data.son == request.time;
+      allow delete: if hoca();
+    }
+
     // rozetler/<uid>: çocuğun kazandığı rozetler
     match /rozetler/{uid} {
       function sekil() {

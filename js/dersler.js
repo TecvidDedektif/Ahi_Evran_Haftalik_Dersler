@@ -293,15 +293,18 @@ window.DERS = {
   // Havuzdan her seferinde "goster" kadar soru gelir (varsayılan 6). Cevaplanan soruya "Geri" ile dönülür:
   // seçilen cevap ve açıklama görünür ama değiştirilemez (yıldızlar adil kalsın).
   var QUIZ_ADET = 6;
+  // Şıkların başındaki harf: A, B, C, D (derste "B dedim" demek kolay olsun)
+  function harfEtiketi(j) { return '<b class="sik-harf" aria-hidden="true">' + 'ABCDEFGH'.charAt(j) + '</b>'; }
   function quizKur(kok, b, yer) {
     var ic = kok.querySelector('.oyun-ic'), sorular, cevaplar;
     function goster(i) {
+      kelimeSusur();
       var s = sorular[i], c = cevaplar[i], cevapli = c !== undefined, son = i + 1 === sorular.length;
       ic.innerHTML = '<p class="sayac">Vraag ' + (i + 1) + ' van ' + sorular.length + '<span class="tr" lang="tr"> · Soru ' + (i + 1) + ' / ' + sorular.length + '</span></p>' +
         '<div class="soru">' + soruAr(s.ar) + iki(s.soru) + '</div><div class="secenekler">' +
         s.karisik.map(function (x, j) {
           var sinif = !cevapli ? '' : x.dogru ? ' dogru' : j === c ? ' yanlis' : '';
-          return '<button type="button" class="secenek' + sinif + '" data-j="' + j + '" data-d="' + (x.dogru ? 1 : 0) + '"' + (cevapli ? ' disabled' : '') + '>' + secenekYazi(x.x) + '</button>';
+          return '<button type="button" class="secenek' + sinif + '" data-j="' + j + '" data-d="' + (x.dogru ? 1 : 0) + '"' + (cevapli ? ' disabled' : '') + '>' + harfEtiketi(j) + '<span class="sik-yazi">' + secenekYazi(x.x) + '</span></button>';
         }).join('') + '</div>' +
         '<div class="sonuc" role="status">' + (cevapli ? '<div class="geri-bildirim ' + (s.karisik[c].dogru ? 'dogru' : 'yanlis') + '"><b>' + (s.karisik[c].dogru ? 'Goed! · Doğru!' : 'Bijna! · Neredeyse!') + '</b>' +
           (s.aciklama ? iki(s.aciklama) : '') + '</div>' : '') + '</div>' +
@@ -442,7 +445,7 @@ window.DERS = {
     muttasil: { ad: 'Muttasıl', ipucu: { nl: 'Eén hokje', tr: 'Tek kutu' }, neden: { nl: 'Med-letter en hemze in hetzelfde woord: Muttasıl, 4 tellen.', tr: 'Med harfi ile hemze aynı kelimede: Muttasıl, 4 hareke.' } },
     munfasil: { ad: 'Munfasıl', ipucu: { nl: 'Twee hokjes', tr: 'İki kutu' }, neden: { nl: 'Med-letter aan het einde, hemze in het volgende woord: Munfasıl, 4 tellen.', tr: 'Med harfi kelime sonunda, hemze sonraki kelimede: Munfasıl, 4 hareke.' }, kopru: true },
     ariz: { ad: 'Ârız', ipucu: { nl: 'Stoppen aan het eind', tr: 'Durakta (vakıf)' }, neden: { nl: 'Na de med-letter komt de laatste letter. Stop je daar, dan wordt die letter sakin: Medd-i ‘Ârız. Je mag 2, 4 of 6 tellen rekken; in de les rekken we 4. Lees je door zonder te stoppen, dan is het een gewone Tabiî.', tr: 'Med harfinden sonra son harf gelir. Orada durunca o harf sakin olur: Medd-i Ârız. 2, 4 ya da 6 hareke uzatılabilir; derste 4 hareke uzatıyoruz. Durmadan devam edersen normal tabiî med gibi okunur.' } },
-    lazim: { ad: 'Lâzım', ipucu: { nl: 'Şedde of sukûn', tr: 'Şedde ya da sükûn' }, neden: { nl: 'Na de med-letter komt een şedde of sukûn: Lâzım, 6 tellen.', tr: 'Med harfinden sonra şedde ya da sükûn: Lâzım, 6 hareke.' } },
+    lazim: { ad: 'Lâzım', ipucu: { nl: 'Şedde of sukûn', tr: 'Şedde ya da sükûn' }, neden: { nl: 'Na de med-letter komt een şedde of sukûn: Lâzım, je rekt 4 elif lang.', tr: 'Med harfinden sonra şedde ya da sükûn: Lâzım, 4 elif miktarı uzatılır.' } },
     lin: { ad: 'Lîn', ipucu: { nl: 'Zachte letter + stop', tr: 'Lîn harfi + durak' }, neden: { nl: 'Een sakin vav of ye na een üstün is een zachte letter (lîn). Stop je op de letter erna, dan wordt die sakin: Medd-i Lîn. Je mag 2, 4 of 6 tellen rekken. Lees je door zonder te stoppen, dan rek je niet.', tr: 'Üstünden sonra gelen sakin vav ya da ye lîn harfidir. Ondan sonraki harfte durunca o harf sakin olur: Medd-i Lîn. 2, 4 ya da 6 hareke uzatılabilir. Durmadan devam edersen uzatılmaz.' } },
   };
   function meddDugmeleri(secenekler) {
@@ -459,6 +462,7 @@ window.DERS = {
   function meddKur(kok, b, yer) {
     var ic = kok.querySelector('.oyun-ic'), liste, sira, dogru;
     function soru() {
+      kelimeSusur();
       var k = liste[sira], ses = sesAdi(k.yazi);     // ses varsa kelimeye dokununca okunur (Quran.com kelime kaydı ya da Husarî)
       ic.innerHTML = '<p class="sayac">Woord ' + (sira + 1) + ' van ' + liste.length + '<span class="tr" lang="tr"> · Kelime ' + (sira + 1) + ' / ' + liste.length + '</span></p>' +
         '<div class="medd-kelime">' + (ses ? '<button type="button" class="kelime-yer kelime-ses" data-ses="' + esc(ses) + '" aria-label="' + esc(k.okunus || '') + ' · Luister · Dinle">' : '<div class="kelime-yer">') +
@@ -557,7 +561,34 @@ window.DERS = {
       '<button type="button" class="dinle tekrarla" data-ses="ayet/' + esc(a.ses) + '" aria-pressed="false" aria-label="Herhalen · Tekrar et">' + TEKRAR_SVG +
       '<span>Herhaal<small>Tekrar</small></span><b class="kac" aria-hidden="true"></b></button></span>';
   }
+  // ---- Sarı kelime takibi: âyet çalarken okunan kelime sarı olur (zamanlar: tecvid/zamanlar.js, Quran.com) ----
+  var takip = null;                                   // { a, kelimeler, z, kare, son }
+  function takipDur() {
+    if (!takip) return;
+    cancelAnimationFrame(takip.kare);
+    takip.kelimeler.forEach(function (w) { w.classList.remove('okunan'); });
+    takip = null;
+  }
+  function takipBasla(a, ad, dugme) {
+    takipDur();
+    var z = ad.indexOf('ayet/') === 0 && window.AYET_ZAMAN && window.AYET_ZAMAN[ad.slice(5)], li = dugme && dugme.closest('li');
+    var kelimeler = li ? Array.prototype.slice.call(li.querySelectorAll('.ayet .kw')) : [];
+    if (!z || kelimeler.length !== z.length) return;   // kelime sayısı tutmazsa yanlış kelimeyi boyamayalım
+    var t = takip = { a: a, kelimeler: kelimeler, z: z, kare: 0, son: -1 };
+    (function adim() {
+      if (takip !== t) return;
+      var c = a.currentTime, i = -1;
+      if (!a.paused) for (var k = 0; k < z.length; k++) if (c >= z[k][0] - 0.05 && c < z[k][1]) { i = k; break; }
+      if (i !== t.son) {
+        if (t.son >= 0) kelimeler[t.son].classList.remove('okunan');
+        if (i >= 0) kelimeler[i].classList.add('okunan');
+        t.son = i;
+      }
+      t.kare = requestAnimationFrame(adim);
+    })();
+  }
   function kelimeSusur() {
+    takipDur();
     clearTimeout(tekrarZamani); tekrarZamani = null;
     if (kelimeSesi) { try { kelimeSesi.pause(); } catch (e) {} kelimeSesi = null; }
     if (kelimeDugmesi) {
@@ -577,6 +608,7 @@ window.DERS = {
     try {
       var a = sesYap(ad), kac = 0;
       kelimeSesi = a; kelimeDugmesi = dugme || null;
+      takipBasla(a, ad, dugme);
       if (dugme) { dugme.classList.add('caliyor'); if (tekrar) dugme.setAttribute('aria-pressed', 'true'); }
       var cal = function () {
         kac++;
@@ -586,6 +618,7 @@ window.DERS = {
       };
       a.addEventListener('ended', function () {
         if (kelimeSesi !== a) return;
+        if (dugme && !dugme.isConnected) { kelimeSusur(); return; }   // düğme ekrandan kalktı (sonraki soru): susar
         if (tekrar) tekrarZamani = setTimeout(function () { if (kelimeSesi === a) cal(); }, TEKRAR_ARA);
         else kelimeSusur();
       });
@@ -938,6 +971,8 @@ window.DERS = {
         }).join('') + '</ul>' : '') +
         (eski.length ? '<p class="sayac">Eerder op dit apparaat<span class="tr" lang="tr"> · Bu cihazda daha önce</span></p><div class="eski">' +
           eski.map(function (ad) { return '<button type="button" class="eski-ad" data-ad="' + esc(ad) + '">+ ' + esc(ad) + '</button>'; }).join('') + '</div>' : '') +
+        '<p class="not uyari-not">Let op: punten van deze klaswedstrijd blijven op dit apparaat en gaan niet naar Mijn klas.' + (zorVar ? ' Voor het scorebord: speel de moeilijke wedstrijd (ingelogd).' : '') +
+        '<span class="tr" lang="tr">Dikkat: bu sınıf yarışının puanı bu cihazda kalır, Sınıfım tablosuna gitmez.' + (zorVar ? ' Tabloya puan için giriş yapıp Zor yarışı oyna.' : '') + '</span></p>' +
         '<p class="not">Eén telefoon of het grote scherm, om de beurt. Alleen spelen kan ook. Namen blijven op dit apparaat, er wordt niets verstuurd. ' +
         '<span class="tr" lang="tr">Tek telefon ya da büyük ekran, sırayla. Tek başına da oynanır. İsimler bu cihazda kalır, hiçbir yere gönderilmez.</span></p>' +
         '<button type="button" class="dugme ana buyuk yaris-basla"' + (oyuncular.length ? '' : ' disabled') + '>Start de wedstrijd<small>Yarışı başlat</small></button></section>' +
@@ -1494,6 +1529,7 @@ window.DERS = {
         (dogru === i ? '<span class="cs-tik">✓<span class="gizli"> Goed · Doğru</span></span>' : '') + '</li>';
     }).join('') + '</ol>';
   }
+  var BONUS_ETIKET = '<span class="bonus-etiket">⭐ Bonusvraag: dubbele punten!<span class="tr" lang="tr">Bonus soru: çift puan!</span></span>';
   function canliSure(sn) {
     return '<div class="sure" role="timer" aria-label="Tijd · Süre"><div class="sure-yol"><div class="sure-cubuk"></div></div><span class="sure-sn">' + sn + '</span></div>';
   }
@@ -1705,6 +1741,7 @@ window.DERS = {
     }
     function canliUst(s) {
       return '<div class="canli-ust"><span class="soru-no">Vraag ' + (oyun.no + 1) + ' / ' + oyun.toplam + '<span class="tr" lang="tr"> · Soru ' + (oyun.no + 1) + ' / ' + oyun.toplam + '</span></span>' +
+        (oyun.no + 1 === oyun.toplam ? BONUS_ETIKET : '') +
         '<span class="konu-etiket">' + esc(s.konu.nl) + '<span class="tr" lang="tr"> · ' + esc(s.konu.tr) + '</span></span></div>';
     }
     function canliSoruMetni(s, renkli) {
@@ -1764,6 +1801,7 @@ window.DERS = {
           if (p.secim !== s.dogru) return;
           var oran = Math.min(1, Math.max(0, ((p.zaman || o.basla) - o.basla) / (o.sure * 1000)));
           x.son = Math.round(CANLI.enCok - (CANLI.enCok - CANLI.enAz) * oran);
+          if (o.no + 1 === o.toplam) x.son *= 2;                  // son soru bonus: çift puan
           x.puan += x.son; x.dogru = true;
         });
         o.durum = 'cevap'; o.dogruSecim = s.dogru; o.dagilim = dag;
@@ -1921,7 +1959,8 @@ window.DERS = {
       function soruGoster(o) {
         var no = o.no, gorulme = Date.now(), sure = o.sure * 1000 - 300;
         if (cevaplar[no] != null) { gonderildi(cevaplar[no]); return; }
-        ic.innerHTML = '<p class="oyuncu-no">Vraag ' + (no + 1) + ' / ' + o.toplam + '<span class="tr" lang="tr"> · Soru ' + (no + 1) + ' / ' + o.toplam + '</span></p>' + canliSure(o.sure) +
+        ic.innerHTML = '<p class="oyuncu-no">Vraag ' + (no + 1) + ' / ' + o.toplam + '<span class="tr" lang="tr"> · Soru ' + (no + 1) + ' / ' + o.toplam + '</span></p>' +
+          (no + 1 === o.toplam ? BONUS_ETIKET : '') + canliSure(o.sure) +
           '<div class="oyuncu-soru">' + (o.soru && o.soru.ar ? (/[()\[\]{}]/.test(o.soru.ar) ? '<div class="kelime-yer">' + kelimeCiz(o.soru.ar, 'med') + '</div>' : soruAr(o.soru.ar)) : '') +
           '<p>' + esc(o.soru ? o.soru.nl : '') + '</p>' + (o.soru && o.soru.tr ? '<p class="tr" lang="tr">' + esc(o.soru.tr) + '</p>' : '') + '</div>' +
           '<div class="cevap-dugmeler n' + o.secenekler.length + '">' + o.secenekler.map(function (c, i) {
@@ -2289,7 +2328,7 @@ window.DERS = {
     var o = h.odev, k = odevKayit(h), ez = ezberBlogu(h), n = testAdet(h), teslim = odevTeslim(h);
     var html = '<div class="odev"><h1>Huiswerk van week ' + esc(h.no) + '<span class="tr" lang="tr">' + esc(h.no) + '. haftanın ödevleri</span></h1>' +
       (teslim ? '<p class="giris">Maak het af vóór de les op ' + esc(teslim.nl) + '. <span class="tr" lang="tr">' + esc(teslim.tr) + ' dersine kadar bitir.</span></p>' : '') +
-      '<div class="odev-ozet" role="status"></div>';
+      girisUyarisi() + '<div class="odev-ozet" role="status"></div>';
 
     if (ez) html += '<section class="blok odev-parca renk-ezber" data-parca="ezber">' + odevBaslik('ezber', nl(ez.konu.ad), tr(ez.konu.ad)) +
       '<p>Luister naar elke âyet, zeg hem na en leer de sûre uit je hoofd. In de les lees je hem voor aan je leraar.<span class="tr" lang="tr">Her âyeti dinle, tekrar et ve sûreyi ezberle. Derste hocana ezberden okursun.</span></p>' +
@@ -2388,6 +2427,10 @@ window.DERS = {
         var secili = [], yanlis = 0, eksik = 0;
         dugmeler.forEach(function (b, j) { if (b.getAttribute('aria-pressed') === 'true') secili.push(j); });
         secili.forEach(function (j) { if (x.dogru.indexOf(j) === -1) { yanlis++; dugmeler[j].classList.add('yanlis'); } });
+        // Yanlış seçilenler kısa bir süre kırmızı görünür, sonra kendiliğinden kalkar: çocuk tek tek kapatmak zorunda kalmaz
+        if (yanlis) setTimeout(function () {
+          dugmeler.forEach(function (b) { if (b.classList.contains('yanlis')) { b.classList.remove('yanlis'); b.setAttribute('aria-pressed', 'false'); } });
+        }, 1500);
         x.dogru.forEach(function (j) { if (secili.indexOf(j) === -1) eksik++; });
         if (!yanlis && !eksik) {
           if (!k.tecvid) k.tecvid = [];
@@ -2398,7 +2441,7 @@ window.DERS = {
         }
         if (window.SES) SES.cal('yanlis');
         sonuc.innerHTML = '<div class="geri-bildirim yanlis"><b>Nog niet · Henüz değil</b>' +
-          (yanlis ? '<p>' + yanlis + (yanlis > 1 ? ' woorden passen' : ' woord past') + ' niet bij de regel (rood).</p><p class="tr" lang="tr">' + yanlis + ' kelime kurala uymuyor (kırmızı).</p>' : '') +
+          (yanlis ? '<p>' + yanlis + (yanlis > 1 ? ' woorden passen' : ' woord past') + ' niet bij de regel (rood, verdwijnt zo).</p><p class="tr" lang="tr">' + yanlis + ' kelime kurala uymuyor (kırmızı, birazdan kalkar).</p>' : '') +
           (eksik ? '<p>Je mist nog ' + eksik + (eksik > 1 ? ' woorden' : ' woord') + '.</p><p class="tr" lang="tr">' + eksik + ' kelime daha var.</p>' : '') + '</div>';
       });
     });
@@ -2453,7 +2496,19 @@ window.DERS = {
       throw e;
     });
   }
+  // Giriş yapmış çocuk siteyi açınca günde bir kez "son giriş" yazılır (hoca kimin girdiğini görsün). Hata olursa sessizce geçer.
+  function girisGunuYaz() {
+    var T = window.TABLO, hs = T && T.hesap();
+    if (!hs || hs.kullanici === 'hoca' || !T.sinif.girisYaz) return;
+    var g = gunAnahtari(Date.now()), o = oku('dersler-giris-gunu', null);
+    if (o && o.uid === hs.uid && o.gun === g) return;
+    benKimim().then(function (ben) {
+      if (!ben) return;
+      return T.sinif.girisYaz(ben.uid).then(function () { yaz('dersler-giris-gunu', { uid: ben.uid, gun: g }); });
+    }).catch(function () {});
+  }
   function sinifGonderSonra() {
+    girisGunuYaz();
     if (!window.TABLO || !TABLO.hesap()) return;
     clearTimeout(gonderZamani);
     gonderZamani = setTimeout(function () { sinifGonder(); }, 2000);
@@ -2515,6 +2570,7 @@ window.DERS = {
         });
       });
     }));
+    if (hocaMi) isler.push(T.sinif.liste('girisler').then(function (l) { l.forEach(function (d) { al(d.id).sonGiris = d.son || null; }); }, function () {}));   // kurallar yayınlanmadıysa boş geçer
     if (hocaMi) isler.push(T.sinif.liste('ogrenciler').then(function (l) { l.forEach(function (d) { var x = al(d.id, d.ad); x.ad = d.ad; x.kullanici = d.kullanici || ''; x.listede = true; }); }));
     return Promise.all(isler).then(function () {
       var l = Object.keys(kisi).map(function (k) { return kisi[k]; });
@@ -2522,6 +2578,14 @@ window.DERS = {
       if (hocaMi) l = l.filter(function (x) { return x.listede; });
       return l;
     });
+  }
+  // Hoca listesinde: çocuğun siteye son girdiği gün
+  function sonGirisYazi(t) {
+    if (!t) return '<small class="son-giris yok">Nog nooit ingelogd · Hiç giriş yapmadı</small>';
+    var gun = Math.round((Date.parse(gunAnahtari(Date.now())) - Date.parse(gunAnahtari(t))) / 864e5);
+    var nl = gun <= 0 ? 'vandaag' : gun === 1 ? 'gisteren' : new Intl.DateTimeFormat('nl-NL', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/Amsterdam' }).format(new Date(t));
+    var trr = gun <= 0 ? 'bugün' : gun === 1 ? 'dün' : new Intl.DateTimeFormat('tr-TR', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/Amsterdam' }).format(new Date(t));
+    return '<small class="son-giris' + (gun > 7 ? ' eski' : '') + '">Laatst ingelogd: ' + esc(nl) + ' · Son giriş: ' + esc(trr) + '</small>';
   }
   function haftaPuani(w) { return w ? w.yildiz * PUAN.yildiz + w.avci * PUAN.avci + w.test * PUAN.test + w.zor * PUAN.zor + (w.ezber ? PUAN.ezber : 0) : 0; }
   function genelPuan(x) { return Object.keys(x.haftalar).reduce(function (t, id) { return t + haftaPuani(x.haftalar[id]); }, 0) + (x.ezberEk || 0) * PUAN.ezber + x.rozet * PUAN.rozet; }
@@ -2692,7 +2756,7 @@ window.DERS = {
         '<p class="uyari sinif-uyari" role="alert"></p><button type="submit" class="dugme ana">Toevoegen<small>Ekle</small></button></form><div class="yeni-cocuk" role="status"></div></section>' +
         '<section class="blok hoca-arac"><h3>Leerlingen · ' + kayitli.length + '<small class="tr" lang="tr">Çocuklar · ' + kayitli.length + '</small></h3>' +
         (kayitli.length ? '<ul class="cocuk-liste">' + kayitli.map(function (x) {
-          return '<li data-uid="' + esc(x.uid) + '"><span><b>' + esc(x.ad) + '</b><small>' + esc(x.kullanici || '') + '</small></span><button type="button" class="dugme kucuk cocuk-cikar">Verwijderen<small>Listeden çıkar</small></button></li>';
+          return '<li data-uid="' + esc(x.uid) + '"><span><b>' + esc(x.ad) + '</b><small>' + esc(x.kullanici || '') + '</small>' + sonGirisYazi(x.sonGiris) + '</span><button type="button" class="dugme kucuk cocuk-cikar">Verwijderen<small>Listeden çıkar</small></button></li>';
         }).join('') + '</ul>' : '<p class="not">Nog geen leerlingen. <span class="tr" lang="tr">Henüz çocuk yok.</span></p>') + '</section>';
     }
     function hocaBagla() {
@@ -2742,7 +2806,16 @@ window.DERS = {
   }
   function sinifSeridi() {
     var hs = window.TABLO && TABLO.hesap();
-    return '<a class="yaris-serit sinif-serit" href="#/sinif"><span>Mijn klas: ranglijst en jouw groei<small class="tr" lang="tr">Sınıfım: puan tablosu ve gelişimin' + (hs ? '' : ' · giriş yap') + '</small></span><span class="ok" aria-hidden="true">›</span></a>';
+    return '<a class="yaris-serit sinif-serit" href="#/sinif"><span>Mijn klas: ranglijst en jouw groei<small class="tr" lang="tr">Sınıfım: puan tablosu ve gelişimin' + (hs ? '' : ' · giriş yap') + '</small>' +
+      (hs && hs.kullanici !== 'hoca' ? '<small class="girdin">✓ Ingelogd als ' + esc(hs.kullanici) + ' · ' + esc(hs.kullanici) + ' olarak girdin</small>' : '') +
+      '</span><span class="ok" aria-hidden="true">›</span></a>';
+  }
+  // Giriş yapmamış çocuğa: puanları sınıf tablosuna gitmez
+  function girisUyarisi() {
+    var T = window.TABLO;
+    if (!T || T.hesap()) return '';
+    return '<a class="giris-uyari" href="#/sinif"><b>⚠️ Je bent niet ingelogd: je punten gaan niet naar Mijn klas. Tik hier om in te loggen.</b>' +
+      '<span class="tr" lang="tr">Giriş yapmadın: puanların Sınıfım tablosuna gitmez. Giriş yapmak için buraya dokun.</span></a>';
   }
 
   // =========================================================
@@ -2840,8 +2913,8 @@ window.DERS = {
       '<span class="hedef-yol" role="progressbar" aria-label="Klasdoel · Sınıf hedefi" aria-valuemin="0" aria-valuemax="' + h + '" aria-valuenow="' + Math.min(toplam, h) + '"><span style="width:' + y + '%"></span></span>' +
       '<p class="not">Alle dua’s en sûres die de leraar in de les heeft gehoord, van de hele klas samen. <span class="tr" lang="tr">Hocanın derste dinlediği bütün dua ve sûreler, bütün sınıfın toplamı.</span></p></div>';
   }
-  var EZBER_GIZLILIK = '<p class="not sinif-gizlilik">Alleen voor de klas: je ziet dit pas als je bent ingelogd. Op de server staan je voornaam, je punten, je badges en welke dua’s en sûres je leraar in de les heeft gehoord. Je gebedenlijst, “Ik ken hem uit mijn hoofd” en “In het gebed gelezen” blijven op je eigen apparaat.' +
-    '<span class="tr" lang="tr">Sadece sınıf için: giriş yapınca görürsün. Sunucuda ön adın, puanların, rozetlerin ve hocanın derste dinlediği dua ve sûreler durur. Namaz çizelgen, “Ezberledim” ve “Namazda okudum” sadece kendi cihazında kalır.</span></p>';
+  var EZBER_GIZLILIK = '<p class="not sinif-gizlilik">Alleen voor de klas: je ziet dit pas als je bent ingelogd. Op de server staan je voornaam, je punten, je badges, welke dua’s en sûres je leraar in de les heeft gehoord en de dag dat je laatst op de site was (alleen je leraar ziet dat). Je gebedenlijst, “Ik ken hem uit mijn hoofd” en “In het gebed gelezen” blijven op je eigen apparaat.' +
+    '<span class="tr" lang="tr">Sadece sınıf için: giriş yapınca görürsün. Sunucuda ön adın, puanların, rozetlerin, hocanın derste dinlediği dua ve sûreler ve siteye son girdiğin gün durur (bunu sadece hocan görür). Namaz çizelgen, “Ezberledim” ve “Namazda okudum” sadece kendi cihazında kalır.</span></p>';
 
   // ---------- Ezber yardımcısı: kelimeleri gizle ----------
   var YARDIM = [['hepsi', 'Alles', 'Hepsi'], ['yari', 'Om en om', 'Bir atlayarak'], ['ilk', 'Eerste letter', 'İlk harfler'], ['gizli', 'Alles weg', 'Hepsi gizli']];
