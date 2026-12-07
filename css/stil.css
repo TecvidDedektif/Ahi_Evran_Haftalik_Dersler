@@ -1124,3 +1124,23 @@ button.ek-ic:disabled { opacity:.6 }
 .y-hiz-satir { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:8px }
 .y-hiz-ad { font-weight:700; font-size:14px; margin-inline-end:4px }
 .y-hiz-ad small { display:block; font-weight:600; font-size:12px; color:var(--tr) }
+
+/* Veliler için kontrol listesi */
+.odev-serit + .veli-serit { margin-top:-12px }
+.veli-bilgi { padding:10px 12px; border-radius:10px; background:var(--acik); font-size:15px }
+.veli-bilgi.gorur { background:var(--okbg); color:var(--metin) }
+.veli-bilgi .tr { display:block; margin-top:2px }
+.veli-sayac { font-weight:800; font-size:20px; margin:14px 0 6px }
+.veli-liste { list-style:none; margin:0; padding:0; display:grid; gap:10px }
+.veli-liste li { display:flex; gap:8px; align-items:stretch }
+.veli-madde { flex:1; display:flex; gap:10px; align-items:flex-start; text-align:start; padding:12px; border-radius:12px; border:2px solid var(--cizgi); background:var(--kart); color:inherit; font:inherit; font-weight:600; cursor:pointer }
+.veli-madde small { display:block; font-weight:500; color:var(--tr) }
+.veli-madde .odev-tik { flex:none; width:28px; height:28px }
+.veli-madde[aria-pressed="true"] { border-color:var(--ok); background:var(--okbg) }
+.veli-madde[aria-pressed="true"] .odev-tik circle { fill:var(--ok); stroke:var(--ok) }
+.veli-madde[aria-pressed="true"] .odev-tik path { stroke:#fff }
+.veli-git { flex:none; display:flex; flex-direction:column; justify-content:center; padding:0 12px; border-radius:12px; border:2px solid var(--cizgi); color:var(--metin); text-decoration:none; font-weight:700; font-size:14px; text-align:center }
+.veli-git small { font-weight:500 }
+.sinif-liste .veli-say, .veli-say { font-size:13px; font-weight:700; color:var(--soluk); white-space:nowrap }
+.veli-say.var { color:var(--ok) }
+.veli .giris .tr { display:block; margin-top:4px }

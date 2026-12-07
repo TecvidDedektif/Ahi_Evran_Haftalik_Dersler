@@ -468,6 +468,8 @@ DERS.haftaEkle({
   ],
 
   // Ödevler (#/hafta-12/odev): bkz. hafta-10.js
+  // Veliler için kontrol listesinde (#/hafta-12/veli) evde konuşulacak soru
+  veli: { soru: { nl: 'Wat zou jij het moeilijkst vinden als je vast? En wat kunnen we thuis doen om bescheiden te zijn, zoals onze Profeet (s.a.s.)?', tr: 'Oruç tutsan en çok neyi zor bulurdun? Peygamberimiz (s.a.s.) gibi mütevazı olmak için evde ne yapabiliriz?' } },
   odev: {
     tecvid: [
       { kaynak: 'Fetih 6', hedef: 'lazim', dogru: [5],

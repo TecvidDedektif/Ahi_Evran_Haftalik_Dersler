@@ -2317,6 +2317,64 @@ window.DERS = {
     return '<a class="yaris-serit odev-serit" href="#/' + esc(h.id) + '/odev"><span>Huiswerk van deze week · ' + d.tamam + '/' + d.toplam +
       '<small class="tr" lang="tr">Bu haftanın ödevleri · ' + d.tamam + '/' + d.toplam + '</small></span><span class="ok" aria-hidden="true">›</span></a>';
   }
+  // ---- Veliler için: haftanın kontrol listesi (her hafta konulardan kendiliğinden kurulur) ----
+  function veliMaddeleri(h) {
+    if (!h || !h.konular) return [];
+    var ez = ezberBlogu(h), konular = h.konular.filter(function (k) { return !ez || k !== ez.konu; });
+    var l = [{ id: 'konu', nl: 'Ik heb met mijn kind gepraat over de onderwerpen van deze week: ' + konular.map(function (k) { return nl(k.kisa); }).join(', ') + '.',
+      tr: 'Bu haftanın konularını çocuğumla konuştum: ' + konular.map(function (k) { return tr(k.kisa); }).join(', ') + '.', link: '#/' + h.id + '/' + konular[0].id }];
+    if (ez) {
+      l.push({ id: 'dinle', nl: 'We hebben samen geluisterd naar: ' + nl(ez.konu.ad) + '.', tr: 'Birlikte dinledik: ' + tr(ez.konu.ad) + '.', link: '#/' + h.id + '/' + ez.konu.id });
+      l.push({ id: 'ezber', nl: 'Mijn kind heeft de ezber aan mij voorgelezen.', tr: 'Çocuğum ezberini bana okudu.' });
+    }
+    if (h.odev) l.push({ id: 'odev', nl: 'Ik heb gekeken of het huiswerk af is.', tr: 'Ödevlerinin bitip bitmediğine baktım.', link: '#/' + h.id + '/odev' });
+    if (h.veli && h.veli.soru) l.push({ id: 'soru', nl: 'We hebben thuis deze vraag besproken: “' + h.veli.soru.nl + '”', tr: 'Evde bu soruyu konuştuk: “' + h.veli.soru.tr + '”' });
+    return l;
+  }
+  function veliKayit(h) { var t = oku('dersler-veli', {}); return (t && t[h.id]) || {}; }
+  function veliDurum(h) {
+    var m = veliMaddeleri(h), k = veliKayit(h);
+    return { toplam: m.length, tamam: m.filter(function (x) { return k[x.id]; }).length };
+  }
+  function veliSeridi(h) {
+    if (!veliMaddeleri(h).length) return '';
+    var d = veliDurum(h);
+    return '<a class="yaris-serit odev-serit veli-serit" href="#/' + esc(h.id) + '/veli"><span>👪 Voor ouders · ' + d.tamam + '/' + d.toplam +
+      '<small class="tr" lang="tr">Veliler için · ' + d.tamam + '/' + d.toplam + '</small></span><span class="ok" aria-hidden="true">›</span></a>';
+  }
+  function veliSayfasi(h) {
+    document.title = 'Voor ouders · week ' + h.no + ' · Ahi Evran Camii';
+    ust.className = 'ust';
+    ust.innerHTML = '<div class="kap"><a class="geri" href="#/' + esc(h.id) + '">‹ Week ' + esc(h.no) + '<small class="tr" lang="tr">' + esc(h.no) + '. hafta</small></a>' +
+      '<span class="marka kucuk">Voor ouders<small class="tr" lang="tr">Veliler için</small></span></div>';
+    var m = veliMaddeleri(h), T = window.TABLO, hs = T && T.hesap(), cocuk = hs && hs.kullanici !== 'hoca';
+    function ciz() {
+      var k = veliKayit(h), d = veliDurum(h);
+      govde.innerHTML = '<div class="odev veli"><h1>Week ' + esc(h.no) + ': thuis meedoen<span class="tr" lang="tr">' + esc(h.no) + '. hafta: evde birlikte</span></h1>' +
+        '<p class="giris">Beste ouders, zo helpt u uw kind deze week. Vink af wat u gedaan heeft.<span class="tr" lang="tr">Değerli veliler, bu hafta çocuğunuza böyle destek olabilirsiniz. Yaptıklarınızı işaretleyin.</span></p>' +
+        (cocuk ? '<p class="veli-bilgi gorur">✓ De leraar ziet hoeveel punten u heeft afgevinkt (alleen het aantal).<span class="tr" lang="tr">Hocamız kaç maddeyi işaretlediğinizi görür (sadece sayıyı).</span></p>'
+               : '<p class="veli-bilgi">Uw vinkjes blijven op deze telefoon. Wilt u dat de leraar ze ziet? Open deze lijst op de telefoon waarop uw kind is ingelogd.<span class="tr" lang="tr">İşaretleriniz bu telefonda kalır. Hocanın görmesini istiyorsanız bu listeyi çocuğunuzun giriş yaptığı telefonda açın.</span></p>') +
+        '<p class="veli-sayac" role="status">' + d.tamam + ' / ' + d.toplam + (d.tamam === d.toplam ? ' · Maşallah! Barakallahu fikum 🌟' : '') + '</p>' +
+        '<ul class="veli-liste">' + m.map(function (x) {
+          return '<li><button type="button" class="veli-madde" data-id="' + esc(x.id) + '" aria-pressed="' + (k[x.id] ? 'true' : 'false') + '">' + ODEV_TIK +
+            '<span>' + esc(x.nl) + '<small class="tr" lang="tr">' + esc(x.tr) + '</small></span></button>' +
+            (x.link ? '<a class="veli-git" href="' + esc(x.link) + '">Openen<small>Aç</small></a>' : '') + '</li>';
+        }).join('') + '</ul></div>';
+      govde.querySelectorAll('.veli-madde').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var t = oku('dersler-veli', {}) || {}, kk = t[h.id] || {}, id = b.dataset.id;
+          if (kk[id]) delete kk[id]; else kk[id] = 1;
+          t[h.id] = kk; yaz('dersler-veli', t);
+          var once = d.tamam; ciz();
+          var yeni = veliDurum(h);
+          if (yeni.tamam > once && window.SES) SES.cal(yeni.tamam === yeni.toplam ? 'rekor' : 'dogru');
+          sinifGonderSonra();
+        });
+      });
+    }
+    ciz();
+  }
+
   var ODEV_TIK = '<svg class="odev-tik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
   function odevBaslik(id, nlB, trB) { return '<h3 data-parca-baslik="' + id + '">' + ODEV_TIK + '<span>' + nlB + '<small class="tr" lang="tr">' + trB + '</small></span></h3>'; }
 
@@ -2533,6 +2591,13 @@ window.DERS = {
           return T.sinif.ilerlemeYaz(h.id, ben.uid, yeni).then(function () { g.haftalar[h.id] = { yildiz: yeni.yildiz, avci: yeni.avci, test: yeni.test }; });
         }));
       });
+      // Veli kontrol listesi: sadece işaretli madde sayısı gider (azalırsa da güncellenir)
+      if (!g.veli) g.veli = {};
+      tabloHaftalari().forEach(function (h) {
+        var v = veliDurum(h);
+        if (!v.toplam || g.veli[h.id] === v.tamam || (!v.tamam && g.veli[h.id] === undefined)) return;
+        isler.push(T.sinif.veliYaz(h.id, ben.uid, v.tamam, v.toplam).then(function () { g.veli[h.id] = v.tamam; }));
+      });
       var benim = ROZETLER.filter(function (r) { return rozet.k[r.id]; }).map(function (r) { return r.id; });
       if (benim.length && benim.length !== g.rozet) {
         isler.push(T.sinif.belge('rozetler/' + ben.uid).then(function (s) {
@@ -2571,6 +2636,9 @@ window.DERS = {
         });
       });
     }));
+    if (hocaMi) haftalar.forEach(function (h) {
+      isler.push(T.sinif.liste('haftalar/' + h.id + '/veli').then(function (l) { l.forEach(function (d) { hafta(al(d.id), h.id).veli = [d.sayi || 0, d.toplam || 0]; }); }, function () {}));   // kurallar yayınlanmadıysa boş geçer
+    });
     if (hocaMi) isler.push(T.sinif.liste('girisler').then(function (l) { l.forEach(function (d) { al(d.id).sonGiris = d.son || null; }); }, function () {}));   // kurallar yayınlanmadıysa boş geçer
     if (hocaMi) isler.push(T.sinif.liste('ogrenciler').then(function (l) { l.forEach(function (d) { var x = al(d.id, d.ad); x.ad = d.ad; x.kullanici = d.kullanici || ''; x.listede = true; }); }));
     return Promise.all(isler).then(function () {
@@ -2656,6 +2724,7 @@ window.DERS = {
         return '<li class="' + (benMi ? 'ben' : '') + (odak === o.x.uid ? ' odak' : '') + (sira === 1 && o.p > 0 ? ' s1' : '') + '" data-uid="' + esc(o.x.uid) + '">' +
           '<span class="sira-no">' + sira + '</span><button type="button" class="sinif-ad">' + esc(o.x.ad || '?') + (benMi ? '<small> · jij · sen</small>' : '') + '</button>' +
           '<span class="rozet-say" title="Badges · Rozetler">' + MADALYA_MINI + o.x.rozet + '</span>' +
+          (hocaMi && gorunum === 'hafta' && veliMaddeleri(h || {}).length ? '<span class="veli-say' + (w.veli && w.veli[0] ? ' var' : '') + '" title="Ouders · Veli">👪 ' + (w.veli ? w.veli[0] + '/' + w.veli[1] : '–') + '</span>' : '') +
           (hocaMi && gorunum === 'hafta' && h && ezberBlogu(h) && haftaPlani(h) ? '<button type="button" class="ezber-onay" aria-pressed="' + (w.ezber ? 'true' : 'false') + '" aria-label="Ezber ' + esc(o.x.ad) + '">Ezber</button>' : '') +
           '<b class="sinif-puan">' + o.p + '</b></li>';
       }).join('');
@@ -2914,8 +2983,8 @@ window.DERS = {
       '<span class="hedef-yol" role="progressbar" aria-label="Klasdoel · Sınıf hedefi" aria-valuemin="0" aria-valuemax="' + h + '" aria-valuenow="' + Math.min(toplam, h) + '"><span style="width:' + y + '%"></span></span>' +
       '<p class="not">Alle dua’s en sûres die de leraar in de les heeft gehoord, van de hele klas samen. <span class="tr" lang="tr">Hocanın derste dinlediği bütün dua ve sûreler, bütün sınıfın toplamı.</span></p></div>';
   }
-  var EZBER_GIZLILIK = '<p class="not sinif-gizlilik">Alleen voor de klas: je ziet dit pas als je bent ingelogd. Op de server staan je voornaam, je punten, je badges, welke dua’s en sûres je leraar in de les heeft gehoord en de dag dat je laatst op de site was (alleen je leraar ziet dat). Je gebedenlijst, “Ik ken hem uit mijn hoofd” en “In het gebed gelezen” blijven op je eigen apparaat.' +
-    '<span class="tr" lang="tr">Sadece sınıf için: giriş yapınca görürsün. Sunucuda ön adın, puanların, rozetlerin, hocanın derste dinlediği dua ve sûreler ve siteye son girdiğin gün durur (bunu sadece hocan görür). Namaz çizelgen, “Ezberledim” ve “Namazda okudum” sadece kendi cihazında kalır.</span></p>';
+  var EZBER_GIZLILIK = '<p class="not sinif-gizlilik">Alleen voor de klas: je ziet dit pas als je bent ingelogd. Op de server staan je voornaam, je punten, je badges, welke dua’s en sûres je leraar in de les heeft gehoord en de dag dat je laatst op de site was en hoeveel punten je ouders hebben afgevinkt (alleen je leraar ziet die twee). Je gebedenlijst, “Ik ken hem uit mijn hoofd” en “In het gebed gelezen” blijven op je eigen apparaat.' +
+    '<span class="tr" lang="tr">Sadece sınıf için: giriş yapınca görürsün. Sunucuda ön adın, puanların, rozetlerin, hocanın derste dinlediği dua ve sûreler siteye son girdiğin gün ve velilerinin kaç madde işaretlediği durur (bu ikisini sadece hocan görür). Namaz çizelgen, “Ezberledim” ve “Namazda okudum” sadece kendi cihazında kalır.</span></p>';
 
   // ---------- Ezber yardımcısı: kelimeleri gizle ----------
   var YARDIM = [['hepsi', 'Alles', 'Hepsi'], ['yari', 'Om en om', 'Bir atlayarak'], ['ilk', 'Eerste letter', 'İlk harfler'], ['gizli', 'Alles weg', 'Hepsi gizli']];
@@ -3828,7 +3897,7 @@ window.DERS = {
     var i = h.konular.indexOf(konu), sonraki = h.konular[i + 1];
     govde.innerHTML = '<nav class="sekmeler" aria-label="Onderwerpen · Konular">' + sekmeler + '</nav>' +
       '<a class="yaris-serit" href="#/' + esc(h.id) + '/yaris"><span>Wedstrijd: wie weet het meeste?<small class="tr" lang="tr">Yarış: en çok kim biliyor?</small></span><span class="ok" aria-hidden="true">›</span></a>' +
-      odevSeridi(h) +
+      odevSeridi(h) + veliSeridi(h) +
       '<article class="konu renk-' + esc(konu.renk) + '"><header class="konu-bas"><h1>' + nl(konu.ad) + '</h1><p class="tr" lang="tr">' + tr(konu.ad) + '</p></header>' +
       bloklar +
       (sonraki ? '<p class="devam"><a class="dugme" href="#/' + esc(h.id) + '/' + esc(sonraki.id) + '">Volgende: ' + nl(sonraki.kisa) + '<small>Sıradaki: ' + tr(sonraki.kisa) + '</small></a></p>'
@@ -3959,6 +4028,7 @@ window.DERS = {
     else if (p[2] === 'yaris') { acik = null; kalemGoster(false); yarisSayfasi(h); }
     else if (p[2] === 'zor') { acik = null; kalemGoster(false); zorSayfasi(h); }
     else if (p[2] === 'odev') { acik = null; kalemGoster(false); odevSayfasi(h); }
+    else if (p[2] === 'veli') { acik = null; kalemGoster(false); veliSayfasi(h); }
     else haftaSayfasi(h, p[2]);
     var kap = ust.querySelector('.kap');
     if (kap && window.SES) kap.appendChild(SES.dugme());
