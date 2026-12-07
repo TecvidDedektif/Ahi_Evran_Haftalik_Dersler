@@ -497,6 +497,8 @@ DERS.haftaEkle({
   // Doğru seçenek her zaman ilk sıraya yazılır, ekranda karıştırılır.
   // =========================================================
   // Ödevler (#/hafta-11/odev): bkz. hafta-10.js
+  // Veliler için kontrol listesinde (#/hafta-11/veli) evde konuşulacak soru
+  veli: { soru: { nl: 'Wanneer had jij moed nodig om de waarheid te zeggen?', tr: 'Doğruyu söylemek için ne zaman cesarete ihtiyaç duydun?' } },
   odev: {
     tecvid: [
       { kaynak: 'Yâsîn 71', hedef: 'ariz', dogru: [11],

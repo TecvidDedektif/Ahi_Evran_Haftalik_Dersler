@@ -415,6 +415,8 @@ DERS.haftaEkle({
   // Ödevler (#/hafta-10/odev): ezber bu haftanın ezber bloğundan, test haftanın bütün mini quiz sorularından gelir.
   // tecvid: âyetteki kelimeler sırayla (Quran.com metni), dogru: doğru kelimelerin sırası (0'dan başlar).
   // gorev: 'namaz' = 7 günlük namaz çizelgesi; ya da { maddeler: [...], enAz: n } = en az n tanesini yap.
+  // Veliler için kontrol listesinde (#/hafta-10/veli) evde konuşulacak soru
+  veli: { soru: { nl: 'Wat vind jij het moeilijkst aan het gebed, en hoe kunnen we het samen makkelijker maken?', tr: 'Namazda seni en çok ne zorluyor, birlikte nasıl kolaylaştırabiliriz?' } },
   odev: {
     tecvid: [
       { kaynak: 'Yâsîn 56', hedef: 'muttasil', dogru: [5],
