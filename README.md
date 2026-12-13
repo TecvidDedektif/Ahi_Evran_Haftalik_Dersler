@@ -183,6 +183,7 @@ Konu renkleri (`renk`): `ibadet` yeşil, `siyer` turuncu, `kuran` mavi, `ezber` 
 | `medd` | "Hangi med?" oyunu, yıldız verir. Cevaptan önce sadece med harfi mavi (nereye bakacağını gösterir), cevaptan sonra hepsi renkli ve kutulu. Kelime seçilemez (tablette "arama" açılmasın) | `secenekler`, `kelimeler` (`tur`, `yazi`, `okunus`, `nl`, `tr`, `kaynak`), isteğe bağlı `adet`: her türden eşit sayıda seçilecek kelime sayısı |
 | `baglanti` | Başka bir sayfaya düğme; `#/` ile başlayan adres site içinde açılır | `metin`, `dugme`, `adres` |
 | `surpriz` | Sadece hoca koduyla görünür. Hoca derste kendi cihazından bir ses kaydı seçer (kayıt siteye yüklenmez, saklanmaz); çalarken sahneler sırayla değişir, sonunda "Bu ses kimin?" sorulur | `baslik`, `sahneler: [{ arka, ogeler, nl, tr }]` |
+| `kalkotur` | Kalk-otur: ekranda bir cümle; doğruysa ayağa kalk, yanlışsa otur. Hoca çoğunluğun cevabına dokunur, doğru cevap ve açıklama çıkar. `cumleler: [{ dogru, nl, tr, aciklama }]` (bkz. hafta-14.js) |
 | `ornekler` | Renkli işaretli örnek kelimeler | `kelimeler` (`tur`, `yazi`, `okunus`, `nl`, `tr`, `kaynak`) |
 
 `quiz` içinde `dogru`, doğru seçeneğin sırasıdır ve 0'dan başlar. Seçenekler ekranda karıştırılır.

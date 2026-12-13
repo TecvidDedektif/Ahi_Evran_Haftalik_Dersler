@@ -107,6 +107,16 @@ window.KELIME_SES = {
   "بَ{لْ}": "48-12-1",   // 48:12 kalkale yok
   "شَغَلَ{تْ}نَا": "48-11-6",   // 48:11 kalkale yok
   "يَ{مْ}لِكُ": "48-11-19",   // 48:11 kalkale yok
+  // 14. hafta: idgâm-ı maal gunne oyunu
+  "حَرَ{جٌ} {وَ}لَا": "48-17-4-5",   // Fetih 17 idgam maalgunne
+  "وَمَ{ن} {يُ}طِعِ": "48-17-13-14",   // Fetih 17 idgam maalgunne
+  "وَمَ{ن} {يَ}تَوَلَّ": "48-17-23-24",   // Fetih 17 idgam maalgunne
+  "وَلِ{يًّ}ا {وَ}لَا": "48-22-10-11",   // Fetih 22 idgam maalgunne
+  "عَابِ{دٌ} {مَّ}ا": "109-4-3-4",   // Kâfirûn 4 idgam maalgunne
+  "جُو{عٍ} {وَ}ءَامَنَهُم": "106-4-4-5",   // Kureyş 4 idgam maalgunne
+  "قَوْ{مٍ} {أُ}وْلِي": "48-16-7-8",   // Fetih 16 idgam idgamyok
+  "أَجْ{رً}ا {حَ}سَنًا": "48-16-18-19",   // Fetih 16 idgam idgamyok
+  "عَذَا{بً}ا {أَ}لِيمًا": "48-16-27-28",   // Fetih 16 idgam idgamyok
 };
 
 /* Husarî'nin muallim kıraatinden çalınan parçalar: sûrenin kaydında [sûre, baş, son] saniye
@@ -116,6 +126,16 @@ window.KELIME_SES = {
    Quran.com'un kelime kelime kaydından çalar: https://audio.qurancdn.com/wbw/SSS_AAA_KKK.mp3
    Zamanlar, eski kesimlerin sûre kaydındaki yerinden bulundu (araclar/ses/BENIOKU.md). */
 window.SES_KAYNAK = {
+  // 14. hafta: iki kelimelik idgâm örnekleri
+  "48-17-4-5": [48, 620.7, 623.08],
+  "48-17-13-14": [48, 636.3, 638.4],
+  "48-17-23-24": [48, 655.8, 658.45],
+  "48-22-10-11": [48, 809.79, 812.52],
+  "109-4-3-4": [109, 29.75, 32.33],
+  "106-4-4-5": [106, 33.28, 37.52],
+  "48-16-7-8": [48, 561.35, 563.54],
+  "48-16-18-19": [48, 591.32, 593.4],
+  "48-16-27-28": [48, 607.28, 610.25],
   "ayet/1-1": [1, 0.19, 4.27],
   "ayet/1-2": [1, 7.98, 12.32],
   "ayet/1-3": [1, 16.25, 19.19],
@@ -123,6 +143,9 @@ window.SES_KAYNAK = {
   "ayet/1-5": [1, 28.03, 33.33],
   "ayet/1-6": [1, 37.2, 40.99],
   "ayet/1-7": [1, 44.49, 48.65, 52.54, 61.05],
+  "ayet/108-1": [108, 0.02, 6.6],
+  "ayet/108-2": [108, 9.37, 13.55],
+  "ayet/108-3": [108, 16.29, 21.75],
   "ayet/109-1": [109, 0.1, 6.07],
   "ayet/109-2": [109, 8.46, 14.19],
   "ayet/109-3": [109, 16.51, 25.06],
