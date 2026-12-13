@@ -19,5 +19,6 @@ DERS.gruplar([
     'hafta-11',
     'hafta-12',
     'hafta-13',
+    'hafta-14',
   ] },
 ]);

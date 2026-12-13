@@ -1144,3 +1144,19 @@ button.ek-ic:disabled { opacity:.6 }
 .sinif-liste .veli-say, .veli-say { font-size:13px; font-weight:700; color:var(--soluk); white-space:nowrap }
 .veli-say.var { color:var(--ok) }
 .veli .giris .tr { display:block; margin-top:4px }
+
+/* Kalk-otur oyunu */
+.kalkotur .ko-not { color:var(--soluk); margin:0 0 8px }
+.kalkotur .ko-not .tr { display:block }
+.ko-cumle { font-size:clamp(20px,2.6vw,32px); font-weight:800; line-height:1.3; margin:10px 0 16px }
+.ko-cumle .tr { display:block; font-size:.7em; font-weight:600; margin-top:6px }
+.ko-dugmeler { display:grid; grid-template-columns:1fr 1fr; gap:10px }
+.ko-dugme { display:flex; flex-direction:column; align-items:center; gap:4px; padding:16px 10px; border-radius:16px; border:3px solid var(--cizgi); background:var(--kart); color:var(--metin); font:inherit; font-weight:800; font-size:17px; cursor:pointer }
+.ko-dugme small { font-weight:600; font-size:14px; color:var(--tr) }
+.ko-dugme .ko-simge { font-size:40px; line-height:1 }
+.ko-dugme.kalk { border-color:#2e9e5b } .ko-dugme.otur { border-color:#d9822b }
+.ko-dugme.dogru { background:var(--okbg); border-color:var(--ok) }
+.ko-dugme.yanlis { opacity:.55 }
+.ko-cevap { font-size:22px; font-weight:800; margin:14px 0 4px }
+.ko-cevap.evet { color:var(--ok) } .ko-cevap.hayir { color:var(--no) }
+.ko-aciklama { margin:0 0 10px }

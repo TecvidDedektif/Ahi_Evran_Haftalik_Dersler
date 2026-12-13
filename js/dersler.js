@@ -436,6 +436,46 @@ window.DERS = {
     basla();
   }
 
+  // ---------- Kalk-otur: doğru mu yanlış mı (sınıfta hareketli tur) ----------
+  // Ekranda bir cümle çıkar. Sınıfta: doğru diyen ayağa kalkar, yanlış diyen oturur; hoca çoğunluğun
+  // cevabına dokunur. Evde çocuk kendisi seçer. Veri: { tur: 'kalkotur', baslik, cumleler: [{ nl, tr, dogru: true|false, aciklama }] }
+  BLOK.kalkotur = function (b, yer) {
+    return '<section class="blok oyun kalkotur" data-kalkotur="' + yer.bi + '"><h3>' + ikiSatir(b.baslik || { nl: 'Opstaan of zitten?', tr: 'Kalk mı otur mu?' }) + '</h3>' +
+      '<p class="ko-not">Klopt het? Sta op. Klopt het niet? Blijf zitten.<span class="tr" lang="tr">Doğruysa ayağa kalk, yanlışsa otur.</span></p><div class="oyun-ic"></div></section>';
+  };
+  function kalkoturKur(kok, b, yer) {
+    var ic = kok.querySelector('.oyun-ic'), liste, i, dogru;
+    function basla() { liste = karistir(b.cumleler.slice()); i = 0; dogru = 0; goster(); }
+    function goster() {
+      var c = liste[i];
+      ic.innerHTML = '<p class="sayac">' + (i + 1) + ' / ' + liste.length + '</p>' +
+        '<p class="ko-cumle">' + esc(c.nl) + '<span class="tr" lang="tr">' + esc(c.tr) + '</span></p>' +
+        '<div class="ko-dugmeler"><button type="button" class="ko-dugme kalk" data-c="1"><span class="ko-simge" aria-hidden="true">🧍</span>Klopt · sta op<small>Doğru · ayağa kalk</small></button>' +
+        '<button type="button" class="ko-dugme otur" data-c="0"><span class="ko-simge" aria-hidden="true">🪑</span>Klopt niet · zit<small>Yanlış · otur</small></button></div>' +
+        '<div class="sonuc" role="status"></div>';
+      ic.querySelectorAll('.ko-dugme').forEach(function (d) {
+        d.addEventListener('click', function () {
+          var secim = d.dataset.c === '1', iyi = secim === !!c.dogru;
+          if (iyi) dogru++;
+          if (window.SES) SES.cal(iyi ? 'dogru' : 'yanlis');
+          ic.querySelectorAll('.ko-dugme').forEach(function (x) { x.disabled = true; if ((x.dataset.c === '1') === !!c.dogru) x.classList.add('dogru'); else if (x === d) x.classList.add('yanlis'); });
+          ic.querySelector('.sonuc').innerHTML = '<p class="ko-cevap ' + (c.dogru ? 'evet' : 'hayir') + '">' + (c.dogru ? '✅ Het klopt! · <span lang="tr">Doğru!</span>' : '❌ Het klopt niet · <span lang="tr">Yanlış</span>') + '</p>' +
+            (c.aciklama ? '<p class="ko-aciklama">' + iki(c.aciklama) + '</p>' : '') +
+            '<button type="button" class="dugme ana sonraki">' + (i + 1 < liste.length ? 'Volgende<small>Sonraki</small>' : 'Klaar<small>Bitti</small>') + '</button>';
+          ic.querySelector('.sonraki').addEventListener('click', function () { i++; if (i < liste.length) goster(); else bitis(); });
+        });
+      });
+    }
+    function bitis() {
+      var y = dogru === liste.length ? 3 : dogru >= liste.length * 0.7 ? 2 : 1;
+      yildizVer(yer.hafta, yer.konu + ':' + yer.bi, y);
+      if (window.SES) SES.cal(y === 3 ? 'rekor' : 'bitis');
+      ic.innerHTML = '<div class="bitis">' + yildizCiz(y) + '<p>' + dogru + ' / ' + liste.length + '</p><button type="button" class="dugme ana tekrar">Opnieuw<small>Tekrar</small></button></div>';
+      ic.querySelector('.tekrar').addEventListener('click', basla);
+    }
+    basla();
+  }
+
   // ---------- Medd oyunu ----------
   var MEDD = {
     elif: { ad: 'Elif', ipucu: { nl: 'Na üstün', tr: 'Üstünden sonra' }, neden: { nl: 'De letter ervoor heeft een üstün: de elif maakt een lange “â”. Medd-i Tabiî, 2 tellen.', tr: 'Önceki harf üstünlü: elif uzun bir “â” sesi verir. Medd-i Tabiî, 2 hareke.' } },
@@ -447,6 +487,9 @@ window.DERS = {
     ariz: { ad: 'Ârız', ipucu: { nl: 'Stoppen aan het eind', tr: 'Durakta (vakıf)' }, neden: { nl: 'Na de med-letter komt de laatste letter. Stop je daar, dan wordt die letter sakin: Medd-i ‘Ârız. Je mag 2, 4 of 6 tellen rekken; in de les rekken we 4. Lees je door zonder te stoppen, dan is het een gewone Tabiî.', tr: 'Med harfinden sonra son harf gelir. Orada durunca o harf sakin olur: Medd-i Ârız. 2, 4 ya da 6 hareke uzatılabilir; derste 4 hareke uzatıyoruz. Durmadan devam edersen normal tabiî med gibi okunur.' } },
     lazim: { ad: 'Lâzım', ipucu: { nl: 'Şedde of sukûn', tr: 'Şedde ya da sükûn' }, neden: { nl: 'Na de med-letter komt een şedde of sukûn: Lâzım, je rekt 4 elif lang.', tr: 'Med harfinden sonra şedde ya da sükûn: Lâzım, 4 elif miktarı uzatılır.' } },
     lin: { ad: 'Lîn', ipucu: { nl: 'Zachte letter + stop', tr: 'Lîn harfi + durak' }, neden: { nl: 'Een sakin vav of ye na een üstün is een zachte letter (lîn). Stop je op de letter erna, dan wordt die sakin: Medd-i Lîn. Je mag 2, 4 of 6 tellen rekken. Lees je door zonder te stoppen, dan rek je niet.', tr: 'Üstünden sonra gelen sakin vav ya da ye lîn harfidir. Ondan sonraki harfte durunca o harf sakin olur: Medd-i Lîn. 2, 4 ya da 6 hareke uzatılabilir. Durmadan devam edersen uzatılmaz.' } },
+    // İdgâm-ı maal gunne (14. hafta): tenvin ya da sakin nun, sonraki kelimenin başındaki ي ن م و harfine katılır, genizden okunur
+    maalgunne: { ad: 'Maal Gunne', ipucu: { nl: 'Samensmelten met neusklank', tr: 'Katılır, genizden' }, neden: { nl: 'Tenvin of nun met sukûn, en het volgende woord begint met ي ن م of و: de nun smelt samen met die letter, met een neusklank (gunne). İdgâm-ı Maal Gunne.', tr: 'Tenvin ya da sakin nun; sonraki kelime ي ن م و harflerinden biriyle başlıyor: nun o harfe katılır, genizden okunur. İdgâm-ı Maal Gunne.' } },
+    idgamyok: { ad: 'Geen · Yok', ipucu: { nl: 'Geen idgâm', tr: 'İdgâm yok' }, neden: { nl: 'Na de tenvin of nun komt geen ي ن م و: je spreekt de nun duidelijk uit. Geen idgâm.', tr: 'Tenvin ya da sakin nundan sonra ي ن م و gelmiyor: nun açıkça okunur. İdgâm yok.' } },
     // Kalkale (13. hafta): kalkale harfleri ق ط ب ج د sakin olunca sarsılarak okunur
     sugra: { ad: 'Suğrâ', ipucu: { nl: 'Sukûn midden in', tr: 'Ortada sakin' }, neden: { nl: 'Een kalkale-letter (ق ط ب ج د) met sukûn midden in het woord of terwijl je doorleest: Kalkale-i Suğrâ. Hij stuitert licht.', tr: 'Kalkale harfi (ق ط ب ج د) kelimenin ortasında ya da okumaya devam ederken sakin: Kalkale-i Suğrâ. Hafifçe sarsılır.' } },
     kubra: { ad: 'Kübrâ', ipucu: { nl: 'Stoppen erop', tr: 'Üstünde durunca' }, neden: { nl: 'De kalkale-letter staat aan het eind en je stopt erop: hij wordt sakin en stuitert sterker. Kalkale-i Kübrâ. Met şedde is het nog sterker.', tr: 'Kalkale harfi sonda ve üstünde duruyorsun: sakin olur, daha kuvvetli sarsılır. Kalkale-i Kübrâ. Şeddeliyse daha da kuvvetli.' } },
@@ -3926,6 +3969,7 @@ window.DERS = {
       var si = govde.querySelector('[data-sirala="' + bi + '"]'); if (si) siralaKur(si, b, yer);
       var m = govde.querySelector('[data-medd="' + bi + '"]'); if (m) meddKur(m, b, yer);
       var sp = govde.querySelector('[data-surpriz="' + bi + '"]'); if (sp) surprizKur(sp);
+      var ko = govde.querySelector('[data-kalkotur="' + bi + '"]'); if (ko) kalkoturKur(ko, b, yer);
     });
   }
 
