@@ -5,6 +5,7 @@ Kullanım: git clone --depth 1 https://github.com/alperenugus/Kuran /tmp/kuran
           python3 araclar/kuran/hazirla.py /tmp/kuran/kuran.json kuran
 """
 import json, sys
+from tecvid import bul, sikistir
 kaynak, hedef = sys.argv[1], sys.argv[2]
 K = json.load(open(kaynak, encoding='utf-8'))
 cuz = {}
@@ -15,7 +16,8 @@ for s in K['surahs']:
         p = a['printed_page']
         j = min(30, (p - 1) // 20 + 1)
         assert j == a['juz'], (s['number'], a['ayah'])      # her cüz sayfa başında başlar
-        satir = [s['number'], a['ayah'], a['text_unicode']] + ([1] if a['sajda'] else [])
+        # [sûre, âyet, metin, secde mi, tecvid: '3,2t1,4m' = öncekinin sonundan uzaklık, uzunluk, kural kodu]
+        satir = [s['number'], a['ayah'], a['text_unicode'], 1 if a['sajda'] else 0, sikistir(bul(a['text_unicode']))]
         cuz.setdefault(j, {}).setdefault(str(p), []).append(satir)
         toplam += 1
 assert toplam == 6236 and sum(len(v) for v in cuz.values()) == 604
