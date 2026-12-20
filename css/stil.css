@@ -1293,7 +1293,7 @@ button.kr-dugme { width:100%; border:0; font-family:var(--f); cursor:pointer; li
 .ko-arac input { text-align:center }
 .ko-boy { grid-column:1/-1; display:flex; justify-content:flex-end; gap:8px }
 .ko-boy button { min-width:56px; min-height:44px; font:800 18px var(--f); border:2px solid var(--cizgi); border-radius:12px; background:var(--kart); color:var(--metin); cursor:pointer } .ko-boy button:disabled { opacity:.4 }
-.ko-kagit { background:color-mix(in srgb, #e0a100 5%, var(--kart)); border:1px solid color-mix(in srgb, #e0a100 45%, var(--cizgi)); border-radius:16px; padding:12px 16px 10px; margin-bottom:14px }
+.ko-kagit { background:var(--ko-krem); border:1px solid color-mix(in srgb, #b98a2f 55%, var(--ko-krem)); border-radius:16px; padding:12px 16px 10px; margin-bottom:14px }
 .ko-ust { display:flex; justify-content:space-between; gap:12px; font-size:14px; font-weight:600; color:var(--soluk); border-bottom:1px solid color-mix(in srgb, #e0a100 35%, var(--cizgi)); padding-bottom:8px }
 .ko-alt { text-align:center; font-weight:800; color:var(--soluk); padding-top:8px; border-top:1px solid color-mix(in srgb, #e0a100 35%, var(--cizgi)) }
 .ko-govde { min-height:50vh; padding:10px 0 14px } .ko-bekle { font-size:17px }
@@ -1308,3 +1308,20 @@ button.kr-dugme { width:100%; border:0; font-family:var(--f); cursor:pointer; li
 @media (min-width:700px) { .ko-arac { grid-template-columns:1.6fr 1fr 110px auto } .ko-boy { grid-column:auto } .ko-kagit { padding:16px 34px 12px } }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ko-no { color:#f0c04a } }
 :root[data-theme="dark"] .ko-no { color:#f0c04a }
+
+/* Krem zemin (basılı mushaf gibi) ve renkli tecvid */
+.kuran-oku, .kt-bilgi { --ko-krem:#fbf1d9; --kt-tabii:#1b5fd0; --kt-uzun:#d0202f; --kt-durak:#7a35c9; --kt-gunne:#14803f; --kt-ihfa:#b85c00; --kt-iklab:#c2188f; --kt-kalkale:#007f8f; --kt-katilir:#8a8471 }
+:root[data-theme="dark"] .kuran-oku, :root[data-theme="dark"] .kt-bilgi { --ko-krem:#26221a; --kt-tabii:#7fb0ff; --kt-uzun:#ff7a85; --kt-durak:#c9a6ff; --kt-gunne:#5fd892; --kt-ihfa:#ffb04d; --kt-iklab:#ff8ad8; --kt-kalkale:#4fd6e6; --kt-katilir:#9b937c }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kuran-oku, :root:not([data-theme="light"]) .kt-bilgi { --ko-krem:#26221a; --kt-tabii:#7fb0ff; --kt-uzun:#ff7a85; --kt-durak:#c9a6ff; --kt-gunne:#5fd892; --kt-ihfa:#ffb04d; --kt-iklab:#ff8ad8; --kt-kalkale:#4fd6e6; --kt-katilir:#9b937c } }
+.kt-tabii { --kt:var(--kt-tabii) } .kt-uzun { --kt:var(--kt-uzun) } .kt-durak { --kt:var(--kt-durak) } .kt-gunne { --kt:var(--kt-gunne) } .kt-ihfa { --kt:var(--kt-ihfa) } .kt-iklab { --kt:var(--kt-iklab) } .kt-kalkale { --kt:var(--kt-kalkale) } .kt-katilir { --kt:var(--kt-katilir) }
+.kt { color:var(--kt); cursor:pointer } .kt.secili { background:color-mix(in srgb, var(--kt) 22%, transparent); border-radius:6px }
+.kt-yok .kt, .kapali-tabii .kt.kt-tabii, .kapali-uzun .kt.kt-uzun, .kapali-durak .kt.kt-durak, .kapali-gunne .kt.kt-gunne, .kapali-ihfa .kt.kt-ihfa, .kapali-iklab .kt.kt-iklab, .kapali-kalkale .kt.kt-kalkale, .kapali-katilir .kt.kt-katilir { color:inherit; cursor:auto }
+.kt-kutu { margin-bottom:12px } .kt-ac { display:flex; align-items:center; gap:10px; font-weight:700; min-height:44px; line-height:1.2; cursor:pointer } .kt-ac small { display:block; font-weight:500; color:var(--tr) } .kt-ac input { width:24px; height:24px; accent-color:#b98a2f }
+.kt-liste { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 } .kt-grup { display:inline-flex; align-items:center; gap:7px; min-height:38px; padding:5px 12px; border-radius:999px; border:1.5px solid var(--cizgi); background:var(--kart); color:var(--metin); font:600 14px var(--f); cursor:pointer }
+.kt-grup i, .kt-bilgi i { width:13px; height:13px; border-radius:50%; background:var(--kt); flex:none; display:inline-block } .kt-grup[aria-pressed="false"] { opacity:.5; text-decoration:line-through } .kt-grup[aria-pressed="false"] i { background:var(--cizgi) }
+.kt-yok .kt-liste, .kt-yok .kt-ipucu { display:none } .kt-ipucu { font-size:14px }
+.kt-bilgi { position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex; align-items:flex-start; gap:10px; justify-content:space-between; max-width:860px; margin:0 auto; padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px)); background:var(--kart); border-top:3px solid #b98a2f; border-radius:18px 18px 0 0; box-shadow:0 -6px 24px rgba(0,0,0,.2) }
+.kt-bilgi[hidden] { display:none } .kt-bilgi b { display:flex; align-items:center; gap:8px; font-size:18px } .kt-bilgi a { font-weight:700; color:var(--kuran) } .kt-kapat { min-width:44px; min-height:44px; border:0; background:none; color:var(--soluk); font-size:20px; cursor:pointer }
+.ko-kagit .ko-sure { background:color-mix(in srgb, #b98a2f 24%, var(--ko-krem)); border:1px solid color-mix(in srgb, #b98a2f 55%, var(--ko-krem)) } .ko-kagit .ko-sure small { color:var(--metin) }
+.kt-ipucu { margin:0 0 14px }
+@media (max-width:699px) { .kt-liste { flex-wrap:nowrap; overflow-x:auto; margin-right:-16px; padding-right:16px; scrollbar-width:none } .kt-grup { flex:none } }

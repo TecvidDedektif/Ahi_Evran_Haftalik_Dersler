@@ -4170,7 +4170,7 @@ window.DERS = {
   }
 
   // ---- Okuma ekranı (#/kuran-oku, #/kuran-oku/<sayfa>) ----
-  // Metin ve sayfalar Diyanet mushafına göre: kuran/cuz-NN.json { sayfa: [[sûre, âyet, metin, secde?]...] }, sûre listesi kuran/dizin.js.
+  // Metin ve sayfalar Diyanet mushafına göre: kuran/cuz-NN.json { sayfa: [[sûre, âyet, metin, secde, tecvid]...] }, sûre listesi kuran/dizin.js.
   // Cihazda: dersler-kuran-yer { sayfa, boy }: kalınan sayfa ve yazı boyu.
   var KURAN_BOY = [24, 28, 32, 37, 43, 50, 60], kuranCuzleri = {}, kuranHedef = 0;
   function kuranSinirla(x) { x = parseInt(x, 10); return x >= 1 ? Math.min(KURAN.sayfa, x) : 1; }
@@ -4183,10 +4183,52 @@ window.DERS = {
   function kuranCuz(sayfa) { return Math.min(30, Math.floor((sayfa - 1) / 20) + 1); }
   function kuranCuzGetir(no) {
     if (!kuranCuzleri[no]) {
-      kuranCuzleri[no] = fetch('kuran/cuz-' + (no < 10 ? '0' : '') + no + '.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+      kuranCuzleri[no] = fetch('kuran/cuz-' + (no < 10 ? '0' : '') + no + '.json?v=2').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
       kuranCuzleri[no].catch(function () { delete kuranCuzleri[no]; });
     }
     return kuranCuzleri[no];
+  }
+  // Renkli tecvid. Kodları araclar/kuran/tecvid.py yazar; her kod bir renk grubuna bağlı. ders: #/tecvid/<id>
+  var KT_GRUP = [
+    ['tabii', 'Medd-i Tabiî', '1 elif · 2 tellen'], ['uzun', 'Uzun med', '4 · muttasıl, munfasıl, lâzım'], ['durak', 'Durakta med', 'ârız, lîn'],
+    ['gunne', 'Gunneli', 'gunne, maal gunne'], ['ihfa', 'İhfâ', ''], ['iklab', 'İklâb', ''], ['kalkale', 'Kalkale', ''], ['katilir', 'Katılır, okunmaz', 'bilâ gunne, şemsiyye'],
+  ];
+  var KT = {
+    t: ['tabii', 'Medd-i Tabiî', 'Rek de klank 2 tellen.', '2 hareke (1 elif) uzat.', 'tabii'],
+    s: ['uzun', 'Medd-i Muttasıl', 'Med-letter en hemze in hetzelfde woord: 4 tellen.', 'Med harfi ile hemze aynı kelimede: 4 hareke uzat.', 'muttasil'],
+    f: ['uzun', 'Medd-i Munfasıl', 'Med-letter aan het einde, hemze in het volgende woord: 4 tellen.', 'Med harfi kelime sonunda, hemze sonraki kelimede: 4 hareke uzat.', 'munfasil'],
+    l: ['uzun', 'Medd-i Lâzım', 'Na de med-letter komt een şedde of sukûn: 4 elif lang.', 'Med harfinden sonra şedde ya da sükûn: 4 elif miktarı uzat.', 'lazim'],
+    a: ['durak', 'Medd-i Ârız', 'Stop je hier, dan mag je 2, 4 of 6 tellen rekken.', 'Burada durunca 2, 4 ya da 6 hareke uzatabilirsin.', 'ariz'],
+    n: ['durak', 'Medd-i Lîn', 'Zachte vav of ye. Stop je hier, dan mag je rekken.', 'Lîn harfi: burada durunca uzatabilirsin.', 'lin'],
+    g: ['gunne', 'Gunne (şeddeli ن / م)', 'Houd de klank even vast in je neus.', 'Sesi genzinde biraz tut.'],
+    m: ['gunne', 'İdgâm-ı Maal Gunne', 'De nun smelt samen met ي ن م و, met neusklank.', 'Nun, ي ن م و harfine katılır; genizden okunur.'],
+    p: ['gunne', 'İdgâm-ı Misleyn Maal Gunne', 'Mim met sukûn en nog een mim: samen, met neusklank.', 'Sakin mim ile mim birleşir; genizden okunur.'],
+    i: ['ihfa', 'İhfâ', 'Verberg de nun: half uitspreken, met neusklank.', 'Nun gizlenir: tam okunmaz, genizden gelir.'],
+    d: ['ihfa', 'Dudak İhfâsı', 'Mim met sukûn vóór ب: zacht, met neusklank.', 'Sakin mimden sonra ب: dudaklar hafif kapanır, genizden okunur.'],
+    b: ['iklab', 'İklâb', 'Vóór ب wordt de nun een mim, met neusklank.', 'ب harfinden önce nun, mim gibi okunur; genizden.'],
+    k: ['kalkale', 'Kalkale-i Suğrâ', 'ق ط ب ج د met sukûn: laat de letter licht stuiteren.', 'Sakin ق ط ب ج د: harfi hafifçe sars.'],
+    K: ['kalkale', 'Kalkale-i Kübrâ', 'Stop je op ق ط ب ج د: laat de letter sterker stuiteren.', 'ق ط ب ج د üstünde durunca: harfi daha kuvvetli sars.'],
+    r: ['katilir', 'İdgâm-ı Bilâ Gunne', 'De nun verdwijnt in ل of ر, zonder neusklank.', 'Nun, ل ya da ر harfine katılır; genizden okunmaz.'],
+    e: ['katilir', 'İdgâm-ı Şemsiyye', 'Deze lam lees je niet: ga direct naar de volgende letter.', 'Bu lâm okunmaz: doğrudan sonraki harfe geç.'],
+    y: ['katilir', 'İdgâm', 'De eerste letter smelt samen met de tweede.', 'Birinci harf ikinciye katılır.'],
+  };
+  var AR_BAGLANMAZ = 'اأإآدذرزوؤةء';       // kendinden sonrakine bağlanmayan harfler
+  // Renkli parçanın kenarında harfler kopmasın (iPhone): bağlanan yere görünmez birleştirici (ZWJ)
+  function tecvidliMetin(t, k) {
+    var re = /(\d+),(\d+)([a-zA-Z])/g, m, son = 0, html = '';
+    function bagli(i) {                          // i sınırında iki harf birbirine bağlı mı
+      if (i <= 0 || i >= t.length || !/[\u0620-\u064a\u06cc]/.test(t.charAt(i)) || t.charAt(i) === 'ء') return false;
+      for (var j = i - 1; j >= 0; j--) { var c = t.charAt(j); if (/[\u0620-\u064a\u06cc]/.test(c)) return AR_BAGLANMAZ.indexOf(c) === -1; if (c === ' ' || c === '\u200c') return false; }
+      return false;
+    }
+    function parca(b, s) { return (bagli(b) ? '\u200d' : '') + esc(t.slice(b, s)) + (bagli(s) ? '\u200d' : ''); }
+    while ((m = re.exec(k))) {
+      var b = son + +m[1], s = b + +m[2];
+      if (b > son) html += parca(son, b);
+      html += '<span class="kt kt-' + KT[m[3]][0] + '" data-k="' + m[3] + '">' + parca(b, s) + '</span>';
+      son = s;
+    }
+    return html + (son < t.length ? parca(son, t.length) : '');
   }
   function arRakam(n) { return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); }); }
   function kuranMetni(ayetler) {
@@ -4199,7 +4241,7 @@ window.DERS = {
           (su[4] ? '<p class="ko-besmele" lang="ar" dir="rtl">' + esc(S.besmele) + '</p>' : '');
       }
       if (!acikP) { html += '<p class="ko-metin" lang="ar" dir="rtl">'; acikP = true; }
-      html += '<span class="ko-ayet">' + esc(a[2]) + (a[3] ? '\u00a0<span class="ko-secde" title="Secde âyeti">۩</span>' : '') + '\u00a0<span class="ko-no">\u06dd' + arRakam(a[1]) + '</span></span> ';
+      html += '<span class="ko-ayet">' + (a[4] ? tecvidliMetin(a[2], a[4]) : esc(a[2])) + (a[3] ? '\u00a0<span class="ko-secde" title="Secde âyeti">۩</span>' : '') + '\u00a0<span class="ko-no">\u06dd' + arRakam(a[1]) + '</span></span> ';
     });
     return html + (acikP ? '</p>' : '');
   }
@@ -4224,14 +4266,19 @@ window.DERS = {
       '<label>Djoez<small lang="tr">Cüz</small><select id="ko-cuz">' + cuzler + '</select></label>' +
       '<label>Pagina<small lang="tr">Sayfa</small><input id="ko-sayfa" type="number" inputmode="numeric" enterkeyhint="go" min="1" max="604" value="' + sayfa + '"></label>' +
       '<div class="ko-boy" role="group" aria-label="Lettergrootte · Yazı boyu"><button type="button" data-d="-1" aria-label="Kleiner · Küçült">A−</button><button type="button" data-d="1" aria-label="Groter · Büyüt">A+</button></div></div>' +
+      '<section class="kt-kutu"><label class="kt-ac"><input type="checkbox" id="kt-ac"><span>Tecvid in kleur<small lang="tr">Renkli tecvid</small></span></label>' +
+      '<div class="kt-liste" role="group" aria-label="Tecvid">' + KT_GRUP.map(function (g) {
+        return '<button type="button" class="kt-grup kt-' + g[0] + '" data-g="' + g[0] + '"><i aria-hidden="true"></i>' + g[1] + '</button>';
+      }).join('') + '</div></section>' +
       '<article class="ko-kagit"><div class="ko-ust"><span class="ko-ad"></span><span lang="tr">' + cuz + '. cüz</span></div>' +
       '<div class="ko-govde" aria-live="polite"><p class="not ko-bekle">Even laden… <span class="tr" lang="tr">Yükleniyor…</span></p></div>' +
       '<div class="ko-alt">' + sayfa + '</div></article>' +
+      '<p class="not kt-ipucu">Tik op een gekleurde letter: dan zie je de regel. Tik hierboven op een regel om die kleur uit te zetten. <span class="tr" lang="tr">Renkli harfe dokun, kuralı gör. Yukarıdaki kurala dokununca o renk kapanır.</span></p>' +
       '<button type="button" class="kr-dugme ko-okudum"></button><p class="kr-durum ko-durum" role="status"></p>' +
       '<nav class="ko-gezinti" aria-label="Pagina · Sayfa">' +
       '<button type="button" class="dugme ko-onceki"' + (sayfa === 1 ? ' disabled' : '') + '>‹ Vorige<small>Önceki sayfa</small></button>' +
       '<button type="button" class="dugme ko-sonraki"' + (sayfa === KURAN.sayfa ? ' disabled' : '') + '>Volgende ›<small>Sonraki sayfa</small></button></nav>' +
-      '<p class="not">Dezelfde pagina’s en paginanummers als de Diyanet-Koran in de moskee. <span class="tr" lang="tr">Sayfalar ve numaraları camideki Diyanet mushafıyla aynı.</span></p></div>';
+      '<p class="not">Dezelfde pagina’s en paginanummers als de Diyanet-Koran in de moskee. <span class="tr" lang="tr">Sayfalar ve numaraları camideki Diyanet mushafıyla aynı.</span></p></div><div class="kt-bilgi" role="status" hidden></div>';
 
     var el = function (q) { return govde.querySelector(q); };
     var boy = kuranYerOku().boy; if (!(boy >= 0 && boy < KURAN_BOY.length)) boy = window.innerWidth > 900 ? 4 : 1;
@@ -4242,6 +4289,37 @@ window.DERS = {
     boyla();
     govde.querySelectorAll('.ko-boy button').forEach(function (b) {
       b.addEventListener('click', function () { boy = Math.max(0, Math.min(KURAN_BOY.length - 1, boy + (+b.dataset.d))); kuranYerYaz({ boy: boy }); boyla(); });
+    });
+    // Renkli tecvid: aç/kapa, tek tek kapatılan kurallar (dersler-kuran-yer.tecvid / .kapali), dokununca kuralın adı
+    function tecvidUygula() {
+      var y = kuranYerOku(), acikMi = y.tecvid !== false, kapali = y.kapali || [];
+      el('#kt-ac').checked = acikMi;
+      el('.kuran-oku').classList.toggle('kt-yok', !acikMi);
+      KT_GRUP.forEach(function (g) { el('.kuran-oku').classList.toggle('kapali-' + g[0], kapali.indexOf(g[0]) !== -1); });
+      govde.querySelectorAll('.kt-grup').forEach(function (b) { b.setAttribute('aria-pressed', kapali.indexOf(b.dataset.g) === -1); });
+    }
+    tecvidUygula();
+    el('#kt-ac').addEventListener('change', function () { kuranYerYaz({ tecvid: this.checked }); bilgiKapat(); tecvidUygula(); });
+    el('.kt-liste').addEventListener('click', function (e) {
+      var b = e.target.closest('.kt-grup'); if (!b) return;
+      var l = (kuranYerOku().kapali || []).slice(), i = l.indexOf(b.dataset.g);
+      if (i === -1) l.push(b.dataset.g); else l.splice(i, 1);
+      kuranYerYaz({ kapali: l }); bilgiKapat(); tecvidUygula();
+    });
+    function bilgiKapat() { el('.kt-bilgi').hidden = true; var s = el('.kt.secili'); if (s) s.classList.remove('secili'); }
+    el('.ko-govde').addEventListener('click', function (e) {
+      var s = e.target.closest('.kt'), y = kuranYerOku();
+      bilgiKapat();
+      if (!s || y.tecvid === false) return;
+      var k = KT[s.dataset.k];
+      if ((y.kapali || []).indexOf(k[0]) !== -1) return;
+      s.classList.add('secili');
+      var kural = k[4] && D.tecvid && D.tecvid.kurallar.filter(function (x) { return x.id === k[4] && !kuralKilitli(x); })[0];
+      var kutu = el('.kt-bilgi');
+      kutu.innerHTML = '<div class="kt-' + k[0] + '"><b><i aria-hidden="true"></i>' + k[1] + '</b><p>' + k[2] + ' <span class="tr" lang="tr">' + k[3] + '</span></p>' +
+        (kural ? '<a href="#/tecvid/' + k[4] + '">Naar de les · <span lang="tr">Derse git</span> ›</a>' : '') + '</div><button type="button" class="kt-kapat" aria-label="Sluiten · Kapat">✕</button>';
+      kutu.hidden = false;
+      kutu.querySelector('.kt-kapat').addEventListener('click', bilgiKapat);
     });
     el('#ko-sure').addEventListener('change', function () {
       kuranHedef = +this.value;

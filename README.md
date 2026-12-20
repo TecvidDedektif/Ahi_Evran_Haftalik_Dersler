@@ -310,3 +310,6 @@ Bu özellik için **firestore.rules yeniden yayınlanmalı**.
 - Veri: `kuran/cuz-01.json` … `cuz-30.json` (açılınca sadece o cüz iner), sûre listesi `kuran/dizin.js`. Kaynak [alperenugus/Kuran](https://github.com/alperenugus/Kuran) (CC BY 4.0); `araclar/kuran/hazirla.py` üretir. **Elle değiştirme.**
 - Font Scheherazade New: Diyanet işaretlerinin hepsi var. Amiri'de bir kısmı eksik.
 - Bu ekran için yeni Firebase kuralı gerekmez.
+
+**Renkli tecvid.** Kuralları `araclar/kuran/tecvid.py` harekeli metinden bulur, `hazirla.py` her âyetin yanına yazar (`3,2t1,4m`: uzaklık, uzunluk, kural kodu; kodlar `js/dersler.js` içinde `KT`). 8 renk: tabiî, uzun med (muttasıl, munfasıl, lâzım), durakta med (ârız, lîn), gunneli, ihfâ, iklâb, kalkale, katılır/okunmaz. Âyet sonunda ve vakf-ı lâzımda durulur sayılır. Lafzatullah harf harf renklenmez. Renkler toptan ya da tek tek kapatılabilir; cihaz hatırlar. Sonuç [cpfair/quran-tajweed](https://github.com/cpfair/quran-tajweed) verisiyle karşılaştırıldı.
+Kural değişirse: `hazirla.py` yeniden çalıştırılır, `kuranCuzGetir` içindeki `?v=` artırılır.
