@@ -135,6 +135,19 @@ service cloud.firestore {
     }
 
     // rozetler/<uid>: çocuğun kazandığı rozetler
+    // Kur'an okuma takibi: çocuk kendi okuduğu sayfaları yazar (Diyanet mushafı sayfa numaraları), hoca okur
+    match /okumalar/{uid} {
+      allow get: if request.auth != null && (request.auth.uid == uid || hoca());
+      allow list, delete: if hoca();
+      allow create, update: if request.auth != null && request.auth.uid == uid && listede(uid)
+        && request.resource.data.keys().hasOnly(['ad', 'kayit', 'sayfalar', 'son'])
+        && request.resource.data.keys().hasAll(['ad', 'kayit', 'sayfalar', 'son'])
+        && request.resource.data.ad == listedekiAd(uid)
+        && request.resource.data.kayit is list && request.resource.data.kayit.size() <= 60
+        && request.resource.data.sayfalar is list && request.resource.data.sayfalar.size() <= 604
+        && request.resource.data.son == request.time;
+    }
+
     match /rozetler/{uid} {
       function sekil() {
         let d = request.resource.data;
@@ -287,6 +300,18 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['son'])
         && request.resource.data.son == request.time;
       allow delete: if sinifHocasi(s);
+    }
+
+    match /siniflar/{s}/okumalar/{uid} {
+      allow get: if request.auth != null && (request.auth.uid == uid || sinifHocasi(s));
+      allow list, delete: if sinifHocasi(s);
+      allow create, update: if request.auth != null && request.auth.uid == uid && sListede(s, uid)
+        && request.resource.data.keys().hasOnly(['ad', 'kayit', 'sayfalar', 'son'])
+        && request.resource.data.keys().hasAll(['ad', 'kayit', 'sayfalar', 'son'])
+        && request.resource.data.ad == sAd(s, uid)
+        && request.resource.data.kayit is list && request.resource.data.kayit.size() <= 60
+        && request.resource.data.sayfalar is list && request.resource.data.sayfalar.size() <= 604
+        && request.resource.data.son == request.time;
     }
 
     match /siniflar/{s}/rozetler/{uid} {

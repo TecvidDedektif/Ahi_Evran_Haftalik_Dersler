@@ -1247,3 +1247,37 @@ button.ek-ic:disabled { opacity:.6 }
 .yn-hocalar h3 { font-size:16px; margin:14px 0 6px }
 .yn-hocalar ul { padding-left:18px } .yn-hocalar li { margin:6px 0 }
 .yn-hoca .uyari, .yn-hoca .yn-sonuc { grid-column:1/-1 }
+
+/* Kur'an okuma takibi */
+.kuran-kart { background:color-mix(in srgb, #e0a100 10%, var(--kart)); border:1px solid color-mix(in srgb, #e0a100 40%, var(--cizgi)); border-radius:20px; padding:16px; display:flex; flex-direction:column; gap:10px; margin-bottom:14px }
+.kr-bas { display:flex; align-items:center; gap:10px; line-height:1.2 }
+.kr-bas b { font-size:18px; display:block } .kr-bas small { font-size:14px }
+.kr-ikon svg { width:30px; height:30px; fill:none; stroke:#b07a00; stroke-width:1.9; stroke-linejoin:round }
+.kr-seri { margin-left:auto; font-size:14px; font-weight:700; background:color-mix(in srgb, #e0a100 25%, var(--kart)); border-radius:999px; padding:5px 11px }
+.kr-cubuk-ust { display:flex; justify-content:space-between; font-size:14px; font-weight:600 }
+.kr-cubuk { height:12px; border-radius:999px; background:color-mix(in srgb, #e0a100 22%, var(--kart)); overflow:hidden }
+.kr-cubuk.ince { height:8px }
+.kr-cubuk i { display:block; height:100%; background:#e0a100; border-radius:999px }
+.kr-noktalar { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px }
+.kr-gun { display:flex; flex-direction:column; align-items:center; gap:4px; font-size:12px; font-weight:700; color:var(--soluk) }
+.kr-gun i { width:28px; height:28px; border-radius:50%; border:2px solid color-mix(in srgb, #e0a100 45%, var(--cizgi)); box-sizing:border-box; background:var(--kart) }
+.kr-gun.okudu i { background:#e0a100; border-color:#e0a100 }
+.kr-gun.bugun i { border-color:var(--metin) }
+.kr-dugme { display:block; text-align:center; background:#e0a100; color:#172033; border-radius:14px; padding:12px; font-weight:800; font-size:17px; text-decoration:none }
+.kr-dugme small { display:block; font-weight:600; font-size:13px }
+.kuran-sayfa { max-width:640px; margin:0 auto }
+.kr-form, .kr-gecmis { background:var(--kart); border:1px solid var(--cizgi); border-radius:18px; padding:6px 16px 16px; margin:12px 0 }
+.kr-form h2, .kr-gecmis h2 { font-size:19px } .kr-form h2 .tr, .kr-gecmis h2 .tr { display:block; font-size:.8em }
+.kr-giris { display:flex; flex-direction:column; gap:14px }
+.kr-giris label { display:flex; flex-direction:column; font-weight:700; gap:6px } .kr-giris label small { font-weight:500 }
+.kr-stepper { display:flex; align-items:center; gap:8px }
+.kr-stepper input { width:110px; text-align:center; font:inherit; font-size:28px; font-weight:800; padding:6px; border:2px solid var(--cizgi); border-radius:12px; background:var(--zemin); color:var(--metin) }
+.kr-stepper button, .kr-n { min-width:52px; min-height:52px; font:inherit; font-size:22px; font-weight:800; border-radius:12px; border:2px solid var(--cizgi); background:var(--acik); color:var(--metin); cursor:pointer }
+.kr-kac { display:flex; align-items:center; gap:8px; flex-wrap:wrap } .kr-kac > span { font-weight:700; margin-right:6px } .kr-kac small { display:block; font-weight:500 }
+.kr-n.secili { background:#e0a100; border-color:#e0a100; color:#172033 }
+.kr-onizleme { font-weight:700; margin:12px 0 }
+.kr-durum { font-weight:700; color:var(--ok) }
+.kr-gecmis ul { list-style:none; padding:0 } .kr-gecmis li { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--cizgi) }
+.kr-gecmis li span { min-width:110px; color:var(--soluk) } .kr-gecmis li .dugme { margin-left:auto }
+.kr-hatim { font-weight:600 }
+.kr-hoca { display:block; color:#8a5d00; font-weight:600 } .kr-hoca.tamam { color:var(--ok) } .kr-hoca.yok { color:var(--soluk); font-weight:500 }
