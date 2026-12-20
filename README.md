@@ -283,3 +283,15 @@ Tecvid oyunu ayrı bir sitededir: https://tecviddedektif.github.io/tecvid-dedekt
 ```
 
 Karışık tekrar oyunu kendiliğinden güncellenir: bütün kuralların `medd` oyunlarındaki kelimelerden her türden eşit sayıda seçer. Haftanın Kur'an sekmesine bir `baglanti` bloğu (`adres: '#/tecvid/lin'`) eklemek yeter.
+
+## Sınıflar (Aralık 2026)
+
+Site açılınca çocuk sınıfını seçer (telefon hatırlar). Sınıflar `js/siniflar.js` dosyasında: CS1 (Cumartesi sabah 1, Mecit Hoca), CS2, PS1, PS2.
+
+- **CS1'in verisi eskisi gibi kökte durur** (`ogrenciler/`, `haftalar/` ...). Hiçbir veri taşınmadı; çocukların girişleri aynen çalışır. Daha önce siteyi kullanmış telefonlar doğrudan CS1 ile açılır.
+- Diğer sınıfların verisi kendi klasöründe: `siniflar/<KOD>/ogrenciler/`, `siniflar/<KOD>/haftalar/` ...
+- **Yönetici** = `hoca` hesabı (Mecit Hoca). Sitede `#/yonetici` sayfası: sınıfın adı, hoca adı, yaş grubu, "öğrencilere açık" kutusu ve **hoca hesabı aç** (kullanıcı adı `hoca-ps1` gibi, kod = şifre). Hesap `hocalar/<uid>` listesine o sınıfla yazılır.
+- **Hoca**: ana ekranda "Hoca girişi" → sınıfını seçer → "Sınıfım"da kendi hesabıyla girer. Kendi çocuklarını ekler; sadece kendi sınıfını görür. Giriş yapan hoca, kilitli haftaları da görür.
+- **Pazar sınıfları** (`gunFark: 1`) haftayı cumartesi değil pazar 13:00'te açar.
+- Sınıf adı ve hoca adı değişince: ya `#/yonetici`den yaz, ya `js/siniflar.js`'i değiştir.
+- Bu özellik için **firestore.rules yeniden yayınlanmalı** (Firebase → Firestore Database → Rules → yapıştır → Publish).

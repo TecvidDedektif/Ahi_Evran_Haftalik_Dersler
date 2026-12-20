@@ -38,6 +38,11 @@
    ikinci başlangıcı reddeder. Gün, sunucu saatine (UTC) göre değişir:
    Hollanda'da kışın 01:00, yazın 02:00.
 
+   Sınıflar (js/siniflar.js): CS1'in verisi kökte, diğer sınıflarınki siniflar/<KOD>/ altında
+   (yukarıdaki bütün yollar, canli/ hariç). sinifAyarla(kod) hangi sınıfın okunacağını seçer.
+     siniflar/<KOD>   { nl, tr, hoca, acik, grup }   herkes okur, yönetici yazar
+     hocalar/<uid>    { sinif, kullanici, ad }        hangi hesap hangi sınıfın hocası; yönetici yazar
+
    Güvenlik kuralları firestore.rules dosyasındadır.
    apiKey gizli değildir; kimin ne yapabileceğini kurallar belirler.
    ============================================================ */
@@ -51,6 +56,19 @@ window.TABLO = (function () {
   var ZAMAN_ASIMI = 12000;   // ms
   var onbellek = {};         // hafta -> { zaman, satirlar }
   var ANAHTAR = 'dersler-hesap';
+
+  // ---------- Sınıf ----------
+  // Kök sınıfın (CS1) verisi kökte; diğer sınıflarınki siniflar/<KOD>/ altında (js/siniflar.js).
+  var KOK = '';
+  var SINIF_YOLU = /^(ogrenciler|haftalar|ezberler|rozetler|girisler)(\/|$)/;
+  function sinifAyarla(kod) {
+    var kokSinif = (window.SINIF_AYAR && SINIF_AYAR.kokSinif) || 'CS1';
+    var yeni = !kod || kod === kokSinif ? '' : 'siniflar/' + kod + '/';
+    if (yeni !== KOK) { KOK = yeni; onbellek = {}; }
+  }
+  function sk(yol) { return SINIF_YOLU.test(yol) ? KOK + yol : yol; }
+  // Hoca hesapları: "hoca" (yönetici, CS1'in hocası) ve "hoca-<sınıf>" gibi hesaplar
+  function hocaKullanici(k) { return k === 'hoca' || /^hoca-[a-z0-9-]+$/.test(String(k || '')); }
 
   function veriYolu() { return 'projects/' + AYAR.proje + '/databases/(default)/documents'; }
   function taban() { return 'https://firestore.googleapis.com/v1/' + veriYolu(); }
@@ -123,7 +141,7 @@ window.TABLO = (function () {
     var h = oku();
     if (!h) return Promise.reject({ durum: 401, kod: 'GIRIS_YOK' });
     return token().then(function (t) {
-      return iste(taban() + '/ogrenciler/' + encodeURIComponent(h.uid) + anahtar(), { headers: { Authorization: 'Bearer ' + t } });
+      return iste(taban() + '/' + sk('ogrenciler/' + encodeURIComponent(h.uid)) + anahtar(), { headers: { Authorization: 'Bearer ' + t } });
     }).then(function (r) {
       var ad = r.durum === 404 ? '' : ((((r.json || {}).fields || {}).ad || {}).stringValue || '');
       if (!ad) throw { durum: 404, kod: 'LISTEDE_YOK' };
@@ -149,7 +167,7 @@ window.TABLO = (function () {
 
   // Bu öğrencinin haftalık durumu: { var, puan, dogru, deneme, bugunOynadi }
   function durum(hafta, uid) {
-    return iste(taban() + '/haftalar/' + encodeURIComponent(hafta) + '/skorlar/' + encodeURIComponent(uid) + anahtar()).then(function (r) {
+    return iste(taban() + '/' + sk('haftalar/' + encodeURIComponent(hafta) + '/skorlar/' + encodeURIComponent(uid)) + anahtar()).then(function (r) {
       if (r.durum === 404) return { var: false, puan: 0, dogru: 0, deneme: 0, bugunOynadi: false };
       var s = satir(r.json);
       s.var = true;
@@ -160,7 +178,7 @@ window.TABLO = (function () {
 
   function yaz1(hafta, uid, alanlar, maske, sunucuZamani) {
     var w = {
-      update: { name: veriYolu() + '/haftalar/' + hafta + '/skorlar/' + uid, fields: alanlar },
+      update: { name: veriYolu() + '/' + sk('haftalar/' + hafta + '/skorlar/' + uid), fields: alanlar },
       updateMask: { fieldPaths: maske },
     };
     if (sunucuZamani) w.updateTransforms = [{ fieldPath: 'son', setToServerValue: 'REQUEST_TIME' }];
@@ -201,7 +219,7 @@ window.TABLO = (function () {
       orderBy: [{ field: { fieldPath: 'puan' }, direction: 'DESCENDING' }],
       limit: adet || 10,
     } };
-    return jsonGonder(taban() + '/haftalar/' + encodeURIComponent(hafta) + ':runQuery' + anahtar(), q).then(function (r) {
+    return jsonGonder(taban() + '/' + sk('haftalar/' + encodeURIComponent(hafta)) + ':runQuery' + anahtar(), q).then(function (r) {
       var l = (r.json || []).filter(function (x) { return x.document; }).map(function (x) { return satir(x.document); });
       onbellek[hafta] = { zaman: Date.now(), satirlar: l };
       return l;
@@ -240,7 +258,7 @@ window.TABLO = (function () {
   function oyuncuYolu(kod, id) { return oyunYolu(kod) + '/oyuncular' + (id ? '/' + encodeURIComponent(id) : ''); }
   function acikOku(yol) { return iste(taban() + '/' + yol + anahtar()); }                        // giriş gerekmez
   function hocaOku(yol, ek) {
-    return token().then(function (t) { return iste(taban() + '/' + yol + anahtar() + (ek || ''), { headers: { Authorization: 'Bearer ' + t } }); });
+    return token().then(function (t) { return iste(taban() + '/' + sk(yol) + anahtar() + (ek || ''), { headers: { Authorization: 'Bearer ' + t } }); });
   }
   function belgeler(r) { return (((r.json || {}).documents) || []).map(function (d) { var o = alanlar(d.fields); o.id = String(d.name).split('/').pop(); o.yol = d.name; return o; }); }
   function yazilar(w, hocaMi) {
@@ -249,7 +267,7 @@ window.TABLO = (function () {
   }
   function guncelleme(yol, nesne, maske, zamanlar) {
     var f = {}; Object.keys(nesne).forEach(function (k) { f[k] = kodla(nesne[k]); });
-    var w = { update: { name: veriYolu() + '/' + yol, fields: f } };
+    var w = { update: { name: veriYolu() + '/' + sk(yol), fields: f } };
     if (maske) w.updateMask = { fieldPaths: maske };
     if (zamanlar) w.updateTransforms = zamanlar.map(function (a) { return { fieldPath: a, setToServerValue: 'REQUEST_TIME' }; });
     return w;
@@ -313,7 +331,7 @@ window.TABLO = (function () {
     // Hoca: ezber karnesi onayları (bütün liste yazılır). eskiHafta: onay kalkınca o haftanın eski onayı da silinir.
     ezberlerYaz: function (uid, ad, liste, eskiHafta) {
       var w = [guncelleme('ezberler/' + uid, { ad: ad, liste: liste }, null, ['son'])];
-      if (eskiHafta) w.push({ delete: veriYolu() + '/haftalar/' + eskiHafta + '/ezber/' + uid });
+      if (eskiHafta) w.push({ delete: veriYolu() + '/' + sk('haftalar/' + eskiHafta + '/ezber/' + uid) });
       return yazilar(w, true);
     },
     // Hoca: yeni çocuk hesabı. Hesap açılır (hocanın oturumu değişmez), sonra listeye yazılır.
@@ -329,15 +347,45 @@ window.TABLO = (function () {
     },
     // Hoca: çocuğu listeden çıkarır, tablodaki bütün satırlarını siler (giriş hesabı Firebase panelinden silinir)
     cocukCikar: function (uid, haftalar) {
-      var w = [{ delete: veriYolu() + '/ogrenciler/' + uid }, { delete: veriYolu() + '/rozetler/' + uid }, { delete: veriYolu() + '/ezberler/' + uid }];
+      function sil(yol) { return { delete: veriYolu() + '/' + sk(yol) }; }
+      var w = [sil('ogrenciler/' + uid), sil('rozetler/' + uid), sil('ezberler/' + uid), sil('girisler/' + uid)];
       (haftalar || []).forEach(function (h) {
-        w.push({ delete: veriYolu() + '/haftalar/' + h + '/ilerleme/' + uid });
-        w.push({ delete: veriYolu() + '/haftalar/' + h + '/ezber/' + uid });
-        w.push({ delete: veriYolu() + '/haftalar/' + h + '/veli/' + uid });
+        w.push(sil('haftalar/' + h + '/ilerleme/' + uid));
+        w.push(sil('haftalar/' + h + '/ezber/' + uid));
+        w.push(sil('haftalar/' + h + '/veli/' + uid));
       });
       return yazilar(w, true);
     },
   };
 
-  return { hesap: hesap, girisYap: girisYap, cikis: cikis, ogrenci: ogrenci, durum: durum, basla: basla, bitir: bitir, oku: liste, yeniHak: yeniHak, canli: canli, sinif: sinif, ayar: AYAR };
+  // ---------- Yönetici (kullanıcı adı "hoca") ----------
+  // siniflar/<KOD>        { nl, tr, hoca, acik, grup }   herkes okur, sadece yönetici yazar
+  // hocalar/<uid>         { sinif, kullanici, ad }        hangi hesap hangi sınıfın hocası; sadece yönetici yazar
+  var yonetim = {
+    // Herkes: sunucudaki sınıf bilgileri (ad, hoca adı, açık mı). Hata olursa boş liste.
+    siniflar: function () {
+      return iste(taban() + '/siniflar' + anahtar() + '&pageSize=50').then(function (r) {
+        return r.durum === 404 ? [] : belgeler(r);
+      });
+    },
+    sinifYaz: function (kod, o) { return yazilar([guncelleme('siniflar/' + kod, o)], true); },
+    hocalar: function () { return hocaOku('hocalar', '&pageSize=100').then(belgeler); },
+    // Yeni hoca hesabı: hesap açılır (yöneticinin oturumu değişmez), sonra hocalar listesine yazılır
+    hocaEkle: function (kullanici, sifre, kod, ad) {
+      var k = kullaniciAdi(kullanici);
+      return jsonGonder('https://identitytoolkit.googleapis.com/v1/accounts:signUp' + anahtar(),
+        { email: k + AYAR.alan, password: String(sifre || ''), returnSecureToken: true })
+        .then(function (r) {
+          var uid = (r.json || {}).localId;
+          if (!uid) throw { durum: r.durum, kod: 'BILINMIYOR' };
+          return yazilar([guncelleme('hocalar/' + uid, { sinif: kod, kullanici: k, ad: ad || '' })], true).then(function () { return { uid: uid, kullanici: k }; });
+        });
+    },
+    hocaCikar: function (uid) { return yazilar([{ delete: veriYolu() + '/hocalar/' + uid }], true); },
+  };
+
+  return { sinifAyarla: sinifAyarla, hocaKullanici: hocaKullanici, yonetim: yonetim,
+    hocaMi: function () { var h = hesap(); return !!h && hocaKullanici(h.kullanici); },
+    yoneticiMi: function () { var h = hesap(); return !!h && h.kullanici === 'hoca'; },
+    hesap: hesap, girisYap: girisYap, cikis: cikis, ogrenci: ogrenci, durum: durum, basla: basla, bitir: bitir, oku: liste, yeniHak: yeniHak, canli: canli, sinif: sinif, ayar: AYAR };
 })();

@@ -1442,8 +1442,8 @@ window.DERS = {
       return yerel - fark(yerel - fark(yerel));
     } catch (e) { return new Date(s).getTime(); }
   }
-  function acilisi(h) { return h && h.acilis ? hollandaZamani(h.acilis) : 0; }
-  function hocaModu() { if (hocaAcik) return true; try { return sessionStorage.getItem('dersler-hoca') === '1'; } catch (e) { return false; } }
+  function acilisi(h) { if (!h || !h.acilis) return 0; var c = seciliSinif(); return hollandaZamani(h.acilis) + (c && c.gunFark ? c.gunFark * 864e5 : 0); }
+  function hocaModu() { if (hocaAcik) return true; if (window.TABLO && TABLO.hocaMi()) return true; try { return sessionStorage.getItem('dersler-hoca') === '1'; } catch (e) { return false; } }
   function hocaAyarla(ac) { hocaAcik = ac; try { if (ac) sessionStorage.setItem('dersler-hoca', '1'); else sessionStorage.removeItem('dersler-hoca'); } catch (e) {} }
   function kilitBekliyor(h) { return acilisi(h) > Date.now(); }           // öğrenciler için henüz açılmadı
   function kilitli(h) { return kilitBekliyor(h) && !hocaModu(); }
@@ -1515,7 +1515,7 @@ window.DERS = {
     if (!goster) { hocaKutu.innerHTML = ''; return; }
     hocaKutu.innerHTML = '<div class="hoca-serit" role="status">' + KILIT + '<span>Leraarmodus: wat nog op slot is, staat open op dit scherm.<small class="tr" lang="tr">Hoca modu: kilitli olanlar bu ekranda açık.</small></span>' +
       '<button type="button" class="hoca-kapat">Sluiten<small>Kapat</small></button></div>';
-    hocaKutu.querySelector('.hoca-kapat').addEventListener('click', function () { hocaAyarla(false); yonlendir(); });
+    hocaKutu.querySelector('.hoca-kapat').addEventListener('click', function () { hocaAyarla(false); if (window.TABLO && TABLO.hocaMi()) { TABLO.cikis(); sinifBen = null; } yonlendir(); });
   }
   // Kilitli bir şey görünüyorsa açılış saatinde sayfayı kendiliğinden yeniler.
   function acilistaYenile() {
@@ -1624,7 +1624,7 @@ window.DERS = {
       govde.innerHTML = '<div class="canli"><section class="blok"><p class="uyari">' + yetkiYok(e) + '</p><button type="button" class="dugme kucuk yeniden">Opnieuw proberen<small>Tekrar dene</small></button></section></div>';
       govde.querySelector('.yeniden').addEventListener('click', yeniden);
     }
-    function hocaMi() { return (T.hesap() || {}).kullanici === 'hoca'; }
+    function hocaMi() { return T.hocaMi(); }
 
     // Hoca girişi: çocuk ekranının altındaki "Hoca mısın?" ile açılır
     function hocaGiris(uyari) {
@@ -2401,7 +2401,7 @@ window.DERS = {
     ust.className = 'ust';
     ust.innerHTML = '<div class="kap"><a class="geri" href="#/' + esc(h.id) + '">‹ Week ' + esc(h.no) + '<small class="tr" lang="tr">' + esc(h.no) + '. hafta</small></a>' +
       '<span class="marka kucuk">Voor ouders<small class="tr" lang="tr">Veliler için</small></span></div>';
-    var m = veliMaddeleri(h), T = window.TABLO, hs = T && T.hesap(), cocuk = hs && hs.kullanici !== 'hoca';
+    var m = veliMaddeleri(h), T = window.TABLO, hs = T && T.hesap(), cocuk = hs && !T.hocaKullanici(hs.kullanici);
     function ciz() {
       var k = veliKayit(h), d = veliDurum(h);
       govde.innerHTML = '<div class="odev veli"><h1>Week ' + esc(h.no) + ': thuis meedoen<span class="tr" lang="tr">' + esc(h.no) + '. hafta: evde birlikte</span></h1>' +
@@ -2612,7 +2612,7 @@ window.DERS = {
   // Giriş yapmış çocuk siteyi açınca günde bir kez "son giriş" yazılır (hoca kimin girdiğini görsün). Hata olursa sessizce geçer.
   function girisGunuYaz() {
     var T = window.TABLO, hs = T && T.hesap();
-    if (!hs || hs.kullanici === 'hoca' || !T.sinif.girisYaz) return;
+    if (!hs || T.hocaKullanici(hs.kullanici) || !T.sinif.girisYaz) return;
     var g = gunAnahtari(Date.now()), o = oku('dersler-giris-gunu', null);
     if (o && o.uid === hs.uid && o.gun === g) return;
     benKimim().then(function (ben) {
@@ -2741,7 +2741,7 @@ window.DERS = {
     }
     function yukle() {
       govde.innerHTML = '<div class="sinif"><p class="sayac">Laden…<span class="tr" lang="tr"> · Yükleniyor…</span></p></div>';
-      hocaMi = T.hesap().kullanici === 'hoca';
+      hocaMi = T.hocaMi();
       (hocaMi ? Promise.resolve(null) : benKimim()).then(function (b) {
         ben = b;
         if (!hocaMi && !ben) return yokEkrani();
@@ -2762,7 +2762,8 @@ window.DERS = {
     }
     function yokEkrani() {
       govde.innerHTML = '<div class="sinif"><h1>Mijn klas<span class="tr" lang="tr">Sınıfım</span></h1>' +
-        '<p class="uyari">Je account staat nog niet in de klaslijst. Vraag het aan je leraar. <span class="tr" lang="tr">Hesabın henüz sınıf listesinde yok. Hocana söyle.</span></p>' +
+        '<p class="uyari">Je account staat niet in de lijst van klas ' + esc((seciliSinif() || {}).id || '') + '. Heb je de goede klas gekozen? Anders: vraag het aan je leraar. <span class="tr" lang="tr">Hesabın ' + esc((seciliSinif() || {}).id || '') + ' sınıfının listesinde yok. Doğru sınıfı seçtin mi? Seçtiysen hocana söyle.</span></p>' +
+        '<p><a class="dugme kucuk" href="#/siniflar">Andere klas<small>Sınıfı değiştir</small></a></p>' +
         '<button type="button" class="dugme kucuk cikis">Uitloggen<small>Çıkış</small></button></div>';
       govde.querySelector('.cikis').addEventListener('click', function () { T.cikis(); sinifBen = null; girisEkrani(); });
     }
@@ -2899,7 +2900,7 @@ window.DERS = {
         if (!ad || !/^[a-z0-9._-]{2,30}$/.test(kul) || sf.length < 6) {
           u.innerHTML = 'Vul een voornaam, een gebruikersnaam (alleen a-z en cijfers) en een wachtwoord van minstens 6 tekens in. <span class="tr" lang="tr">Ön ad, kullanıcı adı (sadece a-z ve rakam) ve en az 6 karakterlik şifre yaz.</span>'; return;
         }
-        if (kul === 'hoca') { u.innerHTML = '“hoca” is de naam van het leraaraccount. <span class="tr" lang="tr">“hoca” hoca hesabının adı, başka bir ad seç.</span>'; return; }
+        if (T.hocaKullanici(kul) || /^hoca/.test(kul)) { u.innerHTML = 'Namen met “hoca” zijn voor leraren. <span class="tr" lang="tr">“hoca” ile başlayan adlar hoca hesapları için, başka bir ad seç.</span>'; return; }
         var d = form.querySelector('button'); d.disabled = true; u.innerHTML = '';
         T.sinif.cocukEkle(kul, sf, ad).then(function (c) {
           veri.push({ uid: c.uid, ad: c.ad, kullanici: c.kullanici, listede: true, haftalar: {}, rozet: 0, rozetler: [] });
@@ -2931,7 +2932,7 @@ window.DERS = {
   function sinifSeridi() {
     var hs = window.TABLO && TABLO.hesap();
     return '<a class="yaris-serit sinif-serit" href="#/sinif"><span>Mijn klas: ranglijst en jouw groei<small class="tr" lang="tr">Sınıfım: puan tablosu ve gelişimin' + (hs ? '' : ' · giriş yap') + '</small>' +
-      (hs && hs.kullanici !== 'hoca' ? '<small class="girdin">✓ Ingelogd als ' + esc(hs.kullanici) + ' · ' + esc(hs.kullanici) + ' olarak girdin</small>' : '') +
+      (hs && !TABLO.hocaKullanici(hs.kullanici) ? '<small class="girdin">✓ Ingelogd als ' + esc(hs.kullanici) + ' · ' + esc(hs.kullanici) + ' olarak girdin</small>' : '') +
       '</span><span class="ok" aria-hidden="true">›</span></a>';
   }
   // Giriş yapmamış çocuğa: puanları sınıf tablosuna gitmez
@@ -3157,7 +3158,7 @@ window.DERS = {
     temizlik.push(function () { gecerli = false; });
     ciz();
     if (!hesap) return;
-    var hocaMi = hesap.kullanici === 'hoca';
+    var hocaMi = T.hocaKullanici(hesap.kullanici);
     (hocaMi ? Promise.resolve(null) : benKimim()).then(function (ben) {
       return ezberOnaylari().then(function (s) {
         if (!gecerli) return;
@@ -3232,7 +3233,7 @@ window.DERS = {
     var T = window.TABLO, gecerli = true, hs = T && T.hesap();
     temizlik.push(function () { gecerli = false; });
     if (!hs) { govde.innerHTML = '<div class="belge-sayfa"><p class="giris">Log eerst in. <span class="tr" lang="tr">Önce giriş yap.</span></p><a class="dugme ana" href="#/sinif">Inloggen<small>Giriş yap</small></a></div>'; return; }
-    var hocaMi = hs.kullanici === 'hoca';
+    var hocaMi = window.TABLO.hocaKullanici(hs.kullanici);
     govde.innerHTML = '<div class="belge-sayfa"><p class="sayac">Laden…<span class="tr" lang="tr"> · Yükleniyor…</span></p></div>';
     var kim = hocaMi
       ? (uid ? T.sinif.belge('ogrenciler/' + encodeURIComponent(uid)).then(function (o) { return o ? { uid: uid, ad: o.ad } : null; }) : Promise.resolve(null))
@@ -3882,7 +3883,9 @@ window.DERS = {
   function grupListe() { return D.grup && D.grup.length ? D.grup : [{ id: 'hepsi', ad: { nl: '', tr: '' }, haftalar: D.sira }]; }
   function grupBul(id) { return grupListe().filter(function (g) { return g.id === id; })[0] || null; }
   function grupSecili() {
-    var g = grupBul(oku('dersler-grup', ''));
+    var c = seciliSinif(), g = c && c.grup ? grupBul(c.grup) : null;
+    if (g) return g;
+    g = grupBul(oku('dersler-grup', ''));
     if (g) return g;
     var l = grupListe(); return grupBul('10-15') || l[l.length - 1];
   }
@@ -3897,41 +3900,268 @@ window.DERS = {
     }).join('') + '</div>';
   }
 
+  // =========================================================
+  // Sınıflar: açılışta sınıf seçilir (js/siniflar.js). CS1'in verisi kökte, diğerleri siniflar/<KOD>/ altında.
+  // =========================================================
+  var SA = window.SINIF_AYAR || { cami: { ad: 'Ahi Evran Camii' }, kokSinif: 'CS1', siniflar: [] };
+  var sunucuSinif = oku('dersler-sinif-bilgi', {}) || {};     // yöneticinin sunucuda yazdığı ad/hoca/açık (önbellek)
+  function sinifListe() {
+    return SA.siniflar.map(function (c) {
+      var s = sunucuSinif[c.id] || {}, o = Object.assign({}, c);
+      ['nl', 'tr', 'hoca', 'grup'].forEach(function (k) { if (typeof s[k] === 'string' && s[k]) o[k] = s[k]; });
+      if (typeof s.acik === 'boolean') o.acik = s.acik;
+      if (c.id === SA.kokSinif) o.acik = true;
+      return o;
+    });
+  }
+  function sinifBul(id) { return sinifListe().filter(function (c) { return c.id === id; })[0] || null; }
+  function seciliSinif() { return sinifBul(oku('dersler-sinifkod', '')); }
+  function sinifSec(kod) {
+    var onceki = oku('dersler-sinifkod', '');
+    yaz('dersler-sinifkod', kod);
+    var T = window.TABLO;
+    if (T) {
+      T.sinifAyarla(kod);
+      // Çocuk hesabı başka sınıfta geçmez: sınıf değişince çıkış (hoca hesabı kalır)
+      if (onceki && onceki !== kod && T.hesap() && !T.hocaMi()) { T.cikis(); sinifBen = null; }
+    }
+  }
+  // Eskiden siteyi kullanan (hesabı ya da yıldızı olan) cihaz sınıf seçmeden CS1'de açılır
+  (function () {
+    var kod = oku('dersler-sinifkod', '');
+    if (!kod || !sinifBul(kod)) {
+      var eski = false;
+      try { eski = !!localStorage.getItem('dersler-hesap') || !!localStorage.getItem('dersler-yildiz') || !!localStorage.getItem('dersler-rozet'); } catch (e) {}
+      if (eski) { kod = SA.kokSinif; yaz('dersler-sinifkod', kod); } else kod = '';
+    }
+    if (window.TABLO) TABLO.sinifAyarla(kod);
+  })();
+  // Sunucudaki sınıf bilgisini al (açık mı, hoca adı); gelince açık sayfa sınıf seçimiyse yeniden çiz
+  function sinifBilgisiYenile() {
+    var T = window.TABLO;
+    if (!T || !T.yonetim) return;
+    T.yonetim.siniflar().then(function (l) {
+      var o = {};
+      l.forEach(function (d) { o[d.id] = { nl: d.nl, tr: d.tr, hoca: d.hoca, acik: d.acik, grup: d.grup }; });
+      var degisti = JSON.stringify(o) !== JSON.stringify(sunucuSinif);
+      sunucuSinif = o; yaz('dersler-sinif-bilgi', o);
+      if (degisti && (location.hash === '' || location.hash === '#/' || location.hash.indexOf('#/siniflar') === 0)) yonlendir();
+    }, function () {});
+  }
+
+  var CAMI_SVG = '<svg class="cami-simge" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#24304a"/><path d="M12 36V27a12 12 0 0 1 24 0v9" fill="none" stroke="#f3f6fb" stroke-width="2.4" stroke-linejoin="round"/><path d="M9 36h30" stroke="#f3f6fb" stroke-width="2.4" stroke-linecap="round"/><path d="M24 15v-4" stroke="#e8b84a" stroke-width="2.4" stroke-linecap="round"/><path d="M27.5 9.2a3.4 3.4 0 1 1-3.5-3.1 2.6 2.6 0 0 0 3.5 3.1z" fill="#e8b84a"/><path d="M20 36v-6a4 4 0 0 1 8 0v6" fill="none" stroke="#e8b84a" stroke-width="2.2"/></svg>';
+  var OK_SAG = '<svg class="sc-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var KILIT_INCE = '<svg class="sc-kilit" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  function camiBasligi(ek) {
+    return '<a class="cami-marka" href="#/siniflar">' + CAMI_SVG + '<span><b>' + esc(SA.cami.ad) + '</b><small>Weekendlessen · <span class="tr" lang="tr">Hafta sonu dersleri</span></small></span></a>' + (ek || '');
+  }
+  function sinifKarti(c, hocaIcin) {
+    var ac = c.acik || hocaIcin;
+    return '<a class="sc-kart' + (ac ? ' acik' : '') + '" href="#/siniflar/' + esc(c.id) + (hocaIcin ? '/hoca' : '') + '">' +
+      '<span class="sc-kod">' + esc(c.id) + '</span>' +
+      '<span class="sc-bilgi"><b>' + esc(c.nl) + '</b><span class="tr" lang="tr">' + esc(c.tr) + '</span>' +
+      '<small>' + (c.acik ? esc(c.hoca || '') : 'Hocası katılınca açılır') + '</small></span>' +
+      (ac ? OK_SAG : KILIT_INCE) + '</a>';
+  }
+  // #/siniflar            sınıf seçimi
+  // #/siniflar/<KOD>      sınıfa gir (kilitliyse bilgi)
+  // #/siniflar/<KOD>/hoca hoca girişi: sınıfı seçip giriş sayfasına
+  function sinifSecimSayfasi(kod, hocaIcin) {
+    var c = kod && sinifBul(kod);
+    if (c && (c.acik || hocaIcin)) {
+      sinifSec(c.id);
+      location.hash = hocaIcin ? '#/sinif' : '#/';
+      return;
+    }
+    document.title = SA.cami.ad + ' · Kies je klas';
+    ust.className = 'ust bant ust-cami';
+    ust.innerHTML = '<div class="kap">' + camiBasligi() + '</div>';
+    if (c) {
+      govde.innerHTML = '<div class="sc-sayfa sc-bekle"><span class="sc-kod buyuk">' + esc(c.id) + '</span>' +
+        '<h1>' + esc(c.nl) + '<span class="tr" lang="tr">' + esc(c.tr) + '</span></h1>' +
+        '<p class="giris">Deze klas gaat open zodra de leraar meedoet. <span class="tr" lang="tr">Bu sınıf, hocası katılınca açılacak.</span></p>' +
+        '<p class="devam"><a class="dugme" href="#/siniflar">‹ Andere klas<small>Başka sınıf seç</small></a> <a class="dugme" href="#/siniflar/' + esc(c.id) + '/hoca">Leraar?<small>Hoca mısın? Giriş</small></a></p></div>';
+      return;
+    }
+    var hoca = hocaIcin === true;
+    govde.innerHTML = '<div class="sc-sayfa">' +
+      '<div class="sc-selam"><h1>' + (hoca ? 'Leraar: kies je klas' : 'Selam! Kies je klas') + '</h1>' +
+      '<p class="tr" lang="tr">' + (hoca ? 'Hoca girişi: sınıfını seç' : 'Sınıfını seç') + '</p>' +
+      '<p class="sc-not">' + (hoca ? 'Daarna log je in met je leraarsaccount. <span lang="tr">Sonra hoca hesabınla giriş yaparsın.</span>' : 'Eén keer kiezen, je telefoon onthoudt het. <span lang="tr">Bir kere seç, telefonun hatırlar.</span>') + '</p></div>' +
+      '<div class="sc-kartlar">' + sinifListe().map(function (x) { return sinifKarti(x, hoca); }).join('') + '</div>' +
+      '<div class="sc-alt">' +
+      (hoca ? '<a class="sc-alt-d" href="#/siniflar">‹ Terug<small>Geri</small></a>'
+            : '<a class="sc-alt-d" href="#/veliler">' + IKON.veli + '<span>Voor ouders<small>Veliler için</small></span></a>' +
+              '<a class="sc-alt-d" href="#/hoca-giris">' + IKON.anahtar + '<span>Leraar<small>Hoca girişi</small></span></a>') +
+      '</div></div>';
+    sinifBilgisiYenile();
+  }
+
+  var IKON = {
+    veli: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3.5 19c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5M14.5 15c.8-.6 1.6-.9 2.5-.9 2 0 3.4 1.3 3.9 4.4"/></svg>',
+    anahtar: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l2.5 2.5M14 8l2 2"/></svg>',
+    sinif: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+    ezber: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>',
+    tecvid: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12c2-4 4-4 6 0s4 4 6 0 4-4 4-4"/><path d="M4 18h16"/></svg>',
+    canli: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4M3.5 3.5a12 12 0 0 0 0 17M20.5 3.5a12 12 0 0 1 0 17"/></svg>',
+    elifba: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M12 14c0 3 2 5 5 5s4-2 4-4-2-3-4-3h-5"/></svg>',
+    rozet: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>',
+  };
+
+  // Veliler için: sınıf seçmeden okunur
+  function velilerSayfasi() {
+    document.title = 'Voor ouders · ' + SA.cami.ad;
+    ustGeri('#/siniflar', 'Klassen', 'Sınıflar', 'Voor ouders', 'Veliler için');
+    govde.innerHTML = '<div class="sc-sayfa veliler-bilgi"><h1>Voor ouders<span class="tr" lang="tr"> · Veliler için</span></h1>' +
+      '<ol class="vb-adim">' +
+      '<li><b>Kies de klas van uw kind.</b><span class="tr" lang="tr">Çocuğunuzun sınıfını seçin.</span></li>' +
+      '<li><b>Elke week staat bij de les “Voor ouders”: een korte lijst om thuis samen af te vinken.</b><span class="tr" lang="tr">Her haftanın dersinde “Veliler için” bölümü var: evde birlikte işaretleyeceğiniz kısa bir liste.</span></li>' +
+      '<li><b>De leraar ziet alleen hoeveel punten zijn afgevinkt, niet welke.</b><span class="tr" lang="tr">Hoca sadece kaç maddenin işaretlendiğini görür, hangilerinin olduğunu görmez.</span></li>' +
+      '<li><b>Met de gebruikersnaam en het wachtwoord van de leraar kan uw kind inloggen bij “Mijn klas”.</b><span class="tr" lang="tr">Hocanın verdiği kullanıcı adı ve şifreyle çocuğunuz “Sınıfım”a girer.</span></li></ol>' +
+      '<p class="not">Op de server staan alleen de voornaam, punten, badges, ezber-goedkeuringen en de dag van de laatste keer inloggen. Het namazschema en de huiswerkvoortgang blijven op uw telefoon. <span class="tr" lang="tr">Sunucuda sadece ön ad, puanlar, rozetler, ezber onayları ve son giriş günü durur. Namaz çizelgesi ve ödev ilerlemesi telefonunuzda kalır.</span></p>' +
+      '<p class="devam"><a class="dugme ana" href="#/siniflar">Kies de klas<small>Sınıfı seç</small></a></p></div>';
+  }
+
+  // Yönetici (kullanıcı adı "hoca"): sınıfların adı, hocası, açık mı; hoca hesapları
+  function yoneticiSayfasi() {
+    document.title = 'Beheer · ' + SA.cami.ad;
+    ustGeri('#/', 'Start', 'Ana sayfa', 'Beheer', 'Yönetici');
+    var T = window.TABLO, gecerli = true;
+    temizlik.push(function () { gecerli = false; });
+    if (!T || !T.yoneticiMi()) {
+      govde.innerHTML = '<div class="sc-sayfa"><h1>Beheer<span class="tr" lang="tr"> · Yönetici</span></h1><p class="giris">Alleen voor het beheerdersaccount. Log in bij “Mijn klas” als <b>hoca</b>. <span class="tr" lang="tr">Sadece yönetici hesabı için. “Sınıfım”da <b>hoca</b> hesabıyla giriş yap.</span></p>' +
+        '<p class="devam"><a class="dugme ana" href="#/siniflar/' + esc(SA.kokSinif) + '/hoca">Inloggen<small>Giriş yap</small></a></p></div>';
+      return;
+    }
+    govde.innerHTML = '<div class="sc-sayfa yonetici"><h1>Beheer<span class="tr" lang="tr"> · Yönetici</span></h1><p class="sayac">Laden…<span class="tr" lang="tr"> · Yükleniyor…</span></p></div>';
+    var hocalar = [], kuralYok = false;
+    Promise.all([
+      T.yonetim.siniflar().then(function (l) { var o = {}; l.forEach(function (d) { o[d.id] = { nl: d.nl, tr: d.tr, hoca: d.hoca, acik: d.acik, grup: d.grup }; }); sunucuSinif = o; yaz('dersler-sinif-bilgi', o); }, function () {}),
+      T.yonetim.hocalar().then(function (l) { hocalar = l; }, function () { kuralYok = true; }),
+    ]).then(function () { if (gecerli) ciz(); });
+    function ciz() {
+      var gruplar = grupListe();
+      govde.innerHTML = '<div class="sc-sayfa yonetici"><h1>Beheer<span class="tr" lang="tr"> · Yönetici</span></h1>' +
+        '<p class="giris">Zet de naam van de klas en de leraar, open de klas en maak een leraarsaccount. <span class="tr" lang="tr">Sınıfın ve hocanın adını yaz, sınıfı aç ve hoca hesabı oluştur. Hoca, kendi hesabıyla sadece kendi sınıfını görür.</span></p>' +
+        (kuralYok ? '<p class="uyari">' + KURAL_UYARI + '</p>' : '') +
+        sinifListe().map(function (c) {
+          var kok = c.id === SA.kokSinif, hl = hocalar.filter(function (h) { return h.sinif === c.id; });
+          return '<section class="yn-sinif" data-kod="' + esc(c.id) + '"><h2><span class="sc-kod">' + esc(c.id) + '</span>' + esc(c.tr) + '</h2>' +
+            '<form class="yn-bilgi" novalidate>' +
+            '<label>Naam (NL)<input name="nl" maxlength="40" value="' + esc(c.nl) + '"></label>' +
+            '<label>Ad (TR)<input name="tr" maxlength="40" value="' + esc(c.tr) + '"></label>' +
+            '<label>Leraar · Hoca adı<input name="hoca" maxlength="40" value="' + esc(c.hoca || '') + '"></label>' +
+            '<label>Leeftijd · Yaş grubu<select name="grup">' + gruplar.map(function (g) { return '<option value="' + esc(g.id) + '"' + (g.id === c.grup ? ' selected' : '') + '>' + esc(g.ad.tr) + '</option>'; }).join('') + '</select></label>' +
+            (kok ? '<p class="not">Uw eigen klas: altijd open. <span class="tr" lang="tr">Senin sınıfın: hep açık.</span></p>' : '<label class="yn-acik"><input type="checkbox" name="acik"' + (c.acik ? ' checked' : '') + '> Open voor leerlingen · Öğrencilere açık</label>') +
+            '<button class="dugme kucuk" type="submit">Opslaan<small>Kaydet</small></button><span class="yn-durum" role="status"></span></form>' +
+            (kok ? '<p class="not">Leraar: account <b>hoca</b> (u). <span class="tr" lang="tr">Hocası: <b>hoca</b> hesabı (sen).</span></p>' :
+              '<div class="yn-hocalar"><h3>Leraarsaccounts<small class="tr" lang="tr">Hoca hesapları</small></h3>' +
+              (hl.length ? '<ul>' + hl.map(function (h) { return '<li><b>' + esc(h.kullanici) + '</b>' + (h.ad ? ' · ' + esc(h.ad) : '') + ' <button type="button" class="dugme kucuk yn-sil" data-uid="' + esc(h.id) + '">Weghalen<small>Kaldır</small></button></li>'; }).join('') + '</ul>'
+                         : '<p class="not">Nog geen. <span class="tr" lang="tr">Henüz yok.</span></p>') +
+              '<form class="yn-hoca" novalidate autocomplete="off"><label>Gebruikersnaam · Kullanıcı adı<input name="kul" value="hoca-' + esc(c.id.toLowerCase()) + '" autocapitalize="none" spellcheck="false"></label>' +
+              '<label>Code (min. 6) · Hoca kodu (şifre, en az 6)<input name="sifre" type="text" inputmode="numeric" minlength="6" autocomplete="off"></label>' +
+              '<button class="dugme kucuk ana" type="submit">Account maken<small>Hesap aç</small></button><p class="uyari" role="alert"></p><div class="yn-sonuc"></div></form></div>') +
+            '</section>';
+        }).join('') + '</div>';
+      govde.querySelectorAll('.yn-sinif').forEach(function (sec) {
+        var kod = sec.dataset.kod;
+        sec.querySelector('.yn-bilgi').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var f = e.target, d = f.querySelector('.yn-durum'), c = sinifBul(kod);
+          var o = { nl: f.nl.value.trim() || c.nl, tr: f.tr.value.trim() || c.tr, hoca: f.hoca.value.trim(), grup: f.grup.value, acik: kod === SA.kokSinif ? true : !!(f.acik && f.acik.checked) };
+          d.textContent = '…';
+          T.yonetim.sinifYaz(kod, o).then(function () { sunucuSinif[kod] = o; yaz('dersler-sinif-bilgi', sunucuSinif); d.textContent = '✓ Opgeslagen · Kaydedildi'; },
+            function (er) { d.textContent = er && er.durum === 403 ? 'Regels nog niet gepubliceerd · Kurallar henüz yayınlanmadı' : 'Niet gelukt · Olmadı'; });
+        });
+        var hf = sec.querySelector('.yn-hoca');
+        if (hf) hf.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var kul = hf.kul.value.trim().toLowerCase(), sf = hf.sifre.value.trim(), u = hf.querySelector('.uyari');
+          if (!/^hoca-[a-z0-9-]{1,20}$/.test(kul) || sf.length < 6) { u.innerHTML = 'Naam begint met “hoca-”, code minstens 6 tekens. <span class="tr" lang="tr">Ad “hoca-” ile başlar, kod en az 6 karakter.</span>'; return; }
+          var b = hf.querySelector('button'); b.disabled = true; u.innerHTML = '';
+          T.yonetim.hocaEkle(kul, sf, kod, (sinifBul(kod) || {}).hoca || '').then(function () {
+            hf.querySelector('.yn-sonuc').innerHTML = '<div class="geri-bildirim dogru"><b>Klaar · Hazır</b><p>Kullanıcı adı: <b>' + esc(kul) + '</b> · Kod: <b>' + esc(sf) + '</b></p><p class="tr" lang="tr">Bunu hocaya ver. Kod bir daha gösterilmez. Hoca: sitede sınıfını seçer, “Sınıfım”dan bu bilgilerle girer.</p></div>';
+            return T.yonetim.hocalar().then(function (l) { hocalar = l; });
+          }).then(function () { b.disabled = false; }, function (er) {
+            b.disabled = false;
+            u.innerHTML = er && /EMAIL_EXISTS/.test(er.kod || '') ? 'Deze naam bestaat al. <span class="tr" lang="tr">Bu ad zaten var, başka bir ad seç.</span>' : er && er.durum === 403 ? KURAL_UYARI : 'Niet gelukt. <span class="tr" lang="tr">Olmadı, tekrar dene.</span>';
+          });
+        });
+        sec.querySelectorAll('.yn-sil').forEach(function (b) {
+          b.addEventListener('click', function () {
+            b.disabled = true;
+            T.yonetim.hocaCikar(b.dataset.uid).then(function () { hocalar = hocalar.filter(function (h) { return h.id !== b.dataset.uid; }); ciz(); }, function () { b.disabled = false; });
+          });
+        });
+      });
+    }
+  }
+
+  // Bu haftanın kartı (en yeni açık hafta) ve kapılar
+  function buHaftaKarti(h) {
+    var y = haftaYildizi(h), ilk = h.konular[0];
+    return '<section class="bu-hafta">' +
+      '<p class="bh-ust"><span class="rozet">Deze week<span class="tr" lang="tr"> · Bu hafta</span></span> Week ' + esc(h.no) + '<span class="tr" lang="tr"> · ' + esc(h.no) + '. hafta</span></p>' +
+      '<h2>' + nl(ilk.ad) + '</h2><p class="tr bh-alt" lang="tr">' + tr(ilk.ad) + '</p>' +
+      '<div class="bh-konular">' + h.konular.map(function (k) {
+        return '<a class="bh-konu renk-' + esc(k.renk) + '" href="#/' + esc(h.id) + '/' + esc(k.id) + '">' + nl(k.kisa) + '<small lang="tr">' + tr(k.kisa) + '</small></a>';
+      }).join('') + '</div>' +
+      '<div class="bh-alt-satir">' + yildizSayac(y.kazanilan, y.toplam) +
+      (h.odev ? '<a class="yaris-d odev-d" href="#/' + esc(h.id) + '/odev">Huiswerk<small>Ödev ' + odevDurum(h).tamam + '/' + odevDurum(h).toplam + '</small></a>' : '') +
+      '<a class="yaris-d" href="#/' + esc(h.id) + '/yaris">Wedstrijd<small>Yarış</small></a></div>' +
+      '<a class="basla bh-basla" href="#/' + esc(h.id) + '">Begin de les<small>Derse başla</small></a></section>';
+  }
+  function kapi(adres, ikon, renk, adNl, adTr, alt) {
+    return '<a class="kapi kapi-' + renk + '" href="' + adres + '"><span class="kapi-ikon">' + ikon + '</span><b>' + adNl + '</b><small class="tr" lang="tr">' + adTr + '</small>' + (alt ? '<small class="kapi-alt">' + alt + '</small>' : '') + '</a>';
+  }
+  function kapilar() {
+    var T = window.TABLO, hs = T && T.hesap();
+    var ezN = planListe().filter(function (x) { return ezberDurumu(x) !== 'yok'; }).length;
+    var rzN = ROZETLER.filter(function (r) { return rozet.k[r.id]; }).length;
+    var l = [
+      kapi('#/sinif', IKON.sinif, 'yesil', 'Mijn klas', 'Sınıfım', hs ? (T.hocaKullanici(hs.kullanici) ? 'Leraar · Hoca' : '✓ ' + esc(hs.kullanici)) : 'Inloggen · Giriş yap'),
+      planListe().length ? kapi('#/ezber', IKON.ezber, 'mor', 'Ezberkaart', 'Ezber karnem', ezN + ' / ' + planListe().length) : '',
+      D.tecvid ? kapi('#/tecvid', IKON.tecvid, 'mavi', 'Tecvid', 'Kurallar ve oyunlar', '') : '',
+      kapi('#/canli', IKON.canli, 'kirmizi', 'Live wedstrijd', 'Canlı yarış', ''),
+      harfListe().length ? kapi('#/elifba', IKON.elifba, 'turuncu', 'Elif-Ba', 'Harfler', harfTamSay() + ' / ' + harfListe().length) : '',
+      kapi('#/rozetler', IKON.rozet, 'sari', 'Badges', 'Rozetlerim', rzN + ' / ' + ROZETLER.length),
+    ];
+    return '<nav class="kapilar" aria-label="Snel naar · Hızlı geçiş">' + l.join('') + '</nav>';
+  }
+
   function anaSayfa() {
-    document.title = 'Ahi Evran Camii · Haftalık Dersler';
-    ust.className = 'ust bant';
-    ust.innerHTML = '<div class="kap"><a class="marka" href="#/">' + AMBLEM + '<span>Ahi Evran Camii<small>Weekendles<span class="tr" lang="tr"> · Hafta sonu dersleri</span></small></span></a></div>';
-    var ilk = true;                   // "Bu hafta" rozeti açık olan en yeni haftaya
-    var grup = grupSecili(), gl = grupHaftalari(grup);
-    var kartlar = gl.slice().reverse().map(function (id) {
+    var c = seciliSinif();
+    if (!c || (!c.acik && !hocaModu())) { sinifSecimSayfasi(); return; }
+    document.title = SA.cami.ad + ' · Haftalık Dersler';
+    ust.className = 'ust bant ust-cami';
+    var T = window.TABLO, hs = T && T.hesap();
+    ust.innerHTML = '<div class="kap">' + camiBasligi('<a class="sc-cip" href="#/siniflar" aria-label="Sınıfı değiştir"><span class="sc-kod">' + esc(c.id) + '</span><span>' + esc(c.tr) + (c.hoca ? ' · ' + esc(c.hoca) : '') + '<small>Andere klas · Sınıfı değiştir</small></span></a>') + '</div>';
+    var grup = grupSecili(), gl = grupHaftalari(grup).slice().reverse();
+    var acikHafta = null;
+    gl.forEach(function (id) { var h = D.haftalar[id]; if (!acikHafta && h && !kilitli(h)) acikHafta = h; });
+    var kartlar = gl.map(function (id) {
       var h = D.haftalar[id];
-      if (!h) return '';
+      if (!h || h === acikHafta) return '';
       if (kilitli(h)) return kilitKarti(h);
-      var yeni = ilk; ilk = false;
       var y = haftaYildizi(h);
-      return '<div class="hafta-kart' + (yeni ? ' yeni' : '') + '">' +
+      return '<div class="hafta-kart">' +
         '<div class="hafta-no"><span>Week</span><b>' + esc(h.no) + '</b><small class="tr" lang="tr">' + esc(h.no) + '. hafta</small></div>' +
-        '<div class="hafta-bilgi">' + (yeni ? '<span class="rozet">Deze week<span class="tr" lang="tr"> · Bu hafta</span></span>' : '') +
-        (kilitBekliyor(h) ? '<span class="rozet kilit-rozet">' + KILIT + 'Leerlingen: op slot<span class="tr" lang="tr"> · Öğrencilere kilitli</span></span>' : '') +
+        '<div class="hafta-bilgi">' + (kilitBekliyor(h) ? '<span class="rozet kilit-rozet">' + KILIT + 'Leerlingen: op slot<span class="tr" lang="tr"> · Öğrencilere kilitli</span></span>' : '') +
         '<ul>' + h.konular.map(function (k) { return '<li class="renk-' + esc(k.renk) + '"><span class="nokta"></span>' + nl(k.ad) + '<small class="tr" lang="tr">' + tr(k.ad) + '</small></li>'; }).join('') + '</ul>' +
         '<div class="hafta-alt">' + yildizSayac(y.kazanilan, y.toplam) + '<span class="hafta-dugmeler">' +
         (h.odev ? '<a class="yaris-d odev-d" href="#/' + esc(h.id) + '/odev">Huiswerk<small>Ödev ' + odevDurum(h).tamam + '/' + odevDurum(h).toplam + '</small></a>' : '') +
         '<a class="yaris-d" href="#/' + esc(h.id) + '/yaris">Wedstrijd<small>Yarış</small></a>' +
         '<a class="basla" href="#/' + esc(h.id) + '">Open<small>Aç</small></a></span></div></div></div>';
     }).join('');
-    govde.innerHTML = '<div class="ana"><h1>Selam! Kies een week<span class="tr" lang="tr"> · Bir hafta seç</span></h1>' +
-      '<p class="giris">Lees de verhalen, markeer met de stift, verdien sterren en doe mee met de wedstrijd. <span class="tr" lang="tr">Hikâyeleri oku, kalemle işaretle, yıldız topla ve yarışa katıl.</span></p>' +
+    govde.innerHTML = '<div class="ana ana-sinif">' +
+      '<h1 class="selam">' + (hs && !T.hocaKullanici(hs.kullanici) ? 'Hoi ' + esc(hs.kullanici) + ', welkom!' : 'Hoi, welkom!') + '<span class="tr" lang="tr"> · Hoş geldin!</span></h1>' +
       (hatalar.length ? '<div class="hata">' + hatalar.map(esc).join('<br>') + '</div>' : '') +
-      '<a class="yaris-serit canli-serit" href="#/canli"><span>Live wedstrijd in de les<small class="tr" lang="tr">Derste canlı yarış</small></span><span class="ok" aria-hidden="true">›</span></a>' +
-      (D.tecvid ? '<a class="yaris-serit tecvid-serit" href="#/tecvid"><span>Tecvid: alle regels op één plek<small class="tr" lang="tr">Tecvid: bütün kurallar tek yerde</small></span><span class="ok" aria-hidden="true">›</span></a>' : '') +
-      elifbaSeridi() + rozetSeridi() + ezberSeridi() + sinifSeridi() +
-      grupSecici() +
-      (kartlar || '<p class="grup-bos">De lessen voor ' + esc(grup.ad.nl) + ' komen binnenkort. De Koran, de ezberkaart en de tecvid kun je al gebruiken.' +
-        '<span class="tr" lang="tr">' + esc(grup.ad.tr) + ' dersleri yakında geliyor. Kur’an, ezber karnesi ve tecvid şimdiden kullanılabilir.</span></p>') +
-      '<p class="hoca-link"><a href="#/hocalar">Voor leraren<small class="tr" lang="tr">Hocalar için: siteyi derste kullanmak</small></a></p></div>';
-    govde.querySelectorAll('.grup-d').forEach(function (b) {
-      b.addEventListener('click', function () { yaz('dersler-grup', b.dataset.g); anaSayfa(); });
-    });
+      (acikHafta ? buHaftaKarti(acikHafta) : '') +
+      kapilar() +
+      (kartlar ? '<h2 class="ana-bolum">Alle weken<span class="tr" lang="tr"> · Tüm haftalar</span></h2>' + kartlar : '') +
+      (!acikHafta && !kartlar ? '<p class="grup-bos">De lessen voor ' + esc(grup.ad.nl) + ' komen binnenkort. <span class="tr" lang="tr">' + esc(grup.ad.tr) + ' dersleri yakında geliyor.</span></p>' : '') +
+      '<p class="hoca-link"><a href="#/hocalar">Voor leraren<small class="tr" lang="tr">Hocalar için: siteyi derste kullanmak</small></a>' +
+      (T && T.yoneticiMi() ? ' <a href="#/yonetici">Beheer<small class="tr" lang="tr">Yönetici: sınıflar ve hocalar</small></a>' : '') + '</p></div>';
   }
 
   function haftaSayfasi(h, konuId) {
@@ -4077,6 +4307,10 @@ window.DERS = {
     else if (p[1] === 'ezber') { acik = null; kalemGoster(false); ezberSayfasi(p[2], p[3]); }
     else if (p[1] === 'elifba') { acik = null; kalemGoster(false); elifbaSayfasi(p[2], p[3]); }
     else if (p[1] === 'hocalar') { acik = null; kalemGoster(false); hocaRehberi(); }
+    else if (p[1] === 'siniflar') { acik = null; kalemGoster(false); sinifSecimSayfasi(p[2], p[3] === 'hoca'); }
+    else if (p[1] === 'hoca-giris') { acik = null; kalemGoster(false); sinifSecimSayfasi(null, true); }
+    else if (p[1] === 'veliler') { acik = null; kalemGoster(false); velilerSayfasi(); }
+    else if (p[1] === 'yonetici') { acik = null; kalemGoster(false); yoneticiSayfasi(); }
     else if (p[1] === 'surpriz') { acik = null; kalemGoster(false); surprizSayfasi(); }
     else if (!h) { acik = null; kalemGoster(false); anaSayfa(); }
     else if (kilitli(h)) { acik = null; kalemGoster(false); haftaKilidi(h); }

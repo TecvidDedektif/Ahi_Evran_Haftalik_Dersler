@@ -1164,3 +1164,85 @@ button.ek-ic:disabled { opacity:.6 }
 .ko-durum { font-weight:700; margin:0 0 6px }
 .kelime-anlam { text-align:center; font-weight:600; margin:4px 0 0 }
 .kelime-anlam .tr { display:block; font-weight:500 }
+
+/* =========================================================
+   Sınıflar: seçim ekranı, sınıfın ana sayfası, veliler, yönetici
+   ========================================================= */
+.ust.ust-cami .kap { display:flex; align-items:center; gap:10px 14px; flex-wrap:wrap }
+.cami-marka { display:flex; align-items:center; gap:12px; color:inherit; text-decoration:none; line-height:1.15 }
+.cami-marka b { font-family:var(--f-bas); font-weight:800; font-size:21px; display:block }
+.cami-marka small { font-size:13px; color:var(--bant-soluk) }
+.cami-marka small .tr { color:var(--bant-tr) }
+.cami-simge { width:44px; height:44px; flex:none }
+.sc-cip { display:flex; align-items:center; gap:8px; color:var(--bant-yazi); text-decoration:none; background:#24304a; border-radius:14px; padding:6px 10px 6px 6px; font-size:13px; font-weight:600; line-height:1.2; min-height:44px; box-sizing:border-box }
+.sc-cip small { display:block; color:var(--bant-tr); font-weight:500; font-size:12px }
+.sc-cip .sc-kod { font-size:14px; min-width:0; width:auto; height:auto; padding:7px 8px; border-radius:10px }
+.ust.ust-cami .ses-d { margin-left:auto }
+
+.sc-sayfa { max-width:640px; margin:0 auto }
+.sc-selam h1 { font-family:var(--f-bas); font-weight:800; font-size:clamp(30px,8vw,44px); line-height:1.05; margin:4px 0 2px }
+.sc-selam .tr { font-size:18px; font-weight:600; margin:0 }
+.sc-not { color:var(--soluk); font-size:15px; margin-top:6px !important }
+.sc-kartlar { display:grid; gap:10px; margin:20px 0 }
+@media (min-width:900px) { .sc-kartlar { grid-template-columns:1fr 1fr; gap:16px } .sc-sayfa { max-width:860px } }
+.sc-kart { display:flex; align-items:center; gap:14px; text-decoration:none; color:var(--metin); background:var(--kart); border:2px solid var(--cizgi); border-radius:18px; padding:14px; min-height:84px; box-sizing:border-box }
+.sc-kart.acik { border-color:var(--ok); box-shadow:0 3px 0 color-mix(in srgb, var(--ok) 25%, transparent) }
+.sc-kart:focus-visible { outline:3px solid var(--kuran); outline-offset:2px }
+.sc-kod { flex:none; display:inline-flex; align-items:center; justify-content:center; width:58px; height:58px; border-radius:15px; background:var(--ok); color:#fff; font-family:var(--f-bas); font-weight:800; font-size:19px; letter-spacing:.01em }
+.sc-kart:not(.acik) .sc-kod { background:var(--acik); color:var(--soluk) }
+.sc-kod.buyuk { width:auto; height:auto; padding:16px 20px; font-size:30px; margin-top:12px }
+.sc-bilgi { flex:1; display:flex; flex-direction:column; line-height:1.25 }
+.sc-bilgi b { font-size:17px }
+.sc-bilgi .tr { font-size:14px; font-weight:600 }
+.sc-bilgi small { color:var(--soluk); font-size:13px }
+.sc-ok { width:24px; height:24px; color:var(--ok); flex:none }
+.sc-kilit { width:22px; height:22px; color:#8a93a6; flex:none }
+.sc-alt { display:flex; gap:10px; margin:8px 0 24px }
+.sc-alt-d { flex:1; display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--metin); background:var(--acik); border-radius:14px; padding:12px; min-height:56px; box-sizing:border-box; font-weight:700; font-size:15px; line-height:1.15 }
+.sc-alt-d small { display:block; color:var(--tr); font-weight:500; font-size:13px }
+.sc-alt-d svg { width:22px; height:22px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+.sc-bekle { text-align:center }
+.sc-bekle h1 { font-family:var(--f-bas); font-size:28px; margin:12px 0 6px }
+.sc-bekle h1 .tr { display:block; font-size:.75em }
+
+/* Sınıfın ana sayfası */
+.ana-sinif .selam { font-family:var(--f-bas); font-weight:800; font-size:clamp(24px,6.5vw,32px); line-height:1.1; margin:0 0 14px }
+.ana-sinif .selam .tr { font-size:.7em }
+.bu-hafta { background:var(--kart); border:1px solid var(--cizgi); border-radius:20px; padding:18px; display:flex; flex-direction:column; gap:10px; margin-bottom:14px }
+.bh-ust { font-size:14px; font-weight:700; color:var(--soluk); display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+.bu-hafta h2 { font-family:var(--f-bas); font-weight:800; font-size:clamp(24px,6.5vw,30px); line-height:1.1; margin:0 }
+.bh-alt { font-weight:600; margin:0 }
+.bh-konular { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+@media (min-width:700px) { .bh-konular { grid-template-columns:repeat(4,minmax(0,1fr)) } }
+.bh-konu { text-decoration:none; border-radius:12px; padding:10px; font-weight:700; font-size:15px; line-height:1.2; color:var(--renk); background:color-mix(in srgb, var(--renk) 12%, var(--kart)); min-height:44px; box-sizing:border-box }
+.bh-konu small { display:block; font-weight:500; font-size:12.5px }
+.bh-alt-satir { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+.bh-alt-satir .yildiz-sayac, .bh-alt-satir > :first-child { margin-right:auto }
+.bh-basla { display:block; text-align:center; background:var(--bant); color:#fff; border-radius:14px; padding:13px; font-weight:700; font-size:18px; text-decoration:none }
+.bh-basla small { display:block; font-weight:500; font-size:13px; color:var(--bant-soluk) }
+.kapilar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:0 0 18px }
+@media (min-width:700px) { .kapilar { grid-template-columns:repeat(3,minmax(0,1fr)) } }
+.kapi { --k:var(--ok); text-decoration:none; color:var(--metin); background:var(--kart); border:1px solid var(--cizgi); border-radius:16px; padding:14px; display:flex; flex-direction:column; gap:2px; min-height:100px; box-sizing:border-box; line-height:1.2 }
+.kapi b { font-size:16px; margin-top:6px }
+.kapi small.tr { font-size:13px }
+.kapi-alt { color:var(--soluk); font-size:12.5px; font-weight:600; margin-top:auto; padding-top:4px }
+.kapi-ikon { width:38px; height:38px; border-radius:11px; display:flex; align-items:center; justify-content:center; color:var(--k); background:color-mix(in srgb, var(--k) 14%, var(--kart)) }
+.kapi-ikon svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+.kapi-yesil { --k:var(--ok) } .kapi-mor { --k:var(--ezber) } .kapi-mavi { --k:var(--kuran) } .kapi-kirmizi { --k:var(--no) } .kapi-turuncu { --k:var(--siyer) } .kapi-sari { --k:#b58300 }
+.ana-bolum { font-family:var(--f-bas); font-size:20px; margin:6px 0 10px }
+.ana-bolum .tr { font-size:.8em }
+.hoca-link a { margin-right:12px }
+
+/* Veliler, yönetici */
+.vb-adim { padding-left:22px } .vb-adim li { margin:10px 0 } .vb-adim .tr { display:block }
+.yonetici h2 { display:flex; align-items:center; gap:10px; font-size:20px }
+.yonetici h2 .sc-kod { width:auto; height:auto; padding:6px 9px; font-size:15px; border-radius:10px }
+.yn-sinif { background:var(--kart); border:1px solid var(--cizgi); border-radius:18px; padding:4px 16px 16px; margin:14px 0 }
+.yn-bilgi, .yn-hoca { display:grid; gap:8px; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); align-items:end }
+.yn-bilgi label, .yn-hoca label { display:flex; flex-direction:column; font-size:13px; font-weight:600; gap:4px }
+.yn-bilgi input, .yn-bilgi select, .yn-hoca input { font:inherit; font-size:16px; padding:9px 10px; border:1px solid var(--cizgi); border-radius:10px; background:var(--zemin); color:var(--metin) }
+.yn-bilgi label.yn-acik { flex-direction:row; align-items:center; gap:8px; font-size:15px }
+.yn-durum { font-size:14px; font-weight:600; color:var(--ok) }
+.yn-hocalar h3 { font-size:16px; margin:14px 0 6px }
+.yn-hocalar ul { padding-left:18px } .yn-hocalar li { margin:6px 0 }
+.yn-hoca .uyari, .yn-hoca .yn-sonuc { grid-column:1/-1 }
