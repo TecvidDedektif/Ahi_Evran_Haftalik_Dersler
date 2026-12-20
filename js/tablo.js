@@ -32,6 +32,8 @@
      rozetler/<uid>                   { ad, sayi, liste, son }   çocuğun rozetleri
      haftalar/<hafta>/veli/<uid>      { sayi, toplam, son }   velinin o hafta kontrol listesinde kaç madde işaretlediği; sadece hoca okur
      girisler/<uid>                   { son }   çocuğun siteye son girdiği gün (günde bir yazılır); sadece hoca okur
+     okumalar/<uid>                   { ad, kayit: [{ t: 'YYYY-AA-GG', s: [sayfa, ...] }], sayfalar: [...], son }
+                                      Kur'an okuma takibi: hangi gün hangi sayfalar (Diyanet mushafı, 1–604); çocuk ve hoca okur
      Namaz çizelgesi ve "Ezberledim" gönderilmez; sadece çocuğun cihazında kalır.
 
    Günde bir hak: deneme oyun BAŞLARKEN sunucuya yazılır. Kurallar aynı gün
@@ -60,7 +62,7 @@ window.TABLO = (function () {
   // ---------- Sınıf ----------
   // Kök sınıfın (CS1) verisi kökte; diğer sınıflarınki siniflar/<KOD>/ altında (js/siniflar.js).
   var KOK = '';
-  var SINIF_YOLU = /^(ogrenciler|haftalar|ezberler|rozetler|girisler)(\/|$)/;
+  var SINIF_YOLU = /^(ogrenciler|haftalar|ezberler|rozetler|girisler|okumalar)(\/|$)/;
   function sinifAyarla(kod) {
     var kokSinif = (window.SINIF_AYAR && SINIF_AYAR.kokSinif) || 'CS1';
     var yeni = !kod || kod === kokSinif ? '' : 'siniflar/' + kod + '/';
@@ -327,6 +329,7 @@ window.TABLO = (function () {
     veliYaz: function (hafta, uid, sayi, toplam) { return yazilar([guncelleme('haftalar/' + hafta + '/veli/' + uid, { sayi: sayi, toplam: toplam }, null, ['son'])], true); },
     // Çocuk: "bugün siteye girdim" (sadece sunucu saati yazılır)
     girisYaz: function (uid) { return yazilar([guncelleme('girisler/' + uid, {}, null, ['son'])], true); },
+    okumaYaz: function (uid, o) { return yazilar([guncelleme('okumalar/' + uid, o, null, ['son'])], true); },
     rozetYaz: function (uid, o) { return yazilar([guncelleme('rozetler/' + uid, o, null, ['son'])], true); },
     // Hoca: ezber karnesi onayları (bütün liste yazılır). eskiHafta: onay kalkınca o haftanın eski onayı da silinir.
     ezberlerYaz: function (uid, ad, liste, eskiHafta) {
@@ -348,7 +351,7 @@ window.TABLO = (function () {
     // Hoca: çocuğu listeden çıkarır, tablodaki bütün satırlarını siler (giriş hesabı Firebase panelinden silinir)
     cocukCikar: function (uid, haftalar) {
       function sil(yol) { return { delete: veriYolu() + '/' + sk(yol) }; }
-      var w = [sil('ogrenciler/' + uid), sil('rozetler/' + uid), sil('ezberler/' + uid), sil('girisler/' + uid)];
+      var w = [sil('ogrenciler/' + uid), sil('rozetler/' + uid), sil('ezberler/' + uid), sil('girisler/' + uid), sil('okumalar/' + uid)];
       (haftalar || []).forEach(function (h) {
         w.push(sil('haftalar/' + h + '/ilerleme/' + uid));
         w.push(sil('haftalar/' + h + '/ezber/' + uid));

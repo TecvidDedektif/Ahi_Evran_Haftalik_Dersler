@@ -295,3 +295,9 @@ Site açılınca çocuk sınıfını seçer (telefon hatırlar). Sınıflar `js/
 - **Pazar sınıfları** (`gunFark: 1`) haftayı cumartesi değil pazar 13:00'te açar.
 - Sınıf adı ve hoca adı değişince: ya `#/yonetici`den yaz, ya `js/siniflar.js`'i değiştir.
 - Bu özellik için **firestore.rules yeniden yayınlanmalı** (Firebase → Firestore Database → Rules → yapıştır → Publish).
+
+## Kur'an okuma takibi (#/kuran-okuma)
+
+Çocuk elindeki Diyanet mushafından okuduğu sayfaları işaretler (sayfa numarası 1–604, "kaç sayfa": 1, 2, 3, 5). Ana sayfada Kur'an kartı: bu hafta x/5 sayfa (pazartesi–pazar), haftanın günleri, art arda okunan gün (zincir), hatim sayacı.
+Cihazda `dersler-kuran`; giriş yaptıysa sunucuda `okumalar/<uid>` (sadece tarih ve sayfa numaraları). Hoca Sınıfım'daki çocuk listesinde görür. Veli listesine "Çocuğum bu hafta Kur'an okudu" maddesi eklendi.
+Bu özellik için **firestore.rules yeniden yayınlanmalı**.

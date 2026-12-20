@@ -2382,6 +2382,7 @@ window.DERS = {
       l.push({ id: 'ezber', nl: 'Mijn kind heeft de ezber aan mij voorgelezen.', tr: 'Çocuğum ezberini bana okudu.' });
     }
     if (h.odev) l.push({ id: 'odev', nl: 'Ik heb gekeken of het huiswerk af is.', tr: 'Ödevlerinin bitip bitmediğine baktım.', link: '#/' + h.id + '/odev' });
+    l.push({ id: 'kuran', nl: 'Mijn kind heeft deze week uit de Koran gelezen.', tr: 'Çocuğum bu hafta Kur’an okudu.', link: '#/kuran-okuma' });
     if (h.veli && h.veli.soru) l.push({ id: 'soru', nl: 'We hebben thuis deze vraag besproken: “' + h.veli.soru.nl + '”', tr: 'Evde bu soruyu konuştuk: “' + h.veli.soru.tr + '”' });
     return l;
   }
@@ -2693,6 +2694,7 @@ window.DERS = {
     if (hocaMi) haftalar.forEach(function (h) {
       isler.push(T.sinif.liste('haftalar/' + h.id + '/veli').then(function (l) { l.forEach(function (d) { hafta(al(d.id), h.id).veli = [d.sayi || 0, d.toplam || 0]; }); }, function () {}));   // kurallar yayınlanmadıysa boş geçer
     });
+    if (hocaMi) isler.push(T.sinif.liste('okumalar').then(function (l) { l.forEach(function (d) { var o = kuranOzet(kuranBirlestir(d.kayit || [], [])); o.toplam = Math.max(o.toplam, (d.sayfalar || []).length); al(d.id).kuran = o; }); }, function () {}));
     if (hocaMi) isler.push(T.sinif.liste('girisler').then(function (l) { l.forEach(function (d) { al(d.id).sonGiris = d.son || null; }); }, function () {}));   // kurallar yayınlanmadıysa boş geçer
     if (hocaMi) isler.push(T.sinif.liste('ogrenciler').then(function (l) { l.forEach(function (d) { var x = al(d.id, d.ad); x.ad = d.ad; x.kullanici = d.kullanici || ''; x.listede = true; }); }));
     return Promise.all(isler).then(function () {
@@ -2703,6 +2705,10 @@ window.DERS = {
     });
   }
   // Hoca listesinde: çocuğun siteye son girdiği gün
+  function kuranYazi(o) {
+    if (!o || !o.toplam) return '<small class="kr-hoca yok">📖 Koran: nog niets · Kur’an: henüz yok</small>';
+    return '<small class="kr-hoca' + (o.hafta >= KURAN.hedef ? ' tamam' : '') + '">📖 Deze week ' + o.hafta + '/' + KURAN.hedef + ' · Bu hafta ' + o.hafta + '/' + KURAN.hedef + ' sayfa · toplam ' + o.toplam + (o.seri ? ' · 🔥' + o.seri : '') + '</small>';
+  }
   function sonGirisYazi(t) {
     if (!t) return '<small class="son-giris yok">Nog nooit ingelogd · Hiç giriş yapmadı</small>';
     var gun = Math.round((Date.parse(gunAnahtari(Date.now())) - Date.parse(gunAnahtari(t))) / 864e5);
@@ -2881,7 +2887,7 @@ window.DERS = {
         '<p class="uyari sinif-uyari" role="alert"></p><button type="submit" class="dugme ana">Toevoegen<small>Ekle</small></button></form><div class="yeni-cocuk" role="status"></div></section>' +
         '<section class="blok hoca-arac"><h3>Leerlingen · ' + kayitli.length + '<small class="tr" lang="tr">Çocuklar · ' + kayitli.length + '</small></h3>' +
         (kayitli.length ? '<ul class="cocuk-liste">' + kayitli.map(function (x) {
-          return '<li data-uid="' + esc(x.uid) + '"><span><b>' + esc(x.ad) + '</b><small>' + esc(x.kullanici || '') + '</small>' + sonGirisYazi(x.sonGiris) + '</span><button type="button" class="dugme kucuk cocuk-cikar">Verwijderen<small>Listeden çıkar</small></button></li>';
+          return '<li data-uid="' + esc(x.uid) + '"><span><b>' + esc(x.ad) + '</b><small>' + esc(x.kullanici || '') + '</small>' + sonGirisYazi(x.sonGiris) + kuranYazi(x.kuran) + '</span><button type="button" class="dugme kucuk cocuk-cikar">Verwijderen<small>Listeden çıkar</small></button></li>';
         }).join('') + '</ul>' : '<p class="not">Nog geen leerlingen. <span class="tr" lang="tr">Henüz çocuk yok.</span></p>') + '</section>';
     }
     function hocaBagla() {
@@ -3038,8 +3044,8 @@ window.DERS = {
       '<span class="hedef-yol" role="progressbar" aria-label="Klasdoel · Sınıf hedefi" aria-valuemin="0" aria-valuemax="' + h + '" aria-valuenow="' + Math.min(toplam, h) + '"><span style="width:' + y + '%"></span></span>' +
       '<p class="not">Alle dua’s en sûres die de leraar in de les heeft gehoord, van de hele klas samen. <span class="tr" lang="tr">Hocanın derste dinlediği bütün dua ve sûreler, bütün sınıfın toplamı.</span></p></div>';
   }
-  var EZBER_GIZLILIK = '<p class="not sinif-gizlilik">Alleen voor de klas: je ziet dit pas als je bent ingelogd. Op de server staan je voornaam, je punten, je badges, welke dua’s en sûres je leraar in de les heeft gehoord en de dag dat je laatst op de site was en hoeveel punten je ouders hebben afgevinkt (alleen je leraar ziet die twee). Je gebedenlijst, “Ik ken hem uit mijn hoofd” en “In het gebed gelezen” blijven op je eigen apparaat.' +
-    '<span class="tr" lang="tr">Sadece sınıf için: giriş yapınca görürsün. Sunucuda ön adın, puanların, rozetlerin, hocanın derste dinlediği dua ve sûreler siteye son girdiğin gün ve velilerinin kaç madde işaretlediği durur (bu ikisini sadece hocan görür). Namaz çizelgen, “Ezberledim” ve “Namazda okudum” sadece kendi cihazında kalır.</span></p>';
+  var EZBER_GIZLILIK = '<p class="not sinif-gizlilik">Alleen voor de klas: je ziet dit pas als je bent ingelogd. Op de server staan je voornaam, je punten, je badges, welke dua’s en sûres je leraar in de les heeft gehoord de dag dat je laatst op de site was, je gelezen Koranpagina’s en hoeveel punten je ouders hebben afgevinkt (alleen je leraar ziet die drie). Je gebedenlijst, “Ik ken hem uit mijn hoofd” en “In het gebed gelezen” blijven op je eigen apparaat.' +
+    '<span class="tr" lang="tr">Sadece sınıf için: giriş yapınca görürsün. Sunucuda ön adın, puanların, rozetlerin, hocanın derste dinlediği dua ve sûreler siteye son girdiğin gün, okuduğun Kur’an sayfaları ve velilerinin kaç madde işaretlediği durur (bu üçünü sadece hocan görür). Namaz çizelgen, “Ezberledim” ve “Namazda okudum” sadece kendi cihazında kalır.</span></p>';
 
   // ---------- Ezber yardımcısı: kelimeleri gizle ----------
   var YARDIM = [['hepsi', 'Alles', 'Hepsi'], ['yari', 'Om en om', 'Bir atlayarak'], ['ilk', 'Eerste letter', 'İlk harfler'], ['gizli', 'Alles weg', 'Hepsi gizli']];
@@ -3865,7 +3871,7 @@ window.DERS = {
       ['📖', 'Ezber karnesi', 'Yıllık plandaki bütün dualar ve sûreler. Çocuk evde dinleyip çalışır, “Ezberledim” der. Derste size okuyunca “Sınıfım” sayfasında onaylarsınız; kutu yeşil olur. Her âyetin yanında “Dinle” ve “Tekrar” düğmesi var; “Tekrar” âyeti durmadan baştan okutur, kaç kez dinlediği yazar. Ezber yardımcısı kelimeleri gizleyerek ezberletir. Her hafta eski bir sûre “haftanın tekrarı” olur.', 'Ezberkaart: de leraar keurt in de les goed wat het kind uit het hoofd leest.'],
       ['📝', 'Ödevler', 'Her haftanın ödevi var: ezber, haftanın testi, hayatta uygulama görevleri (7–9 yaşta tecvid avı yok). Teslim bir sonraki ders. Çocuk derste telefonundan gösterir; ödev bilgisi sunucuya gitmez.', 'Huiswerk: het kind laat het in de les zien op de telefoon.'],
       ['✍️', 'Elif-Ba', 'Harf tablosu (dokununca adını söyler), parmakla harf yazma, “Dinle ve bul” ve harekeler oyunu. Haftalara bağlı değil; her çocuk kendi hızında. Harfin adı Arapça okunuşuyla (bâ, tâ, sâ, cîm) yapay zekâ sesiyle okunur; harfi çizip “Bitti” deyince de adı söylenir. Harekeler sayfasında her heceye (بَ بِ بُ) dokununca okunur. Harekeler’den sonra “Hece okuma” (heceleri birleştirip Kur’an kelimesi okuma) ve “Cezm” dersleri var; örnek kelimeler Kur’an’dan, dokununca okunur, her dersin bir oyunu ve rozeti var. Bir hoca kendi sesiyle okursa onunla değiştiririz.', 'Elif-Ba: letters, schrijven met de vinger, luister-en-vind en harekeler.'],
-      ['🛡️', 'Gizlilik', 'Sunucuda sadece “Sınıfım”a giriş yapan çocukların ön adı, puanları, rozetleri ve hocanın ezber onayları durur; bunları sadece sınıf görür. Namaz çizelgesi, ödevler ve Elif-Ba ilerlemesi çocuğun cihazında kalır. Kur’an sesleri (âyetler ve kelimeler) sitede tutulmaz, Quran.com’un sunucusundan çalınır; dinlerken cihaz sesi oradan alır.', 'Privacy: alleen voornaam, punten, badges en ezber-goedkeuringen staan op de server.'],
+      ['🛡️', 'Gizlilik', 'Sunucuda sadece “Sınıfım”a giriş yapan çocukların ön adı, puanları, rozetleri, hocanın ezber onayları ve Kur’an okuma takibi (hangi gün hangi sayfa) durur; bunları sadece sınıf görür. Namaz çizelgesi, ödevler ve Elif-Ba ilerlemesi çocuğun cihazında kalır. Kur’an sesleri (âyetler ve kelimeler) sitede tutulmaz, Quran.com’un sunucusundan çalınır; dinlerken cihaz sesi oradan alır.', 'Privacy: alleen voornaam, punten, badges en ezber-goedkeuringen staan op de server.'],
     ];
     govde.innerHTML = '<div class="rehber"><h1>Hocalar için<span class="tr" lang="tr">Voor leraren</span></h1>' +
       '<p class="giris">Ahi Evran Camii hafta sonu dersleri için hazırlandı. Siteyi derste nasıl kullanabileceğiniz, kısaca.</p>' +
@@ -4018,7 +4024,7 @@ window.DERS = {
       '<li><b>Elke week staat bij de les “Voor ouders”: een korte lijst om thuis samen af te vinken.</b><span class="tr" lang="tr">Her haftanın dersinde “Veliler için” bölümü var: evde birlikte işaretleyeceğiniz kısa bir liste.</span></li>' +
       '<li><b>De leraar ziet alleen hoeveel punten zijn afgevinkt, niet welke.</b><span class="tr" lang="tr">Hoca sadece kaç maddenin işaretlendiğini görür, hangilerinin olduğunu görmez.</span></li>' +
       '<li><b>Met de gebruikersnaam en het wachtwoord van de leraar kan uw kind inloggen bij “Mijn klas”.</b><span class="tr" lang="tr">Hocanın verdiği kullanıcı adı ve şifreyle çocuğunuz “Sınıfım”a girer.</span></li></ol>' +
-      '<p class="not">Op de server staan alleen de voornaam, punten, badges, ezber-goedkeuringen en de dag van de laatste keer inloggen. Het namazschema en de huiswerkvoortgang blijven op uw telefoon. <span class="tr" lang="tr">Sunucuda sadece ön ad, puanlar, rozetler, ezber onayları ve son giriş günü durur. Namaz çizelgesi ve ödev ilerlemesi telefonunuzda kalır.</span></p>' +
+      '<p class="not">Op de server staan alleen de voornaam, punten, badges, ezber-goedkeuringen, de gelezen Koranpagina’s (datum en paginanummer) en de dag van de laatste keer inloggen. Het namazschema en de huiswerkvoortgang blijven op uw telefoon. <span class="tr" lang="tr">Sunucuda sadece ön ad, puanlar, rozetler, ezber onayları, okunan Kur’an sayfaları (tarih ve sayfa numarası) ve son giriş günü durur. Namaz çizelgesi ve ödev ilerlemesi telefonunuzda kalır.</span></p>' +
       '<p class="devam"><a class="dugme ana" href="#/siniflar">Kies de klas<small>Sınıfı seç</small></a></p></div>';
   }
 
@@ -4097,6 +4103,159 @@ window.DERS = {
     }
   }
 
+  // =========================================================
+  // Kur'an okuma takibi (#/kuran-okuma)
+  // Çocuk elindeki Diyanet mushafından okuduğu sayfaları işaretler (1–604). Haftalık hedef 5 sayfa.
+  // Cihazda: dersler-kuran { kayit: [{ t: 'YYYY-AA-GG', s: [sayfa...] }] }. Giriş yaptıysa sunucuya da gider
+  // (okumalar/<uid>: sadece tarih ve sayfa numaraları), hoca Sınıfım'da görür.
+  // =========================================================
+  var KURAN = { sayfa: 604, hedef: 5, kayitEnCok: 60 };
+  function kuranVeri() { var v = oku('dersler-kuran', null); return v && Array.isArray(v.kayit) ? v : { kayit: [] }; }
+  function kuranKaydet(v) {
+    v.kayit.sort(function (a, b) { return a.t < b.t ? -1 : a.t > b.t ? 1 : 0; });
+    v.kayit = v.kayit.slice(-KURAN.kayitEnCok);
+    yaz('dersler-kuran', v);
+  }
+  // İki kaydı gün gün birleştirir (başka cihazdan gelen sunucu kaydı)
+  function kuranBirlestir(a, b) {
+    var g = {};
+    a.concat(b).forEach(function (k) {
+      if (!k || typeof k.t !== 'string' || !Array.isArray(k.s)) return;
+      var l = g[k.t] || (g[k.t] = []);
+      k.s.forEach(function (x) { x = parseInt(x, 10); if (x >= 1 && x <= KURAN.sayfa && l.indexOf(x) === -1) l.push(x); });
+    });
+    return Object.keys(g).sort().map(function (t) { return { t: t, s: g[t].sort(function (x, y) { return x - y; }) }; });
+  }
+  function haftaBasi(t) {                        // içinde bulunulan haftanın pazartesisi (Amsterdam), 'YYYY-AA-GG'
+    var g = gunAnahtari(t), d = new Date(g + 'T12:00:00Z'), gun = (d.getUTCDay() + 6) % 7;
+    return gunAnahtari(Date.parse(g + 'T12:00:00Z') - gun * 864e5);
+  }
+  function kuranOzet(kayit, simdi) {
+    simdi = simdi || Date.now();
+    var bas = haftaBasi(simdi), bugun = gunAnahtari(simdi), hafta = [], gunler = {}, hepsi = [];
+    kayit.forEach(function (k) {
+      gunler[k.t] = true;
+      k.s.forEach(function (x) { if (hepsi.indexOf(x) === -1) hepsi.push(x); if (k.t >= bas && k.t <= bugun && hafta.indexOf(x) === -1) hafta.push(x); });
+    });
+    // Zincir: bugün ya da dün biten, art arda okunan gün sayısı
+    var seri = 0, t = Date.parse(bugun + 'T12:00:00Z');
+    if (!gunler[bugun]) t -= 864e5;
+    while (gunler[gunAnahtari(t)]) { seri++; t -= 864e5; }
+    var noktalar = [];
+    for (var i = 0; i < 7; i++) { var a = gunAnahtari(Date.parse(bas + 'T12:00:00Z') + i * 864e5); noktalar.push({ t: a, okudu: !!gunler[a], bugun: a === bugun, gelecek: a > bugun }); }
+    var son = 0; kayit.forEach(function (k) { k.s.forEach(function (x) { if (k.t === (kayit[kayit.length - 1] || {}).t && x > son) son = x; }); });
+    return { hafta: hafta.length, toplam: hepsi.length, seri: seri, noktalar: noktalar, sonSayfa: son, bugunOkudu: !!gunler[bugun] };
+  }
+  var GUN_KISA = { nl: ['Ma', 'Di', 'Wo', 'Do', 'Vr', 'Za', 'Zo'], tr: ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'] };
+  function kuranNoktalari(o) {
+    return '<div class="kr-noktalar" aria-label="Deze week · Bu hafta">' + o.noktalar.map(function (n, i) {
+      return '<span class="kr-gun' + (n.okudu ? ' okudu' : '') + (n.bugun ? ' bugun' : '') + '"><small>' + GUN_KISA.tr[i] + '</small><i aria-label="' + (n.okudu ? 'okudu' : 'okumadı') + '"></i></span>';
+    }).join('') + '</div>';
+  }
+  function kuranKarti() {
+    var o = kuranOzet(kuranVeri().kayit), yuzde = Math.min(100, Math.round(o.hafta / KURAN.hedef * 100));
+    return '<section class="kuran-kart">' +
+      '<div class="kr-bas"><span class="kr-ikon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5C5.5 5 8.5 5 12 7c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 7v12.5"/></svg></span>' +
+      '<span><b>Koran lezen</b><small class="tr" lang="tr">Kur’an okuma</small></span>' +
+      (o.seri ? '<span class="kr-seri">🔥 ' + o.seri + ' <span lang="tr">gün</span></span>' : '') + '</div>' +
+      '<div class="kr-cubuk-ust"><span>Deze week · <span lang="tr">Bu hafta</span></span><b>' + o.hafta + ' / ' + KURAN.hedef + ' <span lang="tr">sayfa</span></b></div>' +
+      '<div class="kr-cubuk" role="progressbar" aria-valuemin="0" aria-valuemax="' + KURAN.hedef + '" aria-valuenow="' + o.hafta + '"><i style="width:' + yuzde + '%"></i></div>' +
+      kuranNoktalari(o) +
+      '<a class="kr-dugme" href="#/kuran-okuma">' + (o.bugunOkudu ? 'Nog meer gelezen?' : 'Ik heb gelezen') + '<small lang="tr">' + (o.bugunOkudu ? 'Daha okudun mu? İşaretle' : 'Okudum: sayfayı işaretle') + '</small></a>' +
+      '</section>';
+  }
+
+  // Sunucuyla eşitle: sunucudakini al, birleştir, yaz. Giriş yoksa sessizce geçer.
+  function kuranGonder(sadeceAl) {
+    var T = window.TABLO;
+    if (!T || !T.hesap() || T.hocaMi()) return Promise.resolve(false);
+    return benKimim().then(function (ben) {
+      if (!ben) return false;
+      return T.sinif.belge('okumalar/' + ben.uid).then(function (s) {
+        var v = kuranVeri(), birlesik = kuranBirlestir(v.kayit, (s && s.kayit) || []).slice(-KURAN.kayitEnCok);
+        var degisti = JSON.stringify(birlesik) !== JSON.stringify(v.kayit);
+        v.kayit = birlesik; kuranKaydet(v);
+        var sunucuAyni = s && JSON.stringify(kuranBirlestir((s.kayit) || [], [])) === JSON.stringify(birlesik);
+        if (sadeceAl || sunucuAyni) return degisti;
+        var hepsi = []; birlesik.forEach(function (k) { k.s.forEach(function (x) { if (hepsi.indexOf(x) === -1) hepsi.push(x); }); });
+        ((s && s.sayfalar) || []).forEach(function (x) { if (hepsi.indexOf(x) === -1 && hepsi.length < KURAN.sayfa) hepsi.push(x); });
+        return T.sinif.okumaYaz(ben.uid, { ad: ben.ad, kayit: birlesik, sayfalar: hepsi.sort(function (a, b) { return a - b; }) }).then(function () { return true; });
+      });
+    }).catch(function () { return false; });
+  }
+
+  function kuranOkumaSayfasi() {
+    document.title = 'Koran lezen · Kur’an okuma';
+    ustGeri('#/', 'Start', 'Ana sayfa', 'Koran lezen', 'Kur’an okuma');
+    var gecerli = true; temizlik.push(function () { gecerli = false; });
+    var T = window.TABLO, hs = T && T.hesap();
+    function ciz() {
+      var v = kuranVeri(), o = kuranOzet(v.kayit), bugun = gunAnahtari(Date.now());
+      var oneri = Math.min(KURAN.sayfa, (o.sonSayfa || 0) + 1) || 1;
+      var bugunKayit = v.kayit.filter(function (k) { return k.t === bugun; })[0];
+      var son = v.kayit.slice(-8).reverse();
+      govde.innerHTML = '<div class="kuran-sayfa">' + kuranKarti().replace(/<a class="kr-dugme"[\s\S]*?<\/a>/, '') +
+        '<section class="kr-form"><h2>Wat heb je vandaag gelezen?<span class="tr" lang="tr">Bugün ne okudun?</span></h2>' +
+        '<p class="not">Kijk naar het paginanummer in je eigen Koran (Diyanet-mushaf). <span class="tr" lang="tr">Elindeki Kur’an’ın (Diyanet mushafı) sayfa numarasına bak.</span></p>' +
+        '<div class="kr-giris"><label>Vanaf pagina<small lang="tr">Başladığın sayfa</small>' +
+        '<span class="kr-stepper"><button type="button" class="kr-eksi" aria-label="Eksi">−</button><input id="kr-bas" type="number" inputmode="numeric" min="1" max="604" value="' + oneri + '"><button type="button" class="kr-arti" aria-label="Artı">+</button></span></label>' +
+        '<div class="kr-kac" role="group" aria-label="Kaç sayfa"><span>Hoeveel pagina’s?<small lang="tr">Kaç sayfa?</small></span>' +
+        [1, 2, 3, 5].map(function (n) { return '<button type="button" class="kr-n' + (n === 1 ? ' secili' : '') + '" data-n="' + n + '" aria-pressed="' + (n === 1) + '">' + n + '</button>'; }).join('') + '</div></div>' +
+        '<p class="kr-onizleme" aria-live="polite"></p>' +
+        '<button type="button" class="dugme ana kr-kaydet">Opslaan<small>Kaydet</small></button>' +
+        '<p class="kr-durum" role="status"></p></section>' +
+        (hs && !T.hocaMi() ? '<p class="not kr-sunucu">Je leraar ziet welke pagina’s je hebt gelezen. <span class="tr" lang="tr">Hocan hangi sayfaları okuduğunu görür.</span></p>'
+          : '<p class="uyari kr-sunucu">Je bent niet ingelogd: alleen deze telefoon onthoudt het. <a href="#/sinif">Inloggen</a> <span class="tr" lang="tr">Giriş yapmadın: sadece bu telefon hatırlar, hocan görmez. <a href="#/sinif">Giriş yap</a></span></p>') +
+        '<section class="kr-gecmis"><h2>Laatst gelezen<span class="tr" lang="tr">Son okudukların</span></h2>' +
+        (son.length ? '<ul>' + son.map(function (k) {
+          var d = new Intl.DateTimeFormat('tr-TR', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(k.t + 'T12:00:00Z'));
+          return '<li><span>' + esc(d) + '</span><b>' + k.s.map(String).join(', ') + '</b>' + (k.t === bugun ? '<button type="button" class="dugme kucuk kr-sil">Weghalen<small>Sil</small></button>' : '') + '</li>';
+        }).join('') + '</ul>' : '<p class="not">Nog niets. Begin vandaag! <span class="tr" lang="tr">Henüz yok. Bugün başla!</span></p>') +
+        '<p class="kr-hatim">Hatim: <b>' + o.toplam + ' / ' + KURAN.sayfa + '</b> <span lang="tr">sayfa</span></p>' +
+        '<div class="kr-cubuk ince"><i style="width:' + Math.round(o.toplam / KURAN.sayfa * 100) + '%"></i></div></section></div>';
+      var bas = govde.querySelector('#kr-bas'), kac = 1;
+      function onizle() {
+        var b = Math.max(1, Math.min(KURAN.sayfa, parseInt(bas.value, 10) || 1)), s = Math.min(KURAN.sayfa, b + kac - 1);
+        govde.querySelector('.kr-onizleme').textContent = (kac === 1 ? 'Pagina ' + b + ' · ' + b + '. sayfa' : 'Pagina ' + b + '–' + s + ' · ' + b + '–' + s + '. sayfalar');
+      }
+      govde.querySelector('.kr-eksi').addEventListener('click', function () { bas.value = Math.max(1, (parseInt(bas.value, 10) || 1) - 1); onizle(); });
+      govde.querySelector('.kr-arti').addEventListener('click', function () { bas.value = Math.min(KURAN.sayfa, (parseInt(bas.value, 10) || 0) + 1); onizle(); });
+      bas.addEventListener('input', onizle);
+      govde.querySelectorAll('.kr-n').forEach(function (b) {
+        b.addEventListener('click', function () { kac = +b.dataset.n; govde.querySelectorAll('.kr-n').forEach(function (x) { x.classList.toggle('secili', x === b); x.setAttribute('aria-pressed', x === b); }); onizle(); });
+      });
+      onizle();
+      govde.querySelector('.kr-kaydet').addEventListener('click', function () {
+        var b = parseInt(bas.value, 10), dur = govde.querySelector('.kr-durum');
+        if (!(b >= 1 && b <= KURAN.sayfa)) { dur.innerHTML = 'Kies een pagina tussen 1 en 604. <span class="tr" lang="tr">1 ile 604 arasında bir sayfa yaz.</span>'; return; }
+        var l = []; for (var i = 0; i < kac && b + i <= KURAN.sayfa; i++) l.push(b + i);
+        var v = kuranVeri(); v.kayit = kuranBirlestir(v.kayit, [{ t: gunAnahtari(Date.now()), s: l }]); kuranKaydet(v);
+        if (typeof rozetKontrol === 'function') rozetKontrol();
+        ciz();
+        var d2 = govde.querySelector('.kr-durum'); d2.innerHTML = '✓ Opgeslagen. Mooi zo! · <span lang="tr">Kaydedildi. Maşallah!</span>';
+        kuranGonder().then(function (ok) { if (gecerli && ok) { var d3 = govde.querySelector('.kr-durum'); if (d3) d3.innerHTML += ' <small>· Hocana gitti ✓</small>'; } });
+      });
+      var sil = govde.querySelector('.kr-sil');
+      if (sil) sil.addEventListener('click', function () {
+        var v = kuranVeri(); v.kayit = v.kayit.filter(function (k) { return k.t !== bugun; }); kuranKaydet(v);
+        // Sunucudaki bugünü de sil: birleştirme silineni geri getirmesin diye doğrudan yazılır
+        var T2 = window.TABLO;
+        if (T2 && T2.hesap() && !T2.hocaMi()) benKimim().then(function (ben) {
+          if (!ben) return;
+          return T2.sinif.belge('okumalar/' + ben.uid).then(function (s) {
+            var k = ((s && s.kayit) || []).filter(function (x) { return x.t !== bugun; });
+            var hepsi = []; kuranBirlestir(k, v.kayit).forEach(function (x) { x.s.forEach(function (y) { if (hepsi.indexOf(y) === -1) hepsi.push(y); }); });
+            return T2.sinif.okumaYaz(ben.uid, { ad: ben.ad, kayit: kuranBirlestir(k, v.kayit), sayfalar: hepsi.sort(function (a, b) { return a - b; }) });
+          });
+        }).catch(function () {});
+        ciz();
+      });
+    }
+    ciz();
+    // Başka cihazdan okunanları al
+    kuranGonder(true).then(function (degisti) { if (gecerli && degisti) ciz(); });
+  }
+
   // Bu haftanın kartı (en yeni açık hafta) ve kapılar
   function buHaftaKarti(h) {
     var y = haftaYildizi(h), ilk = h.konular[0];
@@ -4157,6 +4316,7 @@ window.DERS = {
       '<h1 class="selam">' + (hs && !T.hocaKullanici(hs.kullanici) ? 'Hoi ' + esc(hs.kullanici) + ', welkom!' : 'Hoi, welkom!') + '<span class="tr" lang="tr"> · Hoş geldin!</span></h1>' +
       (hatalar.length ? '<div class="hata">' + hatalar.map(esc).join('<br>') + '</div>' : '') +
       (acikHafta ? buHaftaKarti(acikHafta) : '') +
+      kuranKarti() +
       kapilar() +
       (kartlar ? '<h2 class="ana-bolum">Alle weken<span class="tr" lang="tr"> · Tüm haftalar</span></h2>' + kartlar : '') +
       (!acikHafta && !kartlar ? '<p class="grup-bos">De lessen voor ' + esc(grup.ad.nl) + ' komen binnenkort. <span class="tr" lang="tr">' + esc(grup.ad.tr) + ' dersleri yakında geliyor.</span></p>' : '') +
@@ -4311,6 +4471,7 @@ window.DERS = {
     else if (p[1] === 'hoca-giris') { acik = null; kalemGoster(false); sinifSecimSayfasi(null, true); }
     else if (p[1] === 'veliler') { acik = null; kalemGoster(false); velilerSayfasi(); }
     else if (p[1] === 'yonetici') { acik = null; kalemGoster(false); yoneticiSayfasi(); }
+    else if (p[1] === 'kuran-okuma') { acik = null; kalemGoster(false); kuranOkumaSayfasi(); }
     else if (p[1] === 'surpriz') { acik = null; kalemGoster(false); surprizSayfasi(); }
     else if (!h) { acik = null; kalemGoster(false); anaSayfa(); }
     else if (kilitli(h)) { acik = null; kalemGoster(false); haftaKilidi(h); }
