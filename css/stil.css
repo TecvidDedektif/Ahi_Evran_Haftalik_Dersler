@@ -1218,6 +1218,7 @@ button.ek-ic:disabled { opacity:.6 }
 .bh-konu small { display:block; font-weight:500; font-size:12.5px }
 .bh-alt-satir { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
 .bh-alt-satir .yildiz-sayac, .bh-alt-satir > :first-child { margin-right:auto }
+.bh-basla::after { content:none }
 .bh-basla { display:block; text-align:center; background:var(--bant); color:#fff; border-radius:14px; padding:13px; font-weight:700; font-size:18px; text-decoration:none }
 .bh-basla small { display:block; font-weight:500; font-size:13px; color:var(--bant-soluk) }
 .kapilar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:0 0 18px }
