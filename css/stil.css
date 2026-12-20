@@ -1160,3 +1160,7 @@ button.ek-ic:disabled { opacity:.6 }
 .ko-cevap { font-size:22px; font-weight:800; margin:14px 0 4px }
 .ko-cevap.evet { color:var(--ok) } .ko-cevap.hayir { color:var(--no) }
 .ko-aciklama { margin:0 0 10px }
+
+.ko-durum { font-weight:700; margin:0 0 6px }
+.kelime-anlam { text-align:center; font-weight:600; margin:4px 0 0 }
+.kelime-anlam .tr { display:block; font-weight:500 }

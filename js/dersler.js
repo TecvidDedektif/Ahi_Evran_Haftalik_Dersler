@@ -459,7 +459,9 @@ window.DERS = {
           if (iyi) dogru++;
           if (window.SES) SES.cal(iyi ? 'dogru' : 'yanlis');
           ic.querySelectorAll('.ko-dugme').forEach(function (x) { x.disabled = true; if ((x.dataset.c === '1') === !!c.dogru) x.classList.add('dogru'); else if (x === d) x.classList.add('yanlis'); });
-          ic.querySelector('.sonuc').innerHTML = '<p class="ko-cevap ' + (c.dogru ? 'evet' : 'hayir') + '">' + (c.dogru ? '✅ Het klopt! · <span lang="tr">Doğru!</span>' : '❌ Het klopt niet · <span lang="tr">Yanlış</span>') + '</p>' +
+          // Önce çocuğun cevabı (aferin / olmadı), sonra cümlenin kendisi doğru mu yanlış mı.
+          ic.querySelector('.sonuc').innerHTML = '<p class="ko-cevap ' + (iyi ? 'evet' : 'hayir') + '">' + (iyi ? '✅ Goed zo! · <span lang="tr">Aferin, bildin!</span>' : '❌ Helaas · <span lang="tr">Olmadı</span>') + '</p>' +
+            '<p class="ko-durum">' + (c.dogru ? 'Deze zin klopt. · <span lang="tr">Bu cümle doğru.</span>' : 'Deze zin klopt niet. · <span lang="tr">Bu cümle yanlış.</span>') + '</p>' +
             (c.aciklama ? '<p class="ko-aciklama">' + iki(c.aciklama) + '</p>' : '') +
             '<button type="button" class="dugme ana sonraki">' + (i + 1 < liste.length ? 'Volgende<small>Sonraki</small>' : 'Klaar<small>Bitti</small>') + '</button>';
           ic.querySelector('.sonraki').addEventListener('click', function () { i++; if (i < liste.length) goster(); else bitis(); });
@@ -514,7 +516,8 @@ window.DERS = {
       ic.innerHTML = '<p class="sayac">Woord ' + (sira + 1) + ' van ' + liste.length + '<span class="tr" lang="tr"> · Kelime ' + (sira + 1) + ' / ' + liste.length + '</span></p>' +
         '<div class="medd-kelime">' + (ses ? '<button type="button" class="kelime-yer kelime-ses" data-ses="' + esc(ses) + '" aria-label="' + esc(k.okunus || '') + ' · Luister · Dinle">' : '<div class="kelime-yer">') +
           kelimeCiz(k.yazi, 'med') + (ses ? '</button>' : '</div>') +
-          '<p class="kaynak">' + esc(k.kaynak) + (ses ? ' <span class="kelime-ses-ipucu" aria-hidden="true">' + DINLE_SVG + '</span>' : '') + '</p></div>' +
+          '<p class="kaynak">' + esc(k.kaynak) + (ses ? ' <span class="kelime-ses-ipucu" aria-hidden="true">' + DINLE_SVG + '</span>' : '') + '</p>' +
+          (k.nl || k.tr ? '<p class="kelime-anlam">' + esc(k.nl || '') + (k.tr ? '<span class="tr" lang="tr">' + esc(k.tr) + '</span>' : '') + '</p>' : '') + '</div>' +
         meddDugmeleri(b.secenekler) + '<div class="sonuc" role="status"></div>';
       ic.querySelectorAll('.secenek').forEach(function (d) {
         d.addEventListener('click', function () {
