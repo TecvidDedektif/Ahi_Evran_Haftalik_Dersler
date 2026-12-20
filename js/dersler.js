@@ -2384,7 +2384,7 @@ window.DERS = {
       l.push({ id: 'ezber', nl: 'Mijn kind heeft de ezber aan mij voorgelezen.', tr: 'Çocuğum ezberini bana okudu.' });
     }
     if (h.odev) l.push({ id: 'odev', nl: 'Ik heb gekeken of het huiswerk af is.', tr: 'Ödevlerinin bitip bitmediğine baktım.', link: '#/' + h.id + '/odev' });
-    l.push({ id: 'kuran', nl: 'Mijn kind heeft deze week uit de Koran gelezen.', tr: 'Çocuğum bu hafta Kur’an okudu.', link: '#/kuran-okuma' });
+    l.push({ id: 'kuran', nl: 'Mijn kind heeft deze week uit de Koran gelezen.', tr: 'Çocuğum bu hafta Kur’an okudu.', link: '#/kuran-oku' });
     if (h.veli && h.veli.soru) l.push({ id: 'soru', nl: 'We hebben thuis deze vraag besproken: “' + h.veli.soru.nl + '”', tr: 'Evde bu soruyu konuştuk: “' + h.veli.soru.tr + '”' });
     return l;
   }
@@ -4107,7 +4107,8 @@ window.DERS = {
 
   // =========================================================
   // Kur'an okuma takibi (#/kuran-okuma)
-  // Çocuk elindeki Diyanet mushafından okuduğu sayfaları işaretler (1–604). Haftalık hedef 5 sayfa.
+  // Çocuk sitede (#/kuran-oku/<sayfa>) ya da elindeki Diyanet mushafından okur, okuduğu sayfalar işaretlenir (1–604).
+  // Haftalık hedef 5 sayfa.
   // Cihazda: dersler-kuran { kayit: [{ t: 'YYYY-AA-GG', s: [sayfa...] }] }. Giriş yaptıysa sunucuya da gider
   // (okumalar/<uid>: sadece tarih ve sayfa numaraları), hoca Sınıfım'da görür.
   // =========================================================
@@ -4163,8 +4164,132 @@ window.DERS = {
       '<div class="kr-cubuk-ust"><span>Deze week · <span lang="tr">Bu hafta</span></span><b>' + o.hafta + ' / ' + KURAN.hedef + ' <span lang="tr">sayfa</span></b></div>' +
       '<div class="kr-cubuk" role="progressbar" aria-valuemin="0" aria-valuemax="' + KURAN.hedef + '" aria-valuenow="' + o.hafta + '"><i style="width:' + yuzde + '%"></i></div>' +
       kuranNoktalari(o) +
-      '<a class="kr-dugme" href="#/kuran-okuma">' + (o.bugunOkudu ? 'Nog meer gelezen?' : 'Ik heb gelezen') + '<small lang="tr">' + (o.bugunOkudu ? 'Daha okudun mu? İşaretle' : 'Okudum: sayfayı işaretle') + '</small></a>' +
+      '<a class="kr-dugme" href="#/kuran-oku">Koran lezen · pagina ' + kuranYeri() + '<small lang="tr">Kur’an oku · ' + kuranYeri() + '. sayfa</small></a>' +
+      '<a class="kr-link" href="#/kuran-okuma">Gelezen uit je eigen Koran? Vink het af <small lang="tr">Kendi Kur’an’ından mı okudun? İşaretle</small></a>' +
       '</section>';
+  }
+
+  // ---- Okuma ekranı (#/kuran-oku, #/kuran-oku/<sayfa>) ----
+  // Metin ve sayfalar Diyanet mushafına göre: kuran/cuz-NN.json { sayfa: [[sûre, âyet, metin, secde?]...] }, sûre listesi kuran/dizin.js.
+  // Cihazda: dersler-kuran-yer { sayfa, boy }: kalınan sayfa ve yazı boyu.
+  var KURAN_BOY = [24, 28, 32, 37, 43, 50, 60], kuranCuzleri = {}, kuranHedef = 0;
+  function kuranSinirla(x) { x = parseInt(x, 10); return x >= 1 ? Math.min(KURAN.sayfa, x) : 1; }
+  function kuranYerOku() { return oku('dersler-kuran-yer', {}) || {}; }
+  function kuranYerYaz(o) { var y = kuranYerOku(); Object.keys(o).forEach(function (k) { y[k] = o[k]; }); yaz('dersler-kuran-yer', y); }
+  function kuranYeri() {                          // kaldığı sayfa; yoksa en son okuduğunun sonrası
+    var y = kuranYerOku();
+    return kuranSinirla(y.sayfa || kuranOzet(kuranVeri().kayit).sonSayfa + 1);
+  }
+  function kuranCuz(sayfa) { return Math.min(30, Math.floor((sayfa - 1) / 20) + 1); }
+  function kuranCuzGetir(no) {
+    if (!kuranCuzleri[no]) {
+      kuranCuzleri[no] = fetch('kuran/cuz-' + (no < 10 ? '0' : '') + no + '.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+      kuranCuzleri[no].catch(function () { delete kuranCuzleri[no]; });
+    }
+    return kuranCuzleri[no];
+  }
+  function arRakam(n) { return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); }); }
+  function kuranMetni(ayetler) {
+    var S = window.KURAN_DIZIN, html = '', acikP = false;
+    ayetler.forEach(function (a) {
+      if (a[1] === 1) {
+        if (acikP) { html += '</p>'; acikP = false; }
+        var su = S[a[0] - 1];
+        html += '<h2 class="ko-sure" id="ko-sure-' + a[0] + '"><span class="ar" lang="ar">سُورَةُ ' + esc(su[1]) + '</span><small lang="tr">' + a[0] + '. ' + esc(su[0]) + ' · ' + su[2] + ' âyet</small></h2>' +
+          (su[4] ? '<p class="ko-besmele" lang="ar" dir="rtl">' + esc(S.besmele) + '</p>' : '');
+      }
+      if (!acikP) { html += '<p class="ko-metin" lang="ar" dir="rtl">'; acikP = true; }
+      html += '<span class="ko-ayet">' + esc(a[2]) + (a[3] ? '\u00a0<span class="ko-secde" title="Secde âyeti">۩</span>' : '') + '\u00a0<span class="ko-no">\u06dd' + arRakam(a[1]) + '</span></span> ';
+    });
+    return html + (acikP ? '</p>' : '');
+  }
+  function kuranOkuSayfasi(istenen) {
+    var S = window.KURAN_DIZIN, sayfa = istenen ? kuranSinirla(istenen) : kuranYeri(), cuz = kuranCuz(sayfa);
+    var gecerli = true; temizlik.push(function () { gecerli = false; });
+    document.title = 'Pagina ' + sayfa + ' · Kur’an oku';
+    ustGeri('#/', 'Start', 'Ana sayfa', 'Koran lezen', 'Kur’an oku');
+    kuranYerYaz({ sayfa: sayfa });
+    function git(n) { location.replace('#/kuran-oku/' + kuranSinirla(n)); }
+    function bugunOkundu() {
+      var bugun = gunAnahtari(Date.now());
+      return kuranVeri().kayit.some(function (k) { return k.t === bugun && k.s.indexOf(sayfa) !== -1; });
+    }
+    // Seçim kutusunda görünen: az önce seçilen sûre, yoksa bu sayfada başlayan ilk sûre, yoksa devam eden sûre
+    var hedef = kuranHedef && S[kuranHedef - 1][3] === sayfa ? kuranHedef : 0, ilkSure = hedef; kuranHedef = 0;
+    if (!ilkSure) S.forEach(function (x, i) { if (x[3] < sayfa || (x[3] === sayfa && (!ilkSure || S[ilkSure - 1][3] < sayfa))) ilkSure = i + 1; });
+    var cuzler = ''; for (var j = 1; j <= 30; j++) cuzler += '<option value="' + ((j - 1) * 20 + 1) + '"' + (j === cuz ? ' selected' : '') + '>' + j + '. cüz</option>';
+    govde.innerHTML = '<div class="kuran-oku">' +
+      '<div class="ko-arac">' +
+      '<label>Soera<small lang="tr">Sûre</small><select id="ko-sure">' + S.map(function (x, i) { return '<option value="' + (i + 1) + '"' + (i + 1 === ilkSure ? ' selected' : '') + '>' + (i + 1) + '. ' + esc(x[0]) + '</option>'; }).join('') + '</select></label>' +
+      '<label>Djoez<small lang="tr">Cüz</small><select id="ko-cuz">' + cuzler + '</select></label>' +
+      '<label>Pagina<small lang="tr">Sayfa</small><input id="ko-sayfa" type="number" inputmode="numeric" enterkeyhint="go" min="1" max="604" value="' + sayfa + '"></label>' +
+      '<div class="ko-boy" role="group" aria-label="Lettergrootte · Yazı boyu"><button type="button" data-d="-1" aria-label="Kleiner · Küçült">A−</button><button type="button" data-d="1" aria-label="Groter · Büyüt">A+</button></div></div>' +
+      '<article class="ko-kagit"><div class="ko-ust"><span class="ko-ad"></span><span lang="tr">' + cuz + '. cüz</span></div>' +
+      '<div class="ko-govde" aria-live="polite"><p class="not ko-bekle">Even laden… <span class="tr" lang="tr">Yükleniyor…</span></p></div>' +
+      '<div class="ko-alt">' + sayfa + '</div></article>' +
+      '<button type="button" class="kr-dugme ko-okudum"></button><p class="kr-durum ko-durum" role="status"></p>' +
+      '<nav class="ko-gezinti" aria-label="Pagina · Sayfa">' +
+      '<button type="button" class="dugme ko-onceki"' + (sayfa === 1 ? ' disabled' : '') + '>‹ Vorige<small>Önceki sayfa</small></button>' +
+      '<button type="button" class="dugme ko-sonraki"' + (sayfa === KURAN.sayfa ? ' disabled' : '') + '>Volgende ›<small>Sonraki sayfa</small></button></nav>' +
+      '<p class="not">Dezelfde pagina’s en paginanummers als de Diyanet-Koran in de moskee. <span class="tr" lang="tr">Sayfalar ve numaraları camideki Diyanet mushafıyla aynı.</span></p></div>';
+
+    var el = function (q) { return govde.querySelector(q); };
+    var boy = kuranYerOku().boy; if (!(boy >= 0 && boy < KURAN_BOY.length)) boy = window.innerWidth > 900 ? 4 : 1;
+    function boyla() {
+      el('.ko-govde').style.fontSize = KURAN_BOY[boy] + 'px';
+      el('.ko-boy [data-d="-1"]').disabled = boy === 0; el('.ko-boy [data-d="1"]').disabled = boy === KURAN_BOY.length - 1;
+    }
+    boyla();
+    govde.querySelectorAll('.ko-boy button').forEach(function (b) {
+      b.addEventListener('click', function () { boy = Math.max(0, Math.min(KURAN_BOY.length - 1, boy + (+b.dataset.d))); kuranYerYaz({ boy: boy }); boyla(); });
+    });
+    el('#ko-sure').addEventListener('change', function () {
+      kuranHedef = +this.value;
+      if (S[kuranHedef - 1][3] === sayfa) { var b = el('#ko-sure-' + kuranHedef); kuranHedef = 0; if (b) b.scrollIntoView({ block: 'start' }); }
+      else git(S[kuranHedef - 1][3]);
+    });
+    el('#ko-cuz').addEventListener('change', function () { git(this.value); });
+    el('#ko-sayfa').addEventListener('change', function () { var n = kuranSinirla(this.value); this.value = n; git(n); });
+    el('.ko-onceki').addEventListener('click', function () { git(sayfa - 1); });
+    el('.ko-sonraki').addEventListener('click', function () { git(sayfa + 1); });
+
+    function okudumCiz() {
+      var b = el('.ko-okudum'), ok = bugunOkundu(), o = kuranOzet(kuranVeri().kayit);
+      b.classList.toggle('okundu', ok);
+      b.innerHTML = ok ? '✓ Gelezen vandaag<small lang="tr">Bugün okudun</small>' : 'Ik heb deze pagina gelezen<small lang="tr">Bu sayfayı okudum</small>';
+      b.disabled = ok || !yuklendi;
+      el('.ko-durum').innerHTML = ok ? (o.hafta >= KURAN.hedef ? '🎉 ' : '') + 'Deze week ' + o.hafta + ' / ' + KURAN.hedef + ' · <span lang="tr">Bu hafta ' + o.hafta + ' / ' + KURAN.hedef + ' sayfa. Maşallah!</span>' : '';
+    }
+    var yuklendi = false;
+    okudumCiz();
+    el('.ko-okudum').addEventListener('click', function () {
+      if (bugunOkundu()) return;
+      var v = kuranVeri(); v.kayit = kuranBirlestir(v.kayit, [{ t: gunAnahtari(Date.now()), s: [sayfa] }]); kuranKaydet(v);
+      if (sayfa < KURAN.sayfa) kuranYerYaz({ sayfa: sayfa + 1 });     // bir dahaki sefere sonraki sayfadan
+      rozetKontrol();
+      okudumCiz();
+      el('.ko-sonraki').classList.add('ana');
+      kuranGonder().then(function (ok) { if (gecerli && ok) el('.ko-durum').innerHTML += ' <small>· Hocana gitti ✓</small>'; });
+    });
+
+    function getir() {
+      kuranCuzGetir(cuz).then(function (c) {
+        if (!gecerli) return;
+        var l = c[sayfa], adlar = [];
+        l.forEach(function (a) { var ad = S[a[0] - 1][0]; if (adlar.indexOf(ad) === -1) adlar.push(ad); });
+        el('.ko-ad').textContent = adlar.join(' · ');
+        el('.ko-govde').innerHTML = kuranMetni(l);
+        yuklendi = true; okudumCiz();
+        var bas = hedef && el('#ko-sure-' + hedef);            // sûre sayfanın ortasında başlıyorsa oraya in
+        if (bas && bas.previousElementSibling) bas.scrollIntoView({ block: 'start' });
+        if (sayfa < KURAN.sayfa) kuranCuzGetir(kuranCuz(sayfa + 1)).catch(function () {});
+      }).catch(function () {
+        if (!gecerli) return;
+        el('.ko-govde').innerHTML = '<p class="uyari">De pagina kon niet laden. Heb je internet? <span class="tr" lang="tr">Sayfa yüklenemedi. İnternetin var mı?</span></p><button type="button" class="dugme ko-tekrar">Opnieuw<small>Tekrar dene</small></button>';
+        el('.ko-tekrar').addEventListener('click', getir);
+      });
+    }
+    getir();
   }
 
   // Sunucuyla eşitle: sunucudakini al, birleştir, yaz. Giriş yoksa sessizce geçer.
@@ -4196,8 +4321,8 @@ window.DERS = {
       var oneri = Math.min(KURAN.sayfa, (o.sonSayfa || 0) + 1) || 1;
       var bugunKayit = v.kayit.filter(function (k) { return k.t === bugun; })[0];
       var son = v.kayit.slice(-8).reverse();
-      govde.innerHTML = '<div class="kuran-sayfa">' + kuranKarti().replace(/<a class="kr-dugme"[\s\S]*?<\/a>/, '') +
-        '<section class="kr-form"><h2>Wat heb je vandaag gelezen?<span class="tr" lang="tr">Bugün ne okudun?</span></h2>' +
+      govde.innerHTML = '<div class="kuran-sayfa">' + kuranKarti().replace(/<a class="kr-link"[\s\S]*?<\/a>/, '') +
+        '<section class="kr-form"><h2>Gelezen uit je eigen Koran?<span class="tr" lang="tr">Kendi Kur’an’ından mı okudun?</span></h2>' +
         '<p class="not">Kijk naar het paginanummer in je eigen Koran (Diyanet-mushaf). <span class="tr" lang="tr">Elindeki Kur’an’ın (Diyanet mushafı) sayfa numarasına bak.</span></p>' +
         '<div class="kr-giris"><label>Vanaf pagina<small lang="tr">Başladığın sayfa</small>' +
         '<span class="kr-stepper"><button type="button" class="kr-eksi" aria-label="Eksi">−</button><input id="kr-bas" type="number" inputmode="numeric" min="1" max="604" value="' + oneri + '"><button type="button" class="kr-arti" aria-label="Artı">+</button></span></label>' +
@@ -4232,6 +4357,7 @@ window.DERS = {
         if (!(b >= 1 && b <= KURAN.sayfa)) { dur.innerHTML = 'Kies een pagina tussen 1 en 604. <span class="tr" lang="tr">1 ile 604 arasında bir sayfa yaz.</span>'; return; }
         var l = []; for (var i = 0; i < kac && b + i <= KURAN.sayfa; i++) l.push(b + i);
         var v = kuranVeri(); v.kayit = kuranBirlestir(v.kayit, [{ t: gunAnahtari(Date.now()), s: l }]); kuranKaydet(v);
+        kuranYerYaz({ sayfa: Math.min(KURAN.sayfa, l[l.length - 1] + 1) });
         if (typeof rozetKontrol === 'function') rozetKontrol();
         ciz();
         var d2 = govde.querySelector('.kr-durum'); d2.innerHTML = '✓ Opgeslagen. Mooi zo! · <span lang="tr">Kaydedildi. Maşallah!</span>';
@@ -4473,6 +4599,7 @@ window.DERS = {
     else if (p[1] === 'hoca-giris') { acik = null; kalemGoster(false); sinifSecimSayfasi(null, true); }
     else if (p[1] === 'veliler') { acik = null; kalemGoster(false); velilerSayfasi(); }
     else if (p[1] === 'yonetici') { acik = null; kalemGoster(false); yoneticiSayfasi(); }
+    else if (p[1] === 'kuran-oku') { acik = null; kalemGoster(false); kuranOkuSayfasi(p[2]); }
     else if (p[1] === 'kuran-okuma') { acik = null; kalemGoster(false); kuranOkumaSayfasi(); }
     else if (p[1] === 'surpriz') { acik = null; kalemGoster(false); surprizSayfasi(); }
     else if (!h) { acik = null; kalemGoster(false); anaSayfa(); }

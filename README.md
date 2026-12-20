@@ -301,3 +301,12 @@ Site açılınca çocuk sınıfını seçer (telefon hatırlar). Sınıflar `js/
 Çocuk elindeki Diyanet mushafından okuduğu sayfaları işaretler (sayfa numarası 1–604, "kaç sayfa": 1, 2, 3, 5). Ana sayfada Kur'an kartı: bu hafta x/5 sayfa (pazartesi–pazar), haftanın günleri, art arda okunan gün (zincir), hatim sayacı.
 Cihazda `dersler-kuran`; giriş yaptıysa sunucuda `okumalar/<uid>` (sadece tarih ve sayfa numaraları). Hoca Sınıfım'daki çocuk listesinde görür. Veli listesine "Çocuğum bu hafta Kur'an okudu" maddesi eklendi.
 Bu özellik için **firestore.rules yeniden yayınlanmalı**.
+
+### Okuma ekranı (#/kuran-oku)
+
+Çocuk Kur'an'ı sitede okur: sûre, cüz ya da sayfa seçer, yazıyı büyütür, "Bu sayfayı okudum" der. Sayfa takibe yazılır, bir dahaki sefere kaldığı yerden açılır (`dersler-kuran-yer`).
+
+- Metin, işaretler ve sayfa numaraları **Diyanet mushafına** göre (1–604, Medine düzeni değil). Satır sonları basılı mushafla aynı değildir; her sayfadaki âyetler aynıdır.
+- Veri: `kuran/cuz-01.json` … `cuz-30.json` (açılınca sadece o cüz iner), sûre listesi `kuran/dizin.js`. Kaynak [alperenugus/Kuran](https://github.com/alperenugus/Kuran) (CC BY 4.0); `araclar/kuran/hazirla.py` üretir. **Elle değiştirme.**
+- Font Scheherazade New: Diyanet işaretlerinin hepsi var. Amiri'de bir kısmı eksik.
+- Bu ekran için yeni Firebase kuralı gerekmez.

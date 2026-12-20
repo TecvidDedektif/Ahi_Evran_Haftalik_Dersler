@@ -5,6 +5,8 @@
 
 @font-face { font-family:'Amiri'; font-weight:400; font-display:swap; src:url(../fonts/amiri-arabic-400-normal.woff2) format('woff2') }
 @font-face { font-family:'Amiri'; font-weight:700; font-display:swap; src:url(../fonts/amiri-arabic-700-normal.woff2) format('woff2') }
+/* Kur'an okuma ekranı (#/kuran-oku): Diyanet mushafının bütün işaretleri bu fontta var, Amiri'de yok */
+@font-face { font-family:'Scheherazade New'; font-weight:400; font-display:swap; src:url(../fonts/scheherazade-new-arabic-400-normal.woff2) format('woff2') }
 /* Harekeli hecelerde: Amiri esreyi ح خ ع غ ج'de harfin çanağının içine koyuyor (çocuk göremiyor); Scheherazade New hep altına koyar */
 @font-face { font-family:'Scheherazade New'; font-weight:700; font-display:swap; src:url(../fonts/scheherazade-new-arabic-700-normal.woff2) format('woff2') }
 @font-face { font-family:'Bricolage Grotesque'; font-weight:800; font-display:swap; src:url(../fonts/bricolage-grotesque-latin-800-normal.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD }
@@ -1281,3 +1283,28 @@ button.ek-ic:disabled { opacity:.6 }
 .kr-gecmis li span { min-width:110px; color:var(--soluk) } .kr-gecmis li .dugme { margin-left:auto }
 .kr-hatim { font-weight:600 }
 .kr-hoca { display:block; color:#8a5d00; font-weight:600 } .kr-hoca.tamam { color:var(--ok) } .kr-hoca.yok { color:var(--soluk); font-weight:500 }
+
+/* Kur'an okuma ekranı (#/kuran-oku) */
+button.kr-dugme { width:100%; border:0; font-family:var(--f); cursor:pointer; line-height:1.3 }
+.kr-link { text-align:center; font-weight:600; font-size:15px; color:var(--metin) } .kr-link small { display:block; font-weight:500 }
+.ko-arac { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 84px; gap:10px; align-items:end; margin-bottom:12px }
+.ko-arac label { display:flex; flex-direction:column; font-weight:700; font-size:15px; line-height:1.2; gap:3px; min-width:0 } .ko-arac label small { font-weight:500; color:var(--tr) }
+.ko-arac select, .ko-arac input { width:100%; min-height:46px; font:600 16px var(--f); color:var(--metin); background:var(--kart); border:2px solid var(--cizgi); border-radius:12px; padding:6px 8px }
+.ko-arac input { text-align:center }
+.ko-boy { grid-column:1/-1; display:flex; justify-content:flex-end; gap:8px }
+.ko-boy button { min-width:56px; min-height:44px; font:800 18px var(--f); border:2px solid var(--cizgi); border-radius:12px; background:var(--kart); color:var(--metin); cursor:pointer } .ko-boy button:disabled { opacity:.4 }
+.ko-kagit { background:color-mix(in srgb, #e0a100 5%, var(--kart)); border:1px solid color-mix(in srgb, #e0a100 45%, var(--cizgi)); border-radius:16px; padding:12px 16px 10px; margin-bottom:14px }
+.ko-ust { display:flex; justify-content:space-between; gap:12px; font-size:14px; font-weight:600; color:var(--soluk); border-bottom:1px solid color-mix(in srgb, #e0a100 35%, var(--cizgi)); padding-bottom:8px }
+.ko-alt { text-align:center; font-weight:800; color:var(--soluk); padding-top:8px; border-top:1px solid color-mix(in srgb, #e0a100 35%, var(--cizgi)) }
+.ko-govde { min-height:50vh; padding:10px 0 14px } .ko-bekle { font-size:17px }
+.ko-metin, .ko-besmele { font-family:'Scheherazade New',var(--f-ar); font-weight:400; line-height:2.05; direction:rtl }
+.ko-metin { text-align:justify; text-align-last:right } .ko-besmele { text-align:center }
+.ko-no { color:#a06c00; white-space:nowrap } .ko-secde { color:var(--no) }
+.ko-sure { font-size:inherit; text-align:center; margin:14px 0 4px; padding:4px 10px 8px; border-radius:12px; background:color-mix(in srgb, #e0a100 18%, var(--kart)); line-height:1.6 }
+.ko-sure .ar { display:block; font-family:'Scheherazade New',var(--f-ar); font-weight:700; font-size:.95em; line-height:1.9 } .ko-sure small { display:block; margin-top:4px; font:600 14px var(--f); color:var(--soluk) }
+.ko-okudum.okundu { background:var(--okbg); color:var(--ok); cursor:default } .ko-okudum:disabled:not(.okundu) { opacity:.5 }
+.ko-durum { min-height:1.5em; margin:8px 0; text-align:center }
+.ko-gezinti { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px } .ko-gezinti .dugme { padding:12px 8px }
+@media (min-width:700px) { .ko-arac { grid-template-columns:1.6fr 1fr 110px auto } .ko-boy { grid-column:auto } .ko-kagit { padding:16px 34px 12px } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ko-no { color:#f0c04a } }
+:root[data-theme="dark"] .ko-no { color:#f0c04a }
