@@ -480,15 +480,15 @@ window.DERS = {
 
   // ---------- Medd oyunu ----------
   var MEDD = {
-    elif: { ad: 'Elif', ipucu: { nl: 'Na üstün', tr: 'Üstünden sonra' }, neden: { nl: 'De letter ervoor heeft een üstün: de elif maakt een lange “â”. Medd-i Tabiî, 2 tellen.', tr: 'Önceki harf üstünlü: elif uzun bir “â” sesi verir. Medd-i Tabiî, 2 hareke.' } },
-    vav: { ad: 'Vav', ipucu: { nl: 'Na ötre', tr: 'Ötreden sonra' }, neden: { nl: 'De letter ervoor heeft een ötre: de vav maakt een lange “û”. Medd-i Tabiî, 2 tellen.', tr: 'Önceki harf ötreli: vav uzun bir “û” sesi verir. Medd-i Tabiî, 2 hareke.' } },
-    ye: { ad: 'Ye', ipucu: { nl: 'Na esre', tr: 'Esreden sonra' }, neden: { nl: 'De letter ervoor heeft een esre: de ye maakt een lange “î”. Medd-i Tabiî, 2 tellen.', tr: 'Önceki harf esreli: ye uzun bir “î” sesi verir. Medd-i Tabiî, 2 hareke.' } },
-    tabii: { ad: 'Tabiî', ipucu: { nl: 'Geen hemze', tr: 'Hemze yok' }, neden: { nl: 'Na de med-letter komt geen hemze: Medd-i Tabiî, 2 tellen.', tr: 'Med harfinden sonra hemze yok: Medd-i Tabiî, 2 hareke.' } },
-    muttasil: { ad: 'Muttasıl', ipucu: { nl: 'Eén hokje', tr: 'Tek kutu' }, neden: { nl: 'Med-letter en hemze in hetzelfde woord: Muttasıl, 4 tellen.', tr: 'Med harfi ile hemze aynı kelimede: Muttasıl, 4 hareke.' } },
-    munfasil: { ad: 'Munfasıl', ipucu: { nl: 'Twee hokjes', tr: 'İki kutu' }, neden: { nl: 'Med-letter aan het einde, hemze in het volgende woord: Munfasıl, 4 tellen.', tr: 'Med harfi kelime sonunda, hemze sonraki kelimede: Munfasıl, 4 hareke.' }, kopru: true },
-    ariz: { ad: 'Ârız', ipucu: { nl: 'Stoppen aan het eind', tr: 'Durakta (vakıf)' }, neden: { nl: 'Na de med-letter komt de laatste letter. Stop je daar, dan wordt die letter sakin: Medd-i ‘Ârız. Je mag 2, 4 of 6 tellen rekken; in de les rekken we 4. Lees je door zonder te stoppen, dan is het een gewone Tabiî.', tr: 'Med harfinden sonra son harf gelir. Orada durunca o harf sakin olur: Medd-i Ârız. 2, 4 ya da 6 hareke uzatılabilir; derste 4 hareke uzatıyoruz. Durmadan devam edersen normal tabiî med gibi okunur.' } },
+    elif: { ad: 'Elif', ipucu: { nl: 'Na üstün', tr: 'Üstünden sonra' }, neden: { nl: 'De letter ervoor heeft een üstün: de elif maakt een lange “â”. Medd-i Tabiî, 1 elif.', tr: 'Önceki harf üstünlü: elif uzun bir “â” sesi verir. Medd-i Tabiî, 1 elif.' } },
+    vav: { ad: 'Vav', ipucu: { nl: 'Na ötre', tr: 'Ötreden sonra' }, neden: { nl: 'De letter ervoor heeft een ötre: de vav maakt een lange “û”. Medd-i Tabiî, 1 elif.', tr: 'Önceki harf ötreli: vav uzun bir “û” sesi verir. Medd-i Tabiî, 1 elif.' } },
+    ye: { ad: 'Ye', ipucu: { nl: 'Na esre', tr: 'Esreden sonra' }, neden: { nl: 'De letter ervoor heeft een esre: de ye maakt een lange “î”. Medd-i Tabiî, 1 elif.', tr: 'Önceki harf esreli: ye uzun bir “î” sesi verir. Medd-i Tabiî, 1 elif.' } },
+    tabii: { ad: 'Tabiî', ipucu: { nl: 'Geen hemze', tr: 'Hemze yok' }, neden: { nl: 'Na de med-letter komt geen hemze: Medd-i Tabiî, 1 elif.', tr: 'Med harfinden sonra hemze yok: Medd-i Tabiî, 1 elif.' } },
+    muttasil: { ad: 'Muttasıl', ipucu: { nl: 'Eén hokje', tr: 'Tek kutu' }, neden: { nl: 'Med-letter en hemze in hetzelfde woord: Muttasıl, 4 elif.', tr: 'Med harfi ile hemze aynı kelimede: Muttasıl, 4 elif.' } },
+    munfasil: { ad: 'Munfasıl', ipucu: { nl: 'Twee hokjes', tr: 'İki kutu' }, neden: { nl: 'Med-letter aan het einde, hemze in het volgende woord: Munfasıl, 4 elif.', tr: 'Med harfi kelime sonunda, hemze sonraki kelimede: Munfasıl, 4 elif.' }, kopru: true },
+    ariz: { ad: 'Ârız', ipucu: { nl: 'Stoppen aan het eind', tr: 'Durakta (vakıf)' }, neden: { nl: 'Na de med-letter komt de laatste letter. Stop je daar, dan wordt die letter sakin: Medd-i ‘Ârız. Je mag 1 tot 4 elif rekken. Lees je door zonder te stoppen, dan is het een gewone Tabiî.', tr: 'Med harfinden sonra son harf gelir. Orada durunca o harf sakin olur: Medd-i Ârız. 1 ile 4 elif arası uzatılır. Durmadan devam edersen normal tabiî med gibi okunur.' } },
     lazim: { ad: 'Lâzım', ipucu: { nl: 'Şedde of sukûn', tr: 'Şedde ya da sükûn' }, neden: { nl: 'Na de med-letter komt een şedde of sukûn: Lâzım, je rekt 4 elif lang.', tr: 'Med harfinden sonra şedde ya da sükûn: Lâzım, 4 elif miktarı uzatılır.' } },
-    lin: { ad: 'Lîn', ipucu: { nl: 'Zachte letter + stop', tr: 'Lîn harfi + durak' }, neden: { nl: 'Een sakin vav of ye na een üstün is een zachte letter (lîn). Stop je op de letter erna, dan wordt die sakin: Medd-i Lîn. Je mag 2, 4 of 6 tellen rekken. Lees je door zonder te stoppen, dan rek je niet.', tr: 'Üstünden sonra gelen sakin vav ya da ye lîn harfidir. Ondan sonraki harfte durunca o harf sakin olur: Medd-i Lîn. 2, 4 ya da 6 hareke uzatılabilir. Durmadan devam edersen uzatılmaz.' } },
+    lin: { ad: 'Lîn', ipucu: { nl: 'Zachte letter + stop', tr: 'Lîn harfi + durak' }, neden: { nl: 'Een sakin vav of ye na een üstün is een zachte letter (lîn). Stop je op de letter erna, dan wordt die sakin: Medd-i Lîn. Je mag 1 tot 3 elif rekken. Lees je door zonder te stoppen, dan rek je niet.', tr: 'Üstünden sonra gelen sakin vav ya da ye lîn harfidir. Ondan sonraki harfte durunca o harf sakin olur: Medd-i Lîn. 1 ile 3 elif arası uzatılır. Durmadan devam edersen uzatılmaz.' } },
     // İdgâm-ı maal gunne (14. hafta): tenvin ya da sakin nun, sonraki kelimenin başındaki ي ن م و harfine katılır, genizden okunur
     maalgunne: { ad: 'Maal Gunne', ipucu: { nl: 'Samensmelten met neusklank', tr: 'Katılır, genizden' }, neden: { nl: 'Tenvin of nun met sukûn, en het volgende woord begint met ي ن م of و: de nun smelt samen met die letter, met een neusklank (gunne). İdgâm-ı Maal Gunne.', tr: 'Tenvin ya da sakin nun; sonraki kelime ي ن م و harflerinden biriyle başlıyor: nun o harfe katılır, genizden okunur. İdgâm-ı Maal Gunne.' } },
     // İdgâm-ı bilâ gunne (15. hafta): tenvin ya da sakin nun, sonraki kelime ل ya da ر ile başlar; nun tamamen katılır, genizden okunmaz
@@ -4190,16 +4190,16 @@ window.DERS = {
   }
   // Renkli tecvid. Kodları araclar/kuran/tecvid.py yazar; her kod bir renk grubuna bağlı. ders: #/tecvid/<id>
   var KT_GRUP = [
-    ['tabii', 'Medd-i Tabiî', '1 elif · 2 tellen'], ['uzun', 'Uzun med', '4 · muttasıl, munfasıl, lâzım'], ['durak', 'Durakta med', 'ârız, lîn'],
+    ['tabii', 'Medd-i Tabiî', '1 elif'], ['uzun', 'Uzun med', '4 elif · muttasıl, munfasıl, lâzım'], ['durak', 'Durakta med', 'ârız, lîn'],
     ['gunne', 'Gunneli', 'gunne, maal gunne'], ['ihfa', 'İhfâ', ''], ['iklab', 'İklâb', ''], ['kalkale', 'Kalkale', ''], ['katilir', 'Katılır, okunmaz', 'bilâ gunne, şemsiyye'],
   ];
   var KT = {
-    t: ['tabii', 'Medd-i Tabiî', 'Rek de klank 2 tellen.', '2 hareke (1 elif) uzat.', 'tabii'],
-    s: ['uzun', 'Medd-i Muttasıl', 'Med-letter en hemze in hetzelfde woord: 4 tellen.', 'Med harfi ile hemze aynı kelimede: 4 hareke uzat.', 'muttasil'],
-    f: ['uzun', 'Medd-i Munfasıl', 'Med-letter aan het einde, hemze in het volgende woord: 4 tellen.', 'Med harfi kelime sonunda, hemze sonraki kelimede: 4 hareke uzat.', 'munfasil'],
+    t: ['tabii', 'Medd-i Tabiî', 'Rek de klank 1 elif lang.', '1 elif miktarı uzat.', 'tabii'],
+    s: ['uzun', 'Medd-i Muttasıl', 'Med-letter en hemze in hetzelfde woord: 4 elif.', 'Med harfi ile hemze aynı kelimede: 4 elif uzat.', 'muttasil'],
+    f: ['uzun', 'Medd-i Munfasıl', 'Med-letter aan het einde, hemze in het volgende woord: 4 elif.', 'Med harfi kelime sonunda, hemze sonraki kelimede: 4 elif uzat.', 'munfasil'],
     l: ['uzun', 'Medd-i Lâzım', 'Na de med-letter komt een şedde of sukûn: 4 elif lang.', 'Med harfinden sonra şedde ya da sükûn: 4 elif miktarı uzat.', 'lazim'],
-    a: ['durak', 'Medd-i Ârız', 'Stop je hier, dan mag je 2, 4 of 6 tellen rekken.', 'Burada durunca 2, 4 ya da 6 hareke uzatabilirsin.', 'ariz'],
-    n: ['durak', 'Medd-i Lîn', 'Zachte vav of ye. Stop je hier, dan mag je rekken.', 'Lîn harfi: burada durunca uzatabilirsin.', 'lin'],
+    a: ['durak', 'Medd-i Ârız', 'Stop je hier, dan rek je 1 tot 4 elif.', 'Burada durunca 1 ile 4 elif arası uzatırsın.', 'ariz'],
+    n: ['durak', 'Medd-i Lîn', 'Zachte vav of ye. Stop je hier, dan rek je 1 tot 3 elif.', 'Lîn harfi: burada durunca 1 ile 3 elif arası uzatırsın.', 'lin'],
     g: ['gunne', 'Gunne (şeddeli ن / م)', 'Houd de klank even vast in je neus.', 'Sesi genzinde biraz tut.'],
     m: ['gunne', 'İdgâm-ı Maal Gunne', 'De nun smelt samen met ي ن م و, met neusklank.', 'Nun, ي ن م و harfine katılır; genizden okunur.'],
     p: ['gunne', 'İdgâm-ı Misleyn Maal Gunne', 'Mim met sukûn en nog een mim: samen, met neusklank.', 'Sakin mim ile mim birleşir; genizden okunur.'],

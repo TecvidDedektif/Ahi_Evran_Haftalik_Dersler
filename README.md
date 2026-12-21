@@ -260,7 +260,7 @@ Cevapların doğrusu yanlışı yoktur, hangisi seçilirse seçilsin hikâye dev
 
 Örnek: `'نَشَ(آ)[ءُ]'` tek kutu (muttasıl), `'يَٰبَنِ(ىٓ) [ءَ]ادَمَ'` iki kutu (munfasıl).
 
-Med harfi oyunu için `elif`, `vav`, `ye` türleri de var. Med türleri (`tur`): `tabii` 2 hareke, `muttasil` 4, `munfasil` 4, `lazim` 4 elif miktarı (Diyanet / MEB: normal okuyuşta dört elif), `ariz` (durakta; 2, 4 ya da 6, derste 4). `ariz` kelimelerinde durakta sakin olan son harf `{ }` ile işaretlenir: `'يَشْكُرُ(و){نَ}'`. `lin` (Medd-i Lîn: üstünden sonra sakin vav ya da ye, durakta; 2, 4 ya da 6): lîn harfi `( )`, durakta sakin olan harf `{ }` içinde: `'قُرَ(يْ){شٍ}'`. Canlı yarışta bir med sorusunda en çok 4 seçenek çıkar; oyunda 5 tür varsa doğru tür kalır, biri rastgele çıkarılır.
+Med harfi oyunu için `elif`, `vav`, `ye` türleri de var. Med türleri (`tur`): **ölçü her yerde elif, hareke yazılmaz:** `tabii` 1 elif, `muttasil`, `munfasil` ve `lazim` 4 elif, `ariz` (durakta) 1–4 elif (kasr 1, tevassut 2-3, tûl 4). `ariz` kelimelerinde durakta sakin olan son harf `{ }` ile işaretlenir: `'يَشْكُرُ(و){نَ}'`. `lin` (Medd-i Lîn: üstünden sonra sakin vav ya da ye, durakta; 1–3 elif): lîn harfi `( )`, durakta sakin olan harf `{ }` içinde: `'قُرَ(يْ){شٍ}'`. Canlı yarışta bir med sorusunda en çok 4 seçenek çıkar; oyunda 5 tür varsa doğru tür kalır, biri rastgele çıkarılır.
 
 Arapça metni elle yazma; mushaftan ya da güvenilir bir Kur'an sitesinden kopyala.
 
