@@ -114,13 +114,19 @@ Kurulum ya da derleme yok. `index.html` dosyasını tarayıcıda açmak yeter.
 
 **Ders yolu** (`#/elifba`): Diyanet'in Elif-Ba sırasıyla numaralı dersler. Bir dersin oyununda 2 yıldız alınca sıradaki açılır (hoca koduyla hepsi açık). Liste `js/dersler.js` içinde `EB_YOL`.
 
-1. Harfler (`#/elifba/harfler`, harf tablosu; biter: "Dinle ve bul"da 2 yıldız) · 2. Yazmak (5 harf en az 2 yıldızla) · 3. Harekeler · 4. Hece okuma · 5. Cezm · 6. Şedde · 7. Tenvin · 8. Med harfleri · 9–13 yakında (çeker ve âsar; okunmayan elif ve elif-lâm; zamir ve Lafzatullah; hurûf-ı mukattaa; Fâtiha).
+1. Harfler (`#/elifba/harfler`, harf tablosu; biter: "Dinle ve bul"da 2 yıldız) · 2. Yazmak (5 harf en az 2 yıldızla) · 3. Harekeler · 4. Hece okuma · 5. Cezm · 6. Şedde · 7. Tenvin · 8. Med harfleri · 9. Çeker ve âsar · 10. Elif-lâm takısı · 11. Zamir ve Lafzatullah · 12. Hurûf-ı mukattaa · 13. Fâtiha.
 
 - **Şedde** (`#/elifba/sedde`): şeddeli harf iki kere okunur, her kelimede açılımı (بِّ = بْ + بِ). Oyun "Şeddeli harfi bul".
 - **Tenvin** (`#/elifba/tenvin`): iki üstün, iki esre, iki ötre kartları ve örnekleri; iki üstünden sonraki elif okunmaz. Oyun "Hangi tenvin?".
 - **Med harfleri** (`#/elifba/med`): üstün+elif, ötre+vav, esre+ye, 1 elif uzatılır; mushaftaki dik esre (âsar) notu. Oyun "Med harfini bul".
 - 6–8. derslerin kelimeleri Diyanet mushafının yazımıyla (`kuran/` verisi), âyet ortasından; sesleri Quran.com'un kelime kaydı. Rozetler: Şedde avcısı, Tenvin ustası, Uzun nefes.
-- Yeni ders: `elifba/dersler.js`'ye kelimeler, `EB_YOL`'da `yakinda` kaldırılır, `EB_KONU`'ya anlatım ve oyun türü (`bul` ya da `sec`).
+- **Çeker ve âsar** (`ceker`): dik üstün, ye ve vav şeklinde yazılan elif, dik esre. Oyun "Çekerli harfi bul".
+- **Elif-lâm** (`taki`): kamerî (lâm okunur) / şemsî (lâm okunmaz, sonraki harf şeddeli), harf listeleri, okunmayan elif notu. Oyun "Kamerî mi, şemsî mi?".
+- **Zamir ve Lafzatullah** (`zamir`): uzatılan / uzatılmayan zamir, kalın / ince Allah. Oyun "Kalın mı, ince mi?".
+- **Hurûf-ı mukattaa** (`mukattaa`): 12 sûre başı, harf harf (ٓ 4 elif, ٰ 1 elif). Harf adları Latin yazılmaz (tablodaki adlar mukattaa okunuşuyla aynı değil). Oyun "Hangi harfler?".
+- **Fâtiha** (`fatiha`, `#/elifba/fatiha`): âyet âyet, kelime kelime, ▶ ile âyeti baştan sona dinleme, meal. Oyun "Eksik kelime". Bitince Kur'an okuma ekranına (1. sayfa) bağlanır. Rozet "İlk sûrem".
+- Elif-Ba sayfasının altında hoca kodu kutusu: girilince o ekranda bütün dersler açılır.
+- Yeni ders: `elifba/dersler.js`'ye kelimeler, `EB_YOL`'a satır, `EB_KONU`'ya anlatım ve oyun türü (`bul`: harfi bul, `sec`: `soru()` seçenekleri kurar).
 
 - **Harf tablosu:** 29 harf (lamelif dahil), sağdan sola. Dokununca adını söyler ve altta bir pencere açılır: harfin dört yazılışı (tek başına, başta, ortada, sonda), "Dinle", "Yaz".
 - **Parmakla yaz** (`#/elifba/yaz/cim`): harfin silik hâlinin üstünden parmakla geçilir; "Bitti" deyince harfin ne kadarının kaplandığı ve çizginin harfin dışına ne kadar taştığı ölçülür, 0–3 yıldız.
