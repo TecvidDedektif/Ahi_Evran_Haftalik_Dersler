@@ -25,7 +25,7 @@ DERS.elifbaDersEkle({
     { yazi: 'خَلَقَ', ses: '96-2-1', kaynak: 'Alak 2', nl: 'Hij schiep', tr: 'yarattı' },
     { yazi: 'جَعَلَ', ses: '2-22-2', kaynak: 'Bakara 22', nl: 'Hij maakte', tr: 'kıldı, yaptı' },
     { yazi: 'ذَهَبَ', ses: '2-17-10', kaynak: 'Bakara 17', nl: 'Hij nam weg', tr: 'giderdi, götürdü' },
-    { yazi: 'كَتَبَ', ses: '6-12-11', kaynak: 'En’âm 12', nl: 'Hij schreef', tr: 'yazdı' },
+    { yazi: 'كَتَبَ', ses: '6-12-9', kaynak: 'En’âm 12', nl: 'Hij schreef', tr: 'yazdı' },
     { yazi: 'خُلِقَ', ses: '86-6-1', kaynak: 'Târık 6', nl: 'hij werd geschapen', tr: 'yaratıldı' },
     { yazi: 'خَلَقَكَ', ses: '82-7-2', kaynak: 'İnfitâr 7', nl: 'Hij schiep jou', tr: 'seni yarattı' },
     { yazi: 'وَوَجَدَكَ', ses: '93-7-1', kaynak: 'Duhâ 7', nl: 'en Hij vond jou', tr: 've seni buldu' },
@@ -61,7 +61,7 @@ DERS.elifbaDersEkle({
     { yazi: 'تَ{بَّ}تْ', ses: '111-1-1', kaynak: 'Tebbet 1', nl: 'vergaan zijn', tr: 'kurusun' },
     { yazi: 'عَ{لَّ}مَ', ses: '96-4-2', kaynak: 'Alak 4', nl: 'Hij leerde', tr: 'öğretti' },
     { yazi: 'كَ{ذَّ}بَ', ses: '75-32-2', kaynak: 'Kıyâme 32', nl: 'hij loochende', tr: 'yalanladı' },
-    { yazi: 'كُ{لِّ}', ses: '2-20-26', kaynak: 'Bakara 20', nl: 'elk', tr: 'her' },
+    { yazi: 'كُ{لِّ}', ses: '2-20-23', kaynak: 'Bakara 20', nl: 'elk', tr: 'her' },
   ],
 });
 
@@ -90,15 +90,15 @@ DERS.elifbaDersEkle({
   id: 'med',
   kelimeler: [
     { yazi: 'قَ{ا}لَ', ses: '2-30-2', kaynak: 'Bakara 30', nl: 'hij zei', tr: 'dedi' },
-    { yazi: 'كَ{ا}نَ', ses: '2-75-7', kaynak: 'Bakara 75', nl: 'hij was', tr: 'idi' },
+    { yazi: 'كَ{ا}نَ', ses: '2-75-6', kaynak: 'Bakara 75', nl: 'hij was', tr: 'idi' },
     { yazi: 'لَنَ{ا}', ses: '2-61-10', kaynak: 'Bakara 61', nl: 'voor ons', tr: 'bize' },
     { yazi: 'یَقُ{و}لُ', ses: '2-8-4', kaynak: 'Bakara 8', nl: 'hij zegt', tr: 'der' },
     { yazi: 'دُ{و}نِ', ses: '2-23-16', kaynak: 'Bakara 23', nl: 'behalve', tr: 'başka' },
-    { yazi: 'یَدْعُ{و}نَ', ses: '2-221-30', kaynak: 'Bakara 221', nl: 'zij roepen', tr: 'çağırırlar' },
+    { yazi: 'یَدْعُ{و}نَ', ses: '2-221-26', kaynak: 'Bakara 221', nl: 'zij roepen', tr: 'çağırırlar' },
     { yazi: 'تَجْرٖ{ی}', ses: '2-25-9', kaynak: 'Bakara 25', nl: 'stroomt', tr: 'akar' },
     { yazi: 'قٖ{ی}لَ', ses: '2-11-2', kaynak: 'Bakara 11', nl: 'er werd gezegd', tr: 'denildi' },
     { yazi: 'سَبٖ{ی}لِ', ses: '2-154-6', kaynak: 'Bakara 154', nl: 'de weg (van)', tr: 'yolu(nda)' },
-    { yazi: 'یُرٖ{ی}دُ', ses: '2-185-31', kaynak: 'Bakara 185', nl: 'Hij wil', tr: 'diler' },
+    { yazi: 'یُرٖ{ی}دُ', ses: '2-185-28', kaynak: 'Bakara 185', nl: 'Hij wil', tr: 'diler' },
   ],
 });
 
@@ -109,10 +109,10 @@ DERS.elifbaDersEkle({
   id: 'ceker',
   kelimeler: [
     { yazi: '{ذٰ}لِكَ', ses: '2-2-1', kaynak: 'Bakara 2', nl: 'dat', tr: 'o, şu' },
-    { yazi: '{هٰ}ذَا', ses: '2-25-22', kaynak: 'Bakara 25', nl: 'dit', tr: 'bu' },
+    { yazi: '{هٰ}ذَا', ses: '2-25-20', kaynak: 'Bakara 25', nl: 'dit', tr: 'bu' },
     { yazi: 'اِ{لٰ}هَ', ses: '2-255-3', kaynak: 'Bakara 255', nl: 'god', tr: 'ilah' },
     { yazi: 'وَ{لٰ}كِنْ', ses: '2-12-5', kaynak: 'Bakara 12', nl: 'maar', tr: 'fakat' },
-    { yazi: 'كَ{ذٰ}لِكَ', ses: '2-73-5', kaynak: 'Bakara 73', nl: 'zo', tr: 'böylece' },
+    { yazi: 'كَ{ذٰ}لِكَ', ses: '2-73-4', kaynak: 'Bakara 73', nl: 'zo', tr: 'böylece' },
     { yazi: '{هٰ}ذِهِ', ses: '2-35-14', kaynak: 'Bakara 35', nl: 'deze', tr: 'bu' },
     { yazi: 'عَ{لٰ}ى', ses: '2-5-2', kaynak: 'Bakara 5', nl: 'op', tr: 'üzerinde', grup: 'ye' },
     { yazi: 'حَ{تّٰ}ى', ses: '2-55-7', kaynak: 'Bakara 55', nl: 'totdat', tr: '-e kadar', grup: 'ye' },
@@ -128,17 +128,17 @@ DERS.elifbaDersEkle({
   id: 'taki',
   kelimeler: [
     { yazi: 'ا{لْ}اَرْضِ', ses: '2-29-7', kaynak: 'Bakara 29', nl: 'de aarde', tr: 'yeryüzü' },
-    { yazi: 'ا{لْ}عِلْمِ', ses: '2-247-36', kaynak: 'Bakara 247', nl: 'de kennis', tr: 'ilim' },
-    { yazi: 'ا{لْ}حَقُّ', ses: '2-26-19', kaynak: 'Bakara 26', nl: 'de waarheid', tr: 'hak, gerçek' },
+    { yazi: 'ا{لْ}عِلْمِ', ses: '2-247-34', kaynak: 'Bakara 247', nl: 'de kennis', tr: 'ilim' },
+    { yazi: 'ا{لْ}حَقُّ', ses: '2-26-17', kaynak: 'Bakara 26', nl: 'de waarheid', tr: 'hak, gerçek' },
     { yazi: 'ا{لْ}بَحْرِ', ses: '2-164-13', kaynak: 'Bakara 164', nl: 'de zee', tr: 'deniz' },
-    { yazi: 'ا{لْ}یَوْمَ', ses: '2-249-42', kaynak: 'Bakara 249', nl: 'vandaag', tr: 'bugün' },
-    { yazi: 'ا{لْ}جَنَّةِ', ses: '2-221-37', kaynak: 'Bakara 221', nl: 'het paradijs', tr: 'cennet' },
+    { yazi: 'ا{لْ}یَوْمَ', ses: '2-249-40', kaynak: 'Bakara 249', nl: 'vandaag', tr: 'bugün' },
+    { yazi: 'ا{لْ}جَنَّةِ', ses: '2-221-32', kaynak: 'Bakara 221', nl: 'het paradijs', tr: 'cennet' },
     { yazi: 'ا{ل}نَّاسِ', ses: '2-8-2', kaynak: 'Bakara 8', nl: 'de mensen', tr: 'insanlar' },
     { yazi: 'ا{ل}صَّلٰوةَ', ses: '2-3-5', kaynak: 'Bakara 3', nl: 'het gebed', tr: 'namaz' },
     { yazi: 'ا{ل}دُّنْیَا', ses: '2-86-5', kaynak: 'Bakara 86', nl: 'de wereld', tr: 'dünya' },
     { yazi: 'ا{ل}شَّمْسَ', ses: '6-78-3', kaynak: 'En’âm 78', nl: 'de zon', tr: 'güneş' },
     { yazi: 'ا{ل}رَّسُولُ', ses: '2-143-10', kaynak: 'Bakara 143', nl: 'de Profeet', tr: 'Peygamber' },
-    { yazi: 'ا{ل}ذِّكْرِ', ses: '16-43-12', kaynak: 'Nahl 43', nl: 'de herinnering', tr: 'zikir, kitap' }
+    { yazi: 'ا{ل}ذِّكْرِ', ses: '16-43-11', kaynak: 'Nahl 43', nl: 'de herinnering', tr: 'zikir, kitap' }
   ],
 });
 
@@ -148,20 +148,20 @@ DERS.elifbaDersEkle({
   kelimeler: [
     { yazi: 'بِ{هٖ}', ses: '2-22-13', kaynak: 'Bakara 22', nl: 'daarmee', tr: 'onunla', grup: 'uzun' },
     { yazi: 'رَبِّ{هٖ}', ses: '2-37-4', kaynak: 'Bakara 37', nl: 'zijn Heer', tr: 'Rabbi', grup: 'uzun' },
-    { yazi: 'لَ{هُ}', ses: '2-255-15', kaynak: 'Bakara 255', nl: 'van Hem', tr: 'O’nundur', grup: 'uzun' },
+    { yazi: 'لَ{هُ}', ses: '2-255-13', kaynak: 'Bakara 255', nl: 'van Hem', tr: 'O’nundur', grup: 'uzun' },
     { yazi: 'اَنَّ{هُ}', ses: '3-18-3', kaynak: 'Âl-i İmrân 18', nl: 'dat Hij', tr: 'O’nun', grup: 'uzun' },
-    { yazi: 'عَلَیْ{هِ}', ses: '2-158-16', kaynak: 'Bakara 158', nl: 'voor hem', tr: 'ona', grup: 'kisa' },
-    { yazi: 'مِنْ{هُ}', ses: '2-60-12', kaynak: 'Bakara 60', nl: 'eruit', tr: 'ondan', grup: 'kisa' },
+    { yazi: 'عَلَیْ{هِ}', ses: '2-158-14', kaynak: 'Bakara 158', nl: 'voor hem', tr: 'ona', grup: 'kisa' },
+    { yazi: 'مِنْ{هُ}', ses: '2-60-10', kaynak: 'Bakara 60', nl: 'eruit', tr: 'ondan', grup: 'kisa' },
     { yazi: 'اَل{لّٰ}هُ', ses: '2-255-1', kaynak: 'Bakara 255', nl: 'Allah', tr: 'Allah', grup: 'kalin' },
-    { yazi: 'وَال{لّٰ}هُ', ses: '2-19-18', kaynak: 'Bakara 19', nl: 'en Allah', tr: 'Allah ise', grup: 'kalin' },
-    { yazi: 'فَال{لّٰ}هُ', ses: '2-113-25', kaynak: 'Bakara 113', nl: 'dan Allah', tr: 'Allah ise', grup: 'kalin' },
+    { yazi: 'وَال{لّٰ}هُ', ses: '2-19-17', kaynak: 'Bakara 19', nl: 'en Allah', tr: 'Allah ise', grup: 'kalin' },
+    { yazi: 'فَال{لّٰ}هُ', ses: '2-113-23', kaynak: 'Bakara 113', nl: 'dan Allah', tr: 'Allah ise', grup: 'kalin' },
     { yazi: 'تَال{لّٰ}هِ', ses: '12-73-2', kaynak: 'Yûsuf 73', nl: 'bij Allah', tr: 'Allah’a andolsun', grup: 'kalin' },
     { yazi: 'ال{لّٰ}هُمَّ', ses: '3-26-2', kaynak: 'Âl-i İmrân 26', nl: 'o Allah', tr: 'Allah’ım', grup: 'kalin' },
     { yazi: 'لِ{لّٰ}هِ', ses: '1-2-2', kaynak: 'Fâtiha 2', nl: 'voor Allah', tr: 'Allah’a', grup: 'ince' },
     { yazi: 'بِال{لّٰ}هِ', ses: '2-8-6', kaynak: 'Bakara 8', nl: 'in Allah', tr: 'Allah’a', grup: 'ince' },
     { yazi: 'وَلِ{لّٰ}هِ', ses: '2-115-1', kaynak: 'Bakara 115', nl: 'van Allah', tr: 'Allah’ındır', grup: 'ince' },
     { yazi: 'فَلِ{لّٰ}هِ', ses: '13-42-6', kaynak: 'Ra’d 42', nl: 'van Allah', tr: 'Allah’ındır', grup: 'ince' },
-    { yazi: 'اَبِال{لّٰ}هِ', ses: '9-65-10', kaynak: 'Tevbe 65', nl: 'met Allah?', tr: 'Allah ile mi?', grup: 'ince' }
+    { yazi: 'اَبِال{لّٰ}هِ', ses: '9-65-9', kaynak: 'Tevbe 65', nl: 'met Allah?', tr: 'Allah ile mi?', grup: 'ince' }
   ],
 });
 
