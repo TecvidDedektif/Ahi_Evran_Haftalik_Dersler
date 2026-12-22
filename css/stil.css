@@ -1325,3 +1325,37 @@ button.kr-dugme { width:100%; border:0; font-family:var(--f); cursor:pointer; li
 .ko-kagit .ko-sure { background:color-mix(in srgb, #b98a2f 24%, var(--ko-krem)); border:1px solid color-mix(in srgb, #b98a2f 55%, var(--ko-krem)) } .ko-kagit .ko-sure small { color:var(--metin) }
 .kt-ipucu { margin:0 0 14px }
 @media (max-width:699px) { .kt-liste { flex-wrap:nowrap; overflow-x:auto; margin-right:-16px; padding-right:16px; scrollbar-width:none } .kt-grup { flex:none } }
+
+/* ---------- Elif-Ba ders yolu (#/elifba) ve 6–8. dersler ---------- */
+:root { --sedde:#0f8a4a; --tenvin:#c2188f }
+:root[data-theme="dark"] { --sedde:#5fd892; --tenvin:#ff8ad8 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sedde:#5fd892; --tenvin:#ff8ad8 } }
+.kume.sedde, .ar.sedde, .sedde { color:var(--sedde) } .kume.tenvin { color:var(--tenvin) } .kume.med, .ar.med { color:var(--med) }
+.cezm-hedef.bul-sedde .kume.bulundu, .cezm-hedef.bul-sedde.caliyor .kume.sedde { color:var(--sedde) }
+.cezm-hedef.bul-med .kume.bulundu, .cezm-hedef.bul-med.caliyor .kume.med { color:var(--med) }
+.cezm-hedef.bul-sedde.caliyor .kume:not(.sedde), .cezm-hedef.bul-med.caliyor .kume:not(.med) { color:var(--metin) }
+.eb-hedef.caliyor .kume.tenvin { color:var(--tenvin) }
+.eb-no { margin:0 0 2px; font-weight:800; font-size:14px; color:#e8590c; letter-spacing:.02em } .eb-no .tr { color:var(--tr); font-weight:600 }
+.eb-yol { list-style:none; margin:0 0 14px; padding:0; display:grid; gap:8px; counter-reset:none }
+.eby > a, .eby > .eby-kapali { display:grid; grid-template-columns:44px 64px 1fr auto; align-items:center; gap:10px; background:var(--kart); border:2px solid var(--cizgi); border-radius:16px; padding:8px 12px; text-decoration:none; color:var(--metin); min-height:64px }
+.eby-no { width:40px; height:40px; border-radius:50%; display:grid; place-items:center; font-weight:900; font-size:18px; background:var(--zemin); border:2px solid var(--renk) }
+.eby-ar { font-family:'Scheherazade New',var(--f-ar); font-size:28px; line-height:1.6; text-align:center; direction:rtl; overflow:hidden; white-space:nowrap }
+.eby-ad b { display:block; font-weight:800; font-size:16px; line-height:1.2 } .eby-ad small { display:block; font-size:13px; font-weight:600; color:var(--tr); line-height:1.3 }
+.eby-ad .eby-nasil { color:var(--metin); font-weight:600; margin-top:3px } .eby-nasil .tr { color:var(--tr) }
+.eby-durum { font-weight:800; font-size:14px; text-align:right; white-space:nowrap } .eby-durum small { display:block; font-weight:600; font-size:12px; color:var(--tr) }
+.eby-bitti > a { border-color:var(--ok) } .eby-bitti .eby-no { background:var(--ok); border-color:var(--ok); color:#fff } .eby-bitti .eby-durum { color:var(--ok) }
+.eby-simdi > a { border-color:#e8590c; box-shadow:0 0 0 3px #e8590c33 } .eby-simdi .eby-no { background:#e8590c; border-color:#e8590c; color:#fff } .eby-simdi .eby-durum { color:#e8590c }
+.eby-kilitli > div, .eby-yakinda > div { opacity:.55; cursor:not-allowed; border-style:dashed }
+.eby-yakinda .eby-durum { font-weight:700; color:var(--soluk) }
+.eb-kilit-not-yer { min-height:1.4em; text-align:center; font-weight:600 } .eb-kilit-not-yer .tr { display:block; color:var(--tr); font-weight:500 }
+.eb-acilim { display:flex; justify-content:center; align-items:center; gap:6px; margin:0; font-size:15px } .eb-acilim .ar { font-family:'Scheherazade New',var(--f-ar); font-size:30px; line-height:1.6 }
+.eb-esit { font-weight:800; color:var(--soluk) }
+.eb-tenvin-kartlar { list-style:none; margin:0 0 12px; padding:0; display:grid; gap:10px }
+.eb-tk { background:var(--kart); border:1px solid var(--cizgi); border-radius:16px; padding:8px 12px 10px }
+.eb-tk-bas { display:grid; grid-template-columns:auto 1fr; column-gap:12px; align-items:center; margin:0 0 4px }
+.eb-tk-bas .ar { grid-row:span 2; font-size:46px; line-height:1.6 } .eb-tk-bas b { font-size:17px } .eb-tk-bas small { font-size:14px } .eb-tk-bas small .tr { display:block; color:var(--tr) }
+.eb-tk-kelimeler { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 14px; text-align:center }
+.eb-tk-kelimeler .eb-kelime .ar { font-size:44px }
+.eb-tenvin-sec .dugme .ar { font-family:'Scheherazade New',var(--f-ar); font-size:26px; line-height:1 }
+@media (max-width:480px) { .eby > a, .eby > .eby-kapali { grid-template-columns:38px 1fr auto; } .eby-ar { display:none } .eby-no { width:36px; height:36px; font-size:16px } }
+.eb-konu-sedde .eb-kelimeler { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:8px }

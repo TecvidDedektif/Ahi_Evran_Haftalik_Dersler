@@ -155,7 +155,7 @@ window.DERS = {
   var ISARET = { '(': 'med', ')': 'med', '[': 'hemze', ']': 'hemze', '{': 'sukun', '}': 'sukun' };
   var ZWJ = '‍';
   var HAREKE = /[ً-ٰٟۖ-ۭ]/g;
-  var BAGLANAN = 'بتثجحخسشصضطظعغفقكلمنهيئى';
+  var BAGLANAN = 'بتثجحخسشصضطظعغفقكلمنهيئىی';
   function harfler(m) { return m.replace(HAREKE, '').replace(/‍/g, ''); }
   function ileri(m) { var h = harfler(m); return BAGLANAN.indexOf(h.charAt(h.length - 1)) !== -1; }
   function geri(m) { var i = harfler(m).charAt(0); return i !== '' && i !== 'ء'; }
@@ -2137,6 +2137,9 @@ window.DERS = {
     harf: '<path d="M4.5 9.5c0 4 3 6.5 7.5 6.5s7.5-2.5 7.5-6.5"/><circle cx="12" cy="19.5" r=".9"/>',
     hece: '<rect x="2.5" y="8.5" width="5.5" height="7" rx="1.2"/><rect x="9.25" y="8.5" width="5.5" height="7" rx="1.2"/><rect x="16" y="8.5" width="5.5" height="7" rx="1.2"/>',
     cezm: '<circle cx="12" cy="5.5" r="2.3"/><path d="M5 12.5c0 4 3 6.5 7 6.5s7-2.5 7-6.5"/>',
+    sedde: '<path d="M7.5 3.5v2.2c0 1.2 1 2 2.2 2s2.3-.8 2.3-2v-1M12 4.7v1c0 1.2 1 2 2.2 2s2.3-.8 2.3-2V3.5"/><path d="M5 12.5c0 4 3 6.5 7 6.5s7-2.5 7-6.5"/>',
+    tenvin: '<path d="M8 6.5l4.5-2M8 9.5l4.5-2"/><path d="M5 12.5c0 4 3 6.5 7 6.5s7-2.5 7-6.5"/>',
+    med: '<path d="M3 12h18M17 8l4 4-4 4M7 8l-4 4 4 4"/>',
     kulak: '<path d="M7.5 9a4.5 4.5 0 1 1 9 0c0 2.8-2.2 3.8-3.2 5.4-.9 1.4-.8 3.6-3.3 3.6A2.5 2.5 0 0 1 7.5 15.5"/><path d="M10.3 9.5a1.7 1.7 0 1 1 3.4 0c0 1.2-1.2 1.6-1.7 2.5"/>',
     hilal: '<path d="M15.5 3.5a8.5 8.5 0 1 0 5 15.4 7 7 0 0 1-5-15.4z"/><path d="M18 7.5l.6 1.3 1.4.2-1 1 .2 1.4-1.2-.7-1.2.7.2-1.4-1-1 1.4-.2z"/>',
   };
@@ -2211,6 +2214,9 @@ window.DERS = {
     { id: 'elifba-hareke', grup: 'elifba', simge: 'kitap', nl: 'Harekeler', tr: 'Harekeler', nasilNl: 'Haal 3 sterren bij “Welke hareke?”.', nasilTr: '“Hangi hareke?” oyununda 3 yıldız al.', kosul: function () { return !!elifba.hareke; } },
     { id: 'elifba-hece', grup: 'elifba', simge: 'hece', nl: 'Lettergrepen', tr: 'Heceleyen', nasilNl: 'Haal 3 sterren bij “Spel het woord”.', nasilTr: '“Kelimeyi hecele” oyununda 3 yıldız al.', kosul: function () { return !!elifba.hece; } },
     { id: 'elifba-cezm', grup: 'elifba', simge: 'cezm', nl: 'Cezm-vinder', tr: 'Cezm avcısı', nasilNl: 'Haal 3 sterren bij “Vind de cezm”.', nasilTr: '“Cezmli harfi bul” oyununda 3 yıldız al.', kosul: function () { return !!elifba.cezm; } },
+    { id: 'elifba-sedde', grup: 'elifba', simge: 'sedde', nl: 'Şedde-vinder', tr: 'Şedde avcısı', nasilNl: 'Haal 3 sterren bij “Vind de şedde”.', nasilTr: '“Şeddeli harfi bul” oyununda 3 yıldız al.', kosul: function () { return !!elifba.sedde; } },
+    { id: 'elifba-tenvin', grup: 'elifba', simge: 'tenvin', nl: 'Tenvin-kenner', tr: 'Tenvin ustası', nasilNl: 'Haal 3 sterren bij “Welke tenvin?”.', nasilTr: '“Hangi tenvin?” oyununda 3 yıldız al.', kosul: function () { return !!elifba.tenvin; } },
+    { id: 'elifba-med', grup: 'elifba', simge: 'med', nl: 'Lange adem', tr: 'Uzun nefes', nasilNl: 'Haal 3 sterren bij “Vind de med-letter”.', nasilTr: '“Med harfini bul” oyununda 3 yıldız al.', kosul: function () { return !!elifba.med; } },
     { id: 'elifba-hepsi', grup: 'elifba', simge: 'tac', nl: 'Elif-Ba klaar', tr: 'Elif-Ba tamam', nasilNl: 'Leer alle letters.', nasilTr: 'Bütün harfleri öğren.', ilerleme: function () { return [harfTamSay(), Math.max(1, harfListe().length)]; } },
     { id: 'devam', grup: 'devam', simge: 'takvimTik', nl: 'Volhouder', tr: 'Devamlı', nasilNl: 'Speel in 3 verschillende weken.', nasilTr: '3 farklı haftada oyna.', ilerleme: function () { return [say(rozet.haftalar), 3]; } },
     { id: 'odev', grup: 'devam', simge: 'defter', nl: 'Huiswerk klaar', tr: 'Ödev tamam', nasilNl: 'Maak al het huiswerk van één week af.', nasilTr: 'Bir haftanın bütün ödevlerini bitir.', ilerleme: function () { return [odevTamamHafta(), 1]; } },
@@ -3350,7 +3356,8 @@ window.DERS = {
   ];
   function elifbaSeridi() {
     if (!harfListe().length) return '';
-    return '<a class="yaris-serit elifba-serit" href="#/elifba"><span>Elif-Ba: leer de letters<small class="tr" lang="tr">Elif-Ba: harfleri öğren · ' + harfTamSay() + ' / ' + harfListe().length + '</small></span>' +
+    var d = ebSimdiki();
+    return '<a class="yaris-serit elifba-serit" href="#/elifba"><span>Elif-Ba' + (d ? ': les ' + d.no + ' · ' + esc(d.nl) : '') + '<small class="tr" lang="tr">Elif-Ba' + (d ? ': ' + d.no + '. ders · ' + esc(d.tr) : ': bütün dersler bitti') + '</small></span>' +
       '<span class="elifba-serit-harf" aria-hidden="true" lang="ar">ا ب ت</span><span class="ok" aria-hidden="true">›</span></a>';
   }
 
@@ -3358,25 +3365,104 @@ window.DERS = {
     if (!harfListe().length) { anaSayfa(); return; }
     if (a === 'yaz') return elifbaYaz(harfBul(b) || harfListe()[0]);
     if (a === 'dinle') return elifbaDinle();
-    if (a === 'hareke') return elifbaHareke();
-    if (a === 'hece') return elifbaHece();
-    if (a === 'cezm') return elifbaCezm();
-    elifbaAna(a ? harfBul(a) : null);
+    if (a === 'harfler') return elifbaAna(null);
+    if (harfBul(a)) return elifbaAna(harfBul(a));
+    var i = ebYolSira(a);
+    if (i === -1 || EB_YOL[i].yakinda) return elifbaYol();
+    if (!ebAcik(i)) return elifbaYol(i);                       // kilitli derse doğrudan gelindi
+    if (a === 'hareke') elifbaHareke();
+    else if (a === 'hece') elifbaHece();
+    else if (a === 'cezm') elifbaCezm();
+    else elifbaKonu(a);
+    var h1 = govde.querySelector('h1');
+    if (h1) h1.insertAdjacentHTML('beforebegin', '<p class="eb-no">Les ' + EB_YOL[i].no + ' <span class="tr" lang="tr">· ' + EB_YOL[i].no + '. ders</span></p>');
+  }
+
+  // ---- Ders yolu (#/elifba): Diyanet'in Elif-Ba sırası. Bir ders bitince (oyununda en az 2 yıldız) sıradaki açılır.
+  //      Hoca kodu açıksa hepsi açık. 9–13 yakında.
+  function ebYildizi(anahtar) { return yildizlar['elifba:' + anahtar] || 0; }
+  function ebYazilan() { return harfListe().filter(function (h) { return (elifba.yaz[h.id] || 0) >= 2; }).length; }
+  var EB_YOL = [
+    { id: 'harfler', nl: 'Letters', tr: 'Harfler', altNl: 'Tik, luister en vind', altTr: 'Dokun, dinle ve bul', ar: 'ا ب ت', renk: 'kuran',
+      nasilTr: '“Dinle ve bul” oyununda 2 yıldız al.', nasilNl: 'Haal 2 sterren bij “Luister en vind”.', bitti: function () { return ebYildizi('dinle') >= 2; } },
+    { id: 'yaz', nl: 'Schrijven', tr: 'Yazmak', altNl: 'Schrijf 5 letters met je vinger', altTr: '5 harfi parmağınla yaz', ar: '✍️', renk: 'siyer',
+      nasilTr: '5 harfi en az 2 yıldızla yaz.', nasilNl: 'Schrijf 5 letters met minstens 2 sterren.', bitti: function () { return ebYazilan() >= 5; } },
+    { id: 'hareke', nl: 'Harekeler', tr: 'Harekeler', altNl: 'Üstün, esre, ötre', altTr: 'Üstün, esre, ötre', ar: 'بَ بِ بُ', renk: 'ezber' },
+    { id: 'hece', nl: 'Lettergrepen', tr: 'Hece okuma', altNl: 'Plak lettergrepen aan elkaar', altTr: 'Heceleri birleştir', ar: 'خَ لَ قَ', renk: 'ibadet' },
+    { id: 'cezm', nl: 'Cezm', tr: 'Cezm', altNl: 'De letter zonder klinker', altTr: 'Harfi sakin oku', ar: 'قُلْ', renk: 'kuran' },
+    { id: 'sedde', nl: 'Şedde', tr: 'Şedde', altNl: 'Twee keer dezelfde letter', altTr: 'Harf iki kere okunur', ar: 'اِنَّ', renk: 'siyer' },
+    { id: 'tenvin', nl: 'Tenvin', tr: 'Tenvin', altNl: 'Twee üstün, esre, ötre', altTr: 'İki üstün, iki esre, iki ötre', ar: 'یَوْمًا', renk: 'ezber' },
+    { id: 'med', nl: 'Lange klanken', tr: 'Med harfleri', altNl: 'Elif, vav en ye: 1 elif rekken', altTr: 'Elif, vav, ye: 1 elif uzat', ar: 'قَالَ', renk: 'ibadet' },
+    { id: 'ceker', nl: 'Çeker en âsar', tr: 'Çeker ve âsar', altNl: 'Een elif als klein streepje', altTr: 'Vav ve ye şeklinde yazılan elif', ar: 'اٰ', yakinda: true },
+    { id: 'taki', nl: 'Elif-lâm', tr: 'Elif-lâm takısı', altNl: 'Kamerî en şemsî', altTr: 'Okunmayan elif, kamerî, şemsî', ar: 'اَلْ', yakinda: true },
+    { id: 'zamir', nl: 'Zamir en Allah', tr: 'Zamir ve Lafzatullah', altNl: 'هُ en اللّٰهُ', altTr: 'هُ ve اللّٰهُ okunuşu', ar: 'اللّٰهُ', yakinda: true },
+    { id: 'mukattaa', nl: 'Losse letters', tr: 'Hurûf-ı mukattaa', altNl: 'Elif Lâm Mîm, Yâ Sîn', altTr: 'Elif Lâm Mîm, Yâ Sîn', ar: 'الٓمٓ', yakinda: true },
+    { id: 'fatiha', nl: 'Fâtiha lezen', tr: 'Fâtiha’yı okuyorum', altNl: 'Je eerste sûre', altTr: 'İlk sûren', ar: 'اَلْحَمْدُ', yakinda: true },
+  ];
+  EB_YOL.forEach(function (d, i) {
+    d.no = i + 1;
+    if (!d.bitti) d.bitti = function () { return ebYildizi(d.id) >= 2; };
+    if (!d.nasilTr) { d.nasilTr = 'Oyunda 2 yıldız al.'; d.nasilNl = 'Haal 2 sterren bij het spel.'; }
+  });
+  function ebYolSira(id) { for (var i = 0; i < EB_YOL.length; i++) if (EB_YOL[i].id === id) return i; return -1; }
+  function ebAcik(i) { return i === 0 || EB_YOL[i].bitti() || EB_YOL[i - 1].bitti() || hocaModu(); }
+  function ebAdres(d) {
+    if (d.id === 'yaz') { var l = harfListe(); return '#/elifba/yaz/' + esc((l.filter(function (h) { return (elifba.yaz[h.id] || 0) < 2; })[0] || l[0]).id); }
+    return '#/elifba/' + d.id;
+  }
+  function ebSimdiki() {                                 // sıradaki (bitmemiş, açık) ders
+    for (var i = 0; i < EB_YOL.length; i++) if (!EB_YOL[i].yakinda && !EB_YOL[i].bitti()) return EB_YOL[i];
+    return null;
+  }
+  function ebSonraki(id) {                               // bir dersten sonraki, hazır olan ders
+    var d = EB_YOL[ebYolSira(id) + 1];
+    return d && !d.yakinda ? d : null;
+  }
+  function elifbaYol(kilitliGelen) {
+    document.title = 'Elif-Ba · Ahi Evran Camii';
+    ustGeri('#/', 'Alle weken', 'Tüm haftalar', 'Elif-Ba', 'Elif-Ba');
+    var simdi = ebSimdiki(), biten = EB_YOL.filter(function (d) { return !d.yakinda && d.bitti(); }).length;
+    govde.innerHTML = '<div class="elifba eb-yol-sayfa"><h1>Elif-Ba<span class="tr" lang="tr">Kur’an okumayı öğreniyorum</span></h1>' +
+      '<p class="giris">Stap voor stap, zoals in de Elif-Ba van Diyanet. Is een les klaar, dan gaat de volgende open. ' +
+      '<span class="tr" lang="tr">Diyanet’in Elif-Ba sırasıyla adım adım. Bir dersi bitirince sıradaki açılır.</span></p>' +
+      (kilitliGelen !== undefined ? '<p class="uyari eb-kilit-not" role="status">Deze les is nog dicht. Maak eerst les ' + EB_YOL[kilitliGelen - 1].no + ' af. <span class="tr" lang="tr">Bu ders henüz kapalı. Önce ' + EB_YOL[kilitliGelen - 1].no + '. dersi bitir.</span></p>' : '') +
+      '<p class="karne-sayi"><b>' + biten + '</b> / ' + EB_YOL.filter(function (d) { return !d.yakinda; }).length + ' lessen klaar<span class="tr" lang="tr">' + biten + ' ders bitti</span></p>' +
+      '<ol class="eb-yol">' + EB_YOL.map(function (d, i) {
+        var bitti = !d.yakinda && d.bitti(), acik = !d.yakinda && ebAcik(i), su = simdi === d;
+        var durum = d.yakinda ? 'yakinda' : bitti ? 'bitti' : su ? 'simdi' : acik ? 'acik' : 'kilitli';
+        var etiket = { yakinda: ['Binnenkort', 'Yakında'], bitti: ['✓ Klaar', 'Bitti'], simdi: ['▶ Nu', 'Sıradaki'], acik: ['Open', 'Açık'], kilitli: ['🔒', 'Kapalı'] }[durum];
+        var ic = '<span class="eby-no">' + (bitti ? '✓' : d.no) + '</span><span class="eby-ar" lang="ar" aria-hidden="true">' + esc(d.ar) + '</span>' +
+          '<span class="eby-ad"><b>' + esc(d.nl) + '</b><small class="tr" lang="tr">' + d.no + '. ' + esc(d.tr) + ' · ' + esc(d.altTr) + '</small>' +
+          (su ? '<small class="eby-nasil">' + esc(d.nasilNl) + ' <span class="tr" lang="tr">' + esc(d.nasilTr) + '</span></small>' : '') + '</span>' +
+          '<span class="eby-durum">' + etiket[0] + (durum === 'kilitli' || durum === 'yakinda' ? '' : '<small lang="tr">' + etiket[1] + '</small>') + '</span>';
+        return '<li class="eby eby-' + durum + ' renk-' + (d.renk || 'kuran') + '">' + (acik ? '<a href="' + ebAdres(d) + '">' + ic + '</a>' :
+          '<div class="eby-kapali" role="button" tabindex="0" data-i="' + i + '">' + ic + '</div>') + '</li>';
+      }).join('') + '</ol>' +
+      '<p class="eb-kilit-not-yer" role="status" aria-live="polite"></p>' +
+      '<p class="not">Alles blijft op dit apparaat. Met de leraarscode zijn alle lessen open. <span class="tr" lang="tr">Her şey bu cihazda kalır. Hoca koduyla bütün dersler açıktır.</span></p></div>';
+    var not = govde.querySelector('.eb-kilit-not-yer');
+    govde.querySelectorAll('.eby-kapali').forEach(function (el) {
+      function goster() {
+        var d = EB_YOL[+el.dataset.i];
+        not.innerHTML = d.yakinda ? 'Deze les komt binnenkort. <span class="tr" lang="tr">Bu ders yakında geliyor.</span>' :
+          'Maak eerst les ' + (d.no - 1) + ' af. <span class="tr" lang="tr">Önce ' + (d.no - 1) + '. dersi bitir: ' + esc(EB_YOL[d.no - 2].nasilTr) + '</span>';
+      }
+      el.addEventListener('click', goster);
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goster(); } });
+    });
   }
   var EB_DURUM = { tam: { nl: 'Geleerd', tr: 'Öğrendim', simge: '✓' }, ben: { nl: 'Bezig', tr: 'Çalışıyorum', simge: '★' }, yok: { nl: 'Nog niet', tr: 'Henüz değil', simge: '' } };
   function elifbaAna(acikHarf) {
-    document.title = 'Elif-Ba · Ahi Evran Camii';
-    ustGeri('#/', 'Alle weken', 'Tüm haftalar', 'Elif-Ba', 'Elif-Ba');
+    document.title = 'Harfler · Elif-Ba · Ahi Evran Camii';
+    ustGeri('#/elifba', 'Elif-Ba', 'Elif-Ba', 'Letters', 'Harfler');
     var l = harfListe(), tam = harfTamSay();
-    govde.innerHTML = '<div class="elifba"><h1>Elif-Ba<span class="tr" lang="tr">Harfleri öğren</span></h1>' +
+    govde.innerHTML = '<div class="elifba"><p class="eb-no">Les 1 <span class="tr" lang="tr">· 1. ders</span></p><h1>Letters<span class="tr" lang="tr">Harfleri öğren</span></h1>' +
       '<p class="giris">Tik op een letter: je hoort hoe hij heet. Schrijf hem met je vinger en speel de spelletjes. Een letter is groen als je hem goed schrijft én herkent. ' +
       '<span class="tr" lang="tr">Bir harfe dokun, adını duy. Parmağınla yaz, oyunları oyna. Harfi hem doğru yazınca hem de tanıyınca yeşil olur.</span></p>' +
       '<div class="eb-etkinlik">' +
       '<a class="eb-kart renk-kuran" href="#/elifba/yaz/' + esc((l.filter(function (h) { return (elifba.yaz[h.id] || 0) < 2; })[0] || l[0]).id) + '"><span class="eb-simge" aria-hidden="true">✍️</span><b>Schrijven</b><small class="tr" lang="tr">Parmağınla yaz</small></a>' +
       '<a class="eb-kart renk-siyer" href="#/elifba/dinle"><span class="eb-simge" aria-hidden="true">👂</span><b>Luister en vind</b><small class="tr" lang="tr">Dinle ve bul</small></a>' +
-      '<a class="eb-kart renk-ezber" href="#/elifba/hareke"><span class="eb-simge" aria-hidden="true" lang="ar">بَ بِ بُ</span><b>Harekeler</b><small class="tr" lang="tr">Üstün, esre, ötre</small></a>' +
-      (ebDers('hece') ? '<a class="eb-kart renk-ibadet" href="#/elifba/hece"><span class="eb-simge" aria-hidden="true" lang="ar">خَ لَ قَ</span><b>Lettergrepen</b><small class="tr" lang="tr">Hece okuma</small></a>' : '') +
-      (ebDers('cezm') ? '<a class="eb-kart renk-kuran" href="#/elifba/cezm"><span class="eb-simge" aria-hidden="true" lang="ar">قُلْ</span><b>Cezm</b><small class="tr" lang="tr">Harfi sakin oku</small></a>' : '') +
+      '<a class="eb-kart renk-ezber" href="#/elifba"><span class="eb-simge" aria-hidden="true">🧭</span><b>Alle lessen</b><small class="tr" lang="tr">Ders yolu</small></a>' +
       '</div>' +
       '<p class="karne-sayi"><b>' + tam + '</b> / ' + l.length + ' letters geleerd<span class="tr" lang="tr">' + l.length + ' harften ' + tam + ' tanesini öğrendin</span></p>' +
       '<ul class="karne-lejant"><li class="d-tam"><span class="ek-simge">✓</span>Geleerd<small class="tr" lang="tr">Öğrendim</small></li>' +
@@ -3649,6 +3735,7 @@ window.DERS = {
   function ebDers(id) { return (D.elifbaDers && D.elifbaDers[id]) || null; }
   function harfIdBul(c) {                              // hece sesi için harfin kimliği (أ → elif)
     if (c === 'أ' || c === 'إ') c = 'ا';
+    if (c === 'ی' || c === 'ى') c = 'ي';                // Diyanet yazımındaki ye
     var h = harfListe().filter(function (x) { return x.ar === c; })[0];
     return h ? h.id : null;
   }
@@ -3670,7 +3757,8 @@ window.DERS = {
       var t = k.y;
       if (i > 0 && ileri(kumeler[i - 1].y) && geri(k.y)) t = ZWJ + t;
       if (i < kumeler.length - 1 && ileri(k.y) && geri(kumeler[i + 1].y)) t = t + ZWJ;
-      return '<span class="kume' + (sakinRenkli && k.sakin ? ' sukun' : '') + '" data-i="' + i + '"' +
+      var renk = sakinRenkli === true ? 'sukun' : sakinRenkli;   // true: cezm (mor); ya da sınıf adı: sedde, tenvin, med
+      return '<span class="kume' + (renk && k.sakin ? ' ' + renk : '') + '" data-i="' + i + '"' +
         (dokunulur ? ' role="button" tabindex="0" aria-label="harf ' + (i + 1) + '"' : '') + '>' + esc(t) + '</span>';
     }).join('');
   }
@@ -3693,8 +3781,12 @@ window.DERS = {
     if (y) yildizVer('elifba', anahtar, y);
     if (y === 3) { elifba[anahtar] = true; elifbaKaydet(); rozetOlay('elifba'); }
     if (window.SES) SES.cal(y === 3 ? 'bitis' : 'dogru');
+    var ileri = ebYildizi(anahtar) >= 2 && ebSonraki(anahtar);
     yer.innerHTML = '<p><b>' + dogru + ' van ' + tur + ' in één keer goed</b><span class="tr" lang="tr"> · ' + tur + ' kelimeden ' + dogru + ' tanesi ilk seferde doğru</span></p>' +
-      (y ? yildizSayac(y, 3) : '') + '<p><button type="button" class="dugme ana eb-yeniden">Nog een keer<small>Tekrar oyna</small></button></p>';
+      (y ? yildizSayac(y, 3) : '') +
+      (y < 2 ? '<p class="eb-oyun-not">Haal 2 sterren om de volgende les te openen. <span class="tr" lang="tr">Sıradaki dersi açmak için 2 yıldız al.</span></p>' : '') +
+      '<p><button type="button" class="dugme' + (ileri ? '' : ' ana') + ' eb-yeniden">Nog een keer<small>Tekrar oyna</small></button>' +
+      (ileri ? ' <a class="dugme ana" href="' + ebAdres(ileri) + '">Les ' + ileri.no + ': ' + esc(ileri.nl) + ' ›<small>' + ileri.no + '. ders: ' + esc(ileri.tr) + '</small></a>' : '') + '</p>';
     yer.querySelector('.eb-yeniden').addEventListener('click', yeniden);
   }
   function ebKaynak(k) {
@@ -3859,6 +3951,166 @@ window.DERS = {
     oyun();
   }
 
+
+  // ---- 6–8. dersler (#/elifba/sedde, tenvin, med): aynı kalıp. Anlatım, örnek kelimeler (dokununca okunur), oyun.
+  //      sedde ve med: "harfi bul" oyunu (aranan harf veride {…}); tenvin: "hangi tenvin?" oyunu.
+  var SEDDE = 'ّ', TENVINLER = [
+    { id: 'ustun', isaret: 'ً', ad: 'İki üstün', nl: 'Twee üstün', sesNl: '“-an/-en”', sesTr: '“-en/-an”' },
+    { id: 'esre', isaret: 'ٍ', ad: 'İki esre', nl: 'Twee esre', sesNl: '“-in”', sesTr: '“-in/-ın”' },
+    { id: 'otre', isaret: 'ٌ', ad: 'İki ötre', nl: 'Twee ötre', sesNl: '“-un”', sesTr: '“-un/-ün”' },
+  ];
+  var MEDLER = [
+    { id: 'elif', ar: 'ـَا', nl: 'Üstün en dan elif', tr: 'Üstünden sonra elif', sesNl: 'een lange “â”', sesTr: 'uzun “â”', harf: 'ا' },
+    { id: 'vav', ar: 'ـُو', nl: 'Ötre en dan vav', tr: 'Ötreden sonra vav', sesNl: 'een lange “û”', sesTr: 'uzun “û”', harf: 'و' },
+    { id: 'ye', ar: 'ـِی', nl: 'Esre en dan ye', tr: 'Esreden sonra ye', sesNl: 'een lange “î”', sesTr: 'uzun “î”', harf: 'ی' },
+  ];
+  function ebTenvinTuru(kume) {
+    var k = kume.filter(function (x) { return x.sakin; })[0];
+    return TENVINLER.filter(function (t) { return k && k.isaret.indexOf(t.isaret) !== -1; })[0] || null;
+  }
+  function ebKelimeDugme(x, renk) {
+    return '<button type="button" class="eb-kelime kelime-ses" data-ses="' + esc(x.k.ses) + '" aria-label="' + esc(x.k.tr) + ' · Luister · Dinle"><span class="ar eb-yazi" lang="ar">' + kumeCiz(x.kume, renk) + '</span></button>';
+  }
+  function ebSeddeAcilim(x) {                            // بِّ = بْ + بِ
+    var k = x.kume.filter(function (y) { return y.sakin; })[0]; if (!k) return '';
+    var h = k.isaret.replace(SEDDE, '');
+    return '<p class="eb-acilim" dir="rtl"><span class="ar sedde" lang="ar">' + esc(k.y) + '</span><span class="eb-esit">=</span>' +
+      '<span class="ar" lang="ar"><span class="sukun">' + esc(k.harf + 'ْ') + '</span></span><span class="eb-esit">+</span><span class="ar" lang="ar">' + esc(k.harf + h) + '</span></p>';
+  }
+  var EB_KONU = {
+    sedde: {
+      baslik: ['Şedde', 'Harf iki kere okunur'],
+      giris: ['Het teken ّ boven een letter heet şedde. Die letter lees je twee keer: eerst zonder klinker (samen met de letter ervóór), dan met zijn eigen hareke.',
+        'Harfin üstündeki ّ işaretine şedde denir. Şeddeli harf iki kere okunur: önce sakin (kendinden önceki harfle birlikte), sonra kendi harekesiyle.'],
+      ornek: function (l) {
+        var x = l[0], k = x.kume.filter(function (y) { return y.sakin; })[0], i = x.kume.indexOf(k);
+        var once = x.kume.slice(0, i).map(function (y) { return y.y; }).join('');
+        return '<div class="cezm-ornek" dir="rtl">' +
+          '<span class="cezm-tek ar eb-yazi" lang="ar">' + esc(once) + '<span class="sukun">' + esc(k.harf + 'ْ') + '</span></span>' +
+          '<span class="cezm-arti" aria-hidden="true">+</span><span class="cezm-tek ar eb-yazi" lang="ar">' + esc(k.harf + k.isaret.replace(SEDDE, '')) + '</span>' +
+          '<span class="cezm-arti" aria-hidden="true">=</span>' + ebKelimeDugme(x, 'sedde') +
+          '<p class="cezm-not" dir="ltr">Tik op het woord om te luisteren: je hoort de <span class="ar eb-yazi sedde" lang="ar">' + esc(k.harf) + '</span> twee keer. ' +
+          '<span class="tr" lang="tr">Kelimeye dokun, dinle: <span class="ar eb-yazi sedde" lang="ar">' + esc(k.harf) + '</span> harfi iki kere duyulur.</span></p></div>';
+      },
+      liste: function (x) { return ebKelimeDugme(x, 'sedde') + ebSeddeAcilim(x) + ebKaynak(x.k); },
+      oyun: 'bul', oyunAd: ['Vind de şedde', 'Şeddeli harfi bul'], oyunNot: ['Tik op de letter met een şedde.', 'Şeddeli harfe dokun.'],
+    },
+    tenvin: {
+      baslik: ['Tenvin', 'İki üstün, iki esre, iki ötre'],
+      giris: ['Twee üstün, twee esre of twee ötre heet tenvin. Je leest de hareke en zegt er een “n” achteraan. Na twee üstün staat vaak een elif: die lees je niet.',
+        'İki üstün, iki esre ve iki ötreye tenvin denir. Hareke okunur, sonuna “n” sesi eklenir. İki üstünden sonra çoğu zaman bir elif yazılır; o elif okunmaz.'],
+      ornek: function (l) {
+        return '<ul class="eb-tenvin-kartlar">' + TENVINLER.map(function (t) {
+          var ornekler = l.filter(function (x) { return ebTenvinTuru(x.kume) === t; });
+          return '<li class="eb-tk"><p class="eb-tk-bas"><span class="ar eb-yazi" lang="ar">' + esc('ب' + t.isaret) + '</span><b>' + t.ad + '</b>' +
+            '<small>' + t.nl + ': ' + t.sesNl + '<span class="tr" lang="tr">Sonuna “n” gelir: ' + t.sesTr + '</span></small></p>' +
+            '<div class="eb-tk-kelimeler">' + ornekler.map(function (x) {
+              return '<div>' + ebKelimeDugme(x, 'tenvin') + ebKaynak(x.k) + '</div>';
+            }).join('') + '</div></li>';
+        }).join('') + '</ul>' +
+          '<p class="cezm-not">In <span class="ar eb-yazi" lang="ar">یَوْمًا</span> staat aan het eind een elif. Die lees je niet. ' +
+          '<span class="tr" lang="tr"><span class="ar eb-yazi" lang="ar">یَوْمًا</span> kelimesinin sonunda elif var; o elif okunmaz.</span></p>';
+      },
+      liste: null,
+      oyun: 'sec', oyunAd: ['Welke tenvin?', 'Hangi tenvin?'], oyunNot: ['Kijk naar de laatste letter. Welke tenvin staat erop?', 'Son harfe bak. Üstünde hangi tenvin var?'],
+    },
+    med: {
+      baslik: ['Lange klanken', 'Med harfleri'],
+      giris: ['Elif, vav en ye zijn de med-letters. Na een üstün maakt de elif de klank lang, na een ötre de vav, na een esre de ye. Je rekt 1 elif lang: zo lang als het optillen van één vinger.',
+        'Elif, vav ve ye med harfleridir. Üstünden sonra elif, ötreden sonra vav, esreden sonra ye sesi uzatır. 1 elif miktarı uzatılır: bir parmak kaldıracak kadar.'],
+      ornek: function (l) {
+        return '<ul class="eb-tenvin-kartlar">' + MEDLER.map(function (m) {
+          var ornekler = l.filter(function (x) { var k = x.kume.filter(function (y) { return y.sakin; })[0]; return k && k.harf === m.harf; });
+          return '<li class="eb-tk"><p class="eb-tk-bas"><span class="ar eb-yazi med" lang="ar">' + esc(m.ar) + '</span><b>' + m.tr + '</b>' +
+            '<small>' + m.nl + ': ' + m.sesNl + '<span class="tr" lang="tr">' + m.tr + ': ' + m.sesTr + '</span></small></p>' +
+            '<div class="eb-tk-kelimeler">' + ornekler.map(function (x) { return '<div>' + ebKelimeDugme(x, 'med') + ebKaynak(x.k) + '</div>'; }).join('') + '</div></li>';
+        }).join('') + '</ul>' +
+          '<p class="cezm-not">In onze Koran staat de esre vóór de ye vaak recht: <span class="ar eb-yazi" lang="ar">فٖی</span>. Dat heet âsar; die leer je in les 9. ' +
+          '<span class="tr" lang="tr">Mushafımızda yeden önceki esre çoğu zaman dik yazılır: <span class="ar eb-yazi" lang="ar">فٖی</span>. Buna âsar denir, 9. derste göreceğiz.</span></p>';
+      },
+      liste: null,
+      oyun: 'bul', oyunAd: ['Vind de med-letter', 'Med harfini bul'], oyunNot: ['Tik op de letter die de klank lang maakt: elif, vav of ye.', 'Sesi uzatan harfe dokun: elif, vav ya da ye.'],
+    },
+  };
+  function elifbaKonu(id) {
+    var ders = ebDers(id), K = EB_KONU[id];
+    if (!ders || !K) { elifbaYol(); return; }
+    var d = EB_YOL[ebYolSira(id)];
+    document.title = K.baslik[1] + ' · Elif-Ba · Ahi Evran Camii';
+    ustGeri('#/elifba', 'Elif-Ba', 'Elif-Ba', K.baslik[0], K.baslik[1]);
+    var gecerli = true; temizlik.push(function () { gecerli = false; });
+    var l = ders.kelimeler.map(function (k) { return { k: k, kume: harfKumeleri(k.yazi) }; });
+    govde.innerHTML = '<div class="eb-ders eb-konu-' + id + '"><h1>' + esc(K.baslik[0]) + '<span class="tr" lang="tr">' + esc(K.baslik[1]) + '</span></h1>' +
+      '<p class="giris">' + K.giris[0] + ' <span class="tr" lang="tr">' + K.giris[1] + '</span></p>' +
+      K.ornek(l) +
+      (K.liste ? '<ul class="eb-kelimeler">' + l.map(function (x) { return '<li>' + K.liste(x) + '</li>'; }).join('') + '</ul>' : '') +
+      '<section class="blok eb-oyun"><h3>' + K.oyunAd[0] + '<small class="tr" lang="tr">' + K.oyunAd[1] + '</small></h3>' +
+      '<p class="eb-oyun-not">' + K.oyunNot[0] + ' <span class="tr" lang="tr">' + K.oyunNot[1] + '</span></p><div class="eb-oyun-yer"></div></section></div>';
+    var yer = govde.querySelector('.eb-oyun-yer');
+    function sonra(n, TUR, dogru, x, tekrar) {
+      yer.querySelector('.eb-hedef').classList.add('caliyor');
+      kelimeOku(x.k.ses, function () { if (gecerli) setTimeout(function () { if (n < TUR) tekrar(); else ebBitir(yer, id, dogru, TUR, oyun); }, 700); });
+    }
+    function bulOyun() {
+      var sira = karistir(l.slice()), TUR = Math.min(8, sira.length), n = 0, dogru = 0;
+      function soru() {
+        if (!gecerli) return;
+        var x = sira[n], hata = 0, kalan = x.kume.filter(function (k) { return k.sakin; }).length, bitti = false;
+        yer.innerHTML = '<p class="sayac">' + (n + 1) + ' van ' + TUR + '</p>' +
+          '<p class="eb-hedef cezm-hedef bul-' + id + ' ar eb-yazi" lang="ar">' + kumeCiz(x.kume, false, true) + '</p><p class="eb-sonuc" aria-live="polite"></p>';
+        function dokun(sp) {
+          if (bitti || sp.classList.contains('bulundu')) return;
+          if (x.kume[+sp.dataset.i].sakin) {
+            sp.classList.add(id, 'bulundu'); kalan--;
+            if (kalan > 0) { if (window.SES) SES.cal('dogru'); return; }
+            bitti = true; if (!hata) dogru++; n++;
+            yer.querySelector('.eb-sonuc').innerHTML = '<b>' + (hata ? 'Goed!' : 'Heel goed!') + '</b> <span class="tr" lang="tr">' + (hata ? 'Doğru!' : 'Aferin!') + '</span> · ' + esc(x.k.tr) +
+              (id === 'sedde' ? ebSeddeAcilim(x) : '');
+            sonra(n, TUR, dogru, x, soru);
+          } else {
+            hata++; sp.classList.remove('yanlis'); void sp.offsetWidth; sp.classList.add('yanlis');
+            if (window.SES) SES.cal('yanlis');
+          }
+        }
+        yer.querySelectorAll('.eb-hedef .kume').forEach(function (sp) {
+          sp.addEventListener('click', function () { dokun(sp); });
+          sp.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dokun(sp); } });
+        });
+      }
+      soru();
+    }
+    function secOyun() {
+      var sira = karistir(l.slice()), TUR = Math.min(8, sira.length), n = 0, dogru = 0;
+      function soru() {
+        if (!gecerli) return;
+        var x = sira[n], hata = 0, cevap = ebTenvinTuru(x.kume), bitti = false;
+        yer.innerHTML = '<p class="sayac">' + (n + 1) + ' van ' + TUR + '</p>' +
+          '<p class="eb-hedef ar eb-yazi" lang="ar">' + kumeCiz(x.kume) + '</p>' +
+          '<div class="ho-secenek eb-tenvin-sec">' + TENVINLER.map(function (t) {
+            return '<button type="button" class="dugme ho-d" data-id="' + t.id + '"><span class="ar" lang="ar" aria-hidden="true">' + esc('ب' + t.isaret) + '</span> ' + t.ad + '<small>' + t.nl + '</small></button>';
+          }).join(' ') + '</div><p class="eb-sonuc" aria-live="polite"></p>';
+        yer.querySelectorAll('.ho-d').forEach(function (b) {
+          b.addEventListener('click', function () {
+            if (bitti || b.disabled) return;
+            if (b.dataset.id === cevap.id) {
+              bitti = true; if (!hata) dogru++; n++;
+              b.classList.add('dogru'); yer.querySelectorAll('.ho-d').forEach(function (z) { z.disabled = true; });
+              yer.querySelectorAll('.eb-hedef .kume').forEach(function (sp) { if (x.kume[+sp.dataset.i].sakin) sp.classList.add('tenvin'); });
+              yer.querySelector('.eb-sonuc').innerHTML = '<b>' + (hata ? 'Goed!' : 'Heel goed!') + '</b> <span class="tr" lang="tr">' + (hata ? 'Doğru!' : 'Aferin!') + '</span> · ' + cevap.ad + ' · ' + esc(x.k.tr);
+              sonra(n, TUR, dogru, x, soru);
+            } else {
+              hata++; b.disabled = true; b.classList.add('yanlis');
+              if (window.SES) SES.cal('yanlis');
+            }
+          });
+        });
+      }
+      soru();
+    }
+    function oyun() { if (K.oyun === 'sec') secOyun(); else bulOyun(); }
+    oyun();
+  }
+
   // =========================================================
   // HOCALAR İÇİN (#/hocalar): siteyi derste nasıl kullanacakları. Hoca kodu burada yazılmaz.
   // =========================================================
@@ -3872,7 +4124,7 @@ window.DERS = {
       ['🏁', 'Derste canlı yarış', 'Ana sayfada “Derste canlı yarış”. Hoca ekranında hafta, soru sayısı ve süre seçilir; çocuklar kendi telefonlarında kodu girip katılır. Doğru ve hızlı cevap çok puan getirir. Yarışı başlatmak için hoca hesabı gerekir; hesap için Mecit hocaya yazın.', 'Live wedstrijd: kinderen doen mee met hun telefoon. Voor het starten is een leraarsaccount nodig.'],
       ['📖', 'Ezber karnesi', 'Yıllık plandaki bütün dualar ve sûreler. Çocuk evde dinleyip çalışır, “Ezberledim” der. Derste size okuyunca “Sınıfım” sayfasında onaylarsınız; kutu yeşil olur. Her âyetin yanında “Dinle” ve “Tekrar” düğmesi var; “Tekrar” âyeti durmadan baştan okutur, kaç kez dinlediği yazar. Ezber yardımcısı kelimeleri gizleyerek ezberletir. Her hafta eski bir sûre “haftanın tekrarı” olur.', 'Ezberkaart: de leraar keurt in de les goed wat het kind uit het hoofd leest.'],
       ['📝', 'Ödevler', 'Her haftanın ödevi var: ezber, haftanın testi, hayatta uygulama görevleri (7–9 yaşta tecvid avı yok). Teslim bir sonraki ders. Çocuk derste telefonundan gösterir; ödev bilgisi sunucuya gitmez.', 'Huiswerk: het kind laat het in de les zien op de telefoon.'],
-      ['✍️', 'Elif-Ba', 'Harf tablosu (dokununca adını söyler), parmakla harf yazma, “Dinle ve bul” ve harekeler oyunu. Haftalara bağlı değil; her çocuk kendi hızında. Harfin adı Arapça okunuşuyla (bâ, tâ, sâ, cîm) yapay zekâ sesiyle okunur; harfi çizip “Bitti” deyince de adı söylenir. Harekeler sayfasında her heceye (بَ بِ بُ) dokununca okunur. Harekeler’den sonra “Hece okuma” (heceleri birleştirip Kur’an kelimesi okuma) ve “Cezm” dersleri var; örnek kelimeler Kur’an’dan, dokununca okunur, her dersin bir oyunu ve rozeti var. Bir hoca kendi sesiyle okursa onunla değiştiririz.', 'Elif-Ba: letters, schrijven met de vinger, luister-en-vind en harekeler.'],
+      ['✍️', 'Elif-Ba', 'Numaralı ders yolu, Diyanet’in Elif-Ba sırasıyla: 1. Harfler, 2. Yazmak, 3. Harekeler, 4. Hece, 5. Cezm, 6. Şedde, 7. Tenvin, 8. Med harfleri (9–13 yakında). Bir dersin oyununda 2 yıldız alınca sıradaki açılır; hoca koduyla bütün dersler açıktır. Harf tablosu (dokununca adını söyler), parmakla harf yazma, “Dinle ve bul” ve harekeler oyunu. Haftalara bağlı değil; her çocuk kendi hızında. Harfin adı Arapça okunuşuyla (bâ, tâ, sâ, cîm) yapay zekâ sesiyle okunur; harfi çizip “Bitti” deyince de adı söylenir. Harekeler sayfasında her heceye (بَ بِ بُ) dokununca okunur. Harekeler’den sonra “Hece okuma” (heceleri birleştirip Kur’an kelimesi okuma) ve “Cezm” dersleri var; örnek kelimeler Kur’an’dan, dokununca okunur, her dersin bir oyunu ve rozeti var. Bir hoca kendi sesiyle okursa onunla değiştiririz.', 'Elif-Ba: letters, schrijven met de vinger, luister-en-vind en harekeler.'],
       ['🛡️', 'Gizlilik', 'Sunucuda sadece “Sınıfım”a giriş yapan çocukların ön adı, puanları, rozetleri, hocanın ezber onayları ve Kur’an okuma takibi (hangi gün hangi sayfa) durur; bunları sadece sınıf görür. Namaz çizelgesi, ödevler ve Elif-Ba ilerlemesi çocuğun cihazında kalır. Kur’an sesleri (âyetler ve kelimeler) sitede tutulmaz, Quran.com’un sunucusundan çalınır; dinlerken cihaz sesi oradan alır.', 'Privacy: alleen voornaam, punten, badges en ezber-goedkeuringen staan op de server.'],
     ];
     govde.innerHTML = '<div class="rehber"><h1>Hocalar için<span class="tr" lang="tr">Voor leraren</span></h1>' +
@@ -4488,7 +4740,7 @@ window.DERS = {
       planListe().length ? kapi('#/ezber', IKON.ezber, 'mor', 'Ezberkaart', 'Ezber karnem', ezN + ' / ' + planListe().length) : '',
       D.tecvid ? kapi('#/tecvid', IKON.tecvid, 'mavi', 'Tecvid', 'Kurallar ve oyunlar', '') : '',
       kapi('#/canli', IKON.canli, 'kirmizi', 'Live wedstrijd', 'Canlı yarış', ''),
-      harfListe().length ? kapi('#/elifba', IKON.elifba, 'turuncu', 'Elif-Ba', 'Harfler', harfTamSay() + ' / ' + harfListe().length) : '',
+      harfListe().length ? kapi('#/elifba', IKON.elifba, 'turuncu', 'Elif-Ba', 'Kur’an okumayı öğren', ebSimdiki() ? 'Les ' + ebSimdiki().no + ' · ' + ebSimdiki().no + '. ders' : '✓') : '',
       kapi('#/rozetler', IKON.rozet, 'sari', 'Badges', 'Rozetlerim', rzN + ' / ' + ROZETLER.length),
     ];
     return '<nav class="kapilar" aria-label="Snel naar · Hızlı geçiş">' + l.join('') + '</nav>';
