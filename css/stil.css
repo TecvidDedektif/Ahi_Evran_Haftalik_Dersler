@@ -1359,3 +1359,31 @@ button.kr-dugme { width:100%; border:0; font-family:var(--f); cursor:pointer; li
 .eb-tenvin-sec .dugme .ar { font-family:'Scheherazade New',var(--f-ar); font-size:26px; line-height:1 }
 @media (max-width:480px) { .eby > a, .eby > .eby-kapali { grid-template-columns:38px 1fr auto; } .eby-ar { display:none } .eby-no { width:36px; height:36px; font-size:16px } }
 .eb-konu-sedde .eb-kelimeler { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:8px }
+/* 9–13. dersler */
+:root { --kameri:#0f8a4a; --semsi:#d9480f; --kalin:#b42318; --ince:#0b7a8a }
+:root[data-theme="dark"] { --kameri:#5fd892; --semsi:#ff9a5c; --kalin:#ff7a85; --ince:#4fd6e6 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --kameri:#5fd892; --semsi:#ff9a5c; --kalin:#ff7a85; --ince:#4fd6e6 } }
+.kume.kameri, .ar.kameri { color:var(--kameri) } .kume.semsi, .ar.semsi { color:var(--semsi) } .kume.okunmaz, .ar.okunmaz { color:var(--soluk); opacity:.55 }
+.kume.kalin, .ar.kalin { color:var(--kalin) } .kume.ince, .ar.ince { color:var(--ince) }
+.eb-harfdizi { display:block; font-family:'Scheherazade New',var(--f-ar); font-size:22px; line-height:1.7; color:var(--metin); word-spacing:6px }
+.eb-muk-harfler { display:flex; justify-content:center; gap:6px; margin:0 0 4px; flex-wrap:wrap }
+.eb-muk-harf { display:flex; flex-direction:column; align-items:center; min-width:46px; padding:2px 6px; border:1.5px solid var(--cizgi); border-radius:12px; background:var(--zemin) }
+.eb-muk-harf .ar { font-family:'Scheherazade New',var(--f-ar); font-size:30px; line-height:1.6 } .eb-muk-harf small { font-size:11px; font-weight:700; color:var(--soluk) }
+.eb-muk-harf.uzun { border-color:var(--kalin) } .eb-muk-harf.uzun small { color:var(--kalin) } .eb-muk-harf.kisa { border-color:var(--med) } .eb-muk-harf.kisa small { color:var(--med) }
+.eb-mukdizi { font-family:'Scheherazade New',var(--f-ar); font-size:28px; line-height:1.4; word-spacing:8px }
+.eb-ayetler { list-style:none; margin:0 0 12px; padding:0; display:grid; gap:10px }
+.eb-ayet { background:var(--ko-krem, #fbf1d9); border:1px solid color-mix(in srgb, #b98a2f 45%, var(--cizgi)); border-radius:16px; padding:8px 12px 10px }
+:root[data-theme="dark"] .eb-ayet { background:#26221a } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .eb-ayet { background:#26221a } }
+.eb-ayet-ust { display:flex; justify-content:space-between; align-items:center }
+.eb-ayet-dinle { min-width:46px; min-height:42px; padding:4px 10px; font-size:18px }
+.eb-ayet-no { font-weight:800; color:#a06c00 }
+.eb-ayet-metin { margin:4px 0; text-align:center; line-height:2.2 }
+.eb-fk { font:inherit; background:none; border:2px dashed transparent; border-radius:12px; padding:0 4px; color:var(--metin); cursor:pointer; -webkit-tap-highlight-color:transparent }
+.eb-fk .ar, .eb-eksik .ar { font-size:36px; line-height:1.9 } .eb-fk.caliyor { border-color:#e8590c; background:#e8590c14 }
+.eb-ayet-son { font-family:'Scheherazade New',var(--f-ar); font-size:30px; color:#a06c00 }
+.eb-eksik { font-size:20px } .eb-bosluk { display:inline-block; min-width:70px; border-bottom:3px dashed #e8590c; font-size:34px; color:#e8590c; text-align:center; line-height:1.6 }
+.eb-yerlesti { color:var(--ok) }
+.eb-tebrik { font-weight:700; font-size:17px } .eb-tebrik .tr { display:block; color:var(--tr); font-weight:600 }
+.eb-hoca-acik { color:var(--ok); font-weight:700 }
+.eb-satir-ar { font-size:1.35em; line-height:1 }
+.eb-tk-bas .eb-harfdizi { grid-row:auto; font-size:22px; line-height:1.7 }
