@@ -112,6 +112,16 @@ Kurulum ya da derleme yok. `index.html` dosyasını tarayıcıda açmak yeter.
 
 `#/elifba`: Elif-Ba'daki çocuklar için, haftalara bağlı değil. Ana sayfada turuncu "Elif-Ba" şeridi.
 
+**Ders yolu** (`#/elifba`): Diyanet'in Elif-Ba sırasıyla numaralı dersler. Bir dersin oyununda 2 yıldız alınca sıradaki açılır (hoca koduyla hepsi açık). Liste `js/dersler.js` içinde `EB_YOL`.
+
+1. Harfler (`#/elifba/harfler`, harf tablosu; biter: "Dinle ve bul"da 2 yıldız) · 2. Yazmak (5 harf en az 2 yıldızla) · 3. Harekeler · 4. Hece okuma · 5. Cezm · 6. Şedde · 7. Tenvin · 8. Med harfleri · 9–13 yakında (çeker ve âsar; okunmayan elif ve elif-lâm; zamir ve Lafzatullah; hurûf-ı mukattaa; Fâtiha).
+
+- **Şedde** (`#/elifba/sedde`): şeddeli harf iki kere okunur, her kelimede açılımı (بِّ = بْ + بِ). Oyun "Şeddeli harfi bul".
+- **Tenvin** (`#/elifba/tenvin`): iki üstün, iki esre, iki ötre kartları ve örnekleri; iki üstünden sonraki elif okunmaz. Oyun "Hangi tenvin?".
+- **Med harfleri** (`#/elifba/med`): üstün+elif, ötre+vav, esre+ye, 1 elif uzatılır; mushaftaki dik esre (âsar) notu. Oyun "Med harfini bul".
+- 6–8. derslerin kelimeleri Diyanet mushafının yazımıyla (`kuran/` verisi), âyet ortasından; sesleri Quran.com'un kelime kaydı. Rozetler: Şedde avcısı, Tenvin ustası, Uzun nefes.
+- Yeni ders: `elifba/dersler.js`'ye kelimeler, `EB_YOL`'da `yakinda` kaldırılır, `EB_KONU`'ya anlatım ve oyun türü (`bul` ya da `sec`).
+
 - **Harf tablosu:** 29 harf (lamelif dahil), sağdan sola. Dokununca adını söyler ve altta bir pencere açılır: harfin dört yazılışı (tek başına, başta, ortada, sonda), "Dinle", "Yaz".
 - **Parmakla yaz** (`#/elifba/yaz/cim`): harfin silik hâlinin üstünden parmakla geçilir; "Bitti" deyince harfin ne kadarının kaplandığı ve çizginin harfin dışına ne kadar taştığı ölçülür, 0–3 yıldız.
 - **Dinle ve bul** (`#/elifba/dinle`): 10 tur; harfin adı söylenir, 3 harften doğrusu seçilir (biri benzer şekilli harf).
