@@ -110,6 +110,8 @@ Kurulum ya da derleme yok. `index.html` dosyasını tarayıcıda açmak yeter.
 
 ## Elif-Ba
 
+`#/ozet`: **Haftaların özeti.** Seçili yaş grubunun açık haftaları (yeniden eskiye), her haftanın konuları için özet maddeleri (ders dosyasındaki `ozet` bloklarından kendiliğinden çıkar; hikâye konularında `ders` satırları). Haftalar açılır-kapanır, en yenisi açık gelir. Karışık 10 soruluk test ve Yazdır düğmesi (yazdırırken hepsi açılır). Ana sayfada birden fazla açık hafta varsa lacivert "Haftaların özeti" kutusu çıkar. Kilitli haftalar yalnız hoca modunda görünür.
+
 `#/elifba`: Elif-Ba'daki çocuklar için, haftalara bağlı değil. Ana sayfada turuncu "Elif-Ba" şeridi.
 
 **Ders yolu** (`#/elifba`): Diyanet'in Elif-Ba sırasıyla numaralı dersler. Bir dersin oyununda 2 yıldız alınca sıradaki açılır (hoca koduyla hepsi açık). Liste `js/dersler.js` içinde `EB_YOL`.

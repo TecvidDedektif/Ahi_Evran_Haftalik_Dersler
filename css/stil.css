@@ -1387,3 +1387,32 @@ button.kr-dugme { width:100%; border:0; font-family:var(--f); cursor:pointer; li
 .eb-hoca-acik { color:var(--ok); font-weight:700 }
 .eb-satir-ar { font-size:1.35em; line-height:1 }
 .eb-tk-bas .eb-harfdizi { grid-row:auto; font-size:22px; line-height:1.7 }
+
+/* ---------- Tüm haftaların özeti (#/ozet) ---------- */
+.kapi-lacivert { --k:#3b4fb8 } :root[data-theme="dark"] .kapi-lacivert { --k:#8ea0ff } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kapi-lacivert { --k:#8ea0ff } }
+.ozet-ust { display:flex; justify-content:space-between; align-items:center; gap:10px; font-weight:700; margin:0 0 10px } .ozet-ust small { display:block; font-weight:600; color:var(--tr) }
+.ozet-ust .dugme { padding:8px 14px }
+.ozet-test-git { margin:0 0 16px } .ozet-test-git .dugme { width:100% }
+.ozet-hafta { background:var(--kart); border:1px solid var(--cizgi); border-radius:18px; padding:4px 14px 10px; margin-bottom:14px }
+.ozet-hafta-bas { display:flex; align-items:baseline; gap:10px; padding:10px 0 8px; border-bottom:2px solid var(--cizgi); color:var(--metin); text-decoration:none }
+.ozet-hafta-bas b { font-family:var(--f-bas); font-size:21px; font-weight:800 } .ozet-hafta-bas small { color:var(--tr); font-weight:600; flex:1 } .ozet-hafta-bas span { font-size:22px; color:var(--soluk) }
+.ozet-konu { border-left:5px solid var(--renk); padding:2px 0 2px 12px; margin:12px 0 }
+.ozet-konu h3 { margin:0 0 4px; font-size:17px; line-height:1.25 } .ozet-konu h3 a { color:var(--metin); text-decoration:none } .ozet-konu h3 small { display:block; font-size:14px; font-weight:600; color:var(--tr) }
+.ozet-alt { margin:6px 0 2px; font-weight:700; font-size:14px; color:var(--renk) } .ozet-alt .tr { margin-left:6px; font-weight:600; color:var(--tr) }
+.ozet-konu ul { margin:0; padding-left:18px } .ozet-konu li { margin:3px 0; font-size:15px; line-height:1.4 } .ozet-konu li .tr { display:block; color:var(--tr); font-size:14px }
+.ozet-konu li:has(.ozet-simge) { list-style:none; margin-left:-18px; display:flex; gap:6px } .ozet-simge { flex:none }
+@media print {
+  .ozet-ust .dugme, .ozet-test-git, .ozet-test, .hoca-serit { display:none !important }
+  .ozet-hafta { break-inside:avoid; border-color:#999; background:#fff } .ozet-konu { break-inside:avoid }
+  .ozet-sayfa h1, .ozet-konu h3 a, .ozet-hafta-bas { color:#000 }
+}
+.ozet-sayfa h1 .tr { display:block }
+.ozet-hafta > summary { list-style:none; cursor:pointer } .ozet-hafta > summary::-webkit-details-marker { display:none }
+.ozet-hafta:not([open]) > summary { border-bottom:0 }
+.ozet-ok { transition:transform .2s } .ozet-hafta[open] .ozet-ok { transform:rotate(90deg) }
+.ozet-konular { display:block; color:var(--soluk); font-weight:600; font-size:13px; margin-top:2px }
+.ozet-derse { margin:8px 0 0; font-weight:700 } .ozet-derse a { color:var(--kuran) } .ozet-derse .tr { margin-left:6px; color:var(--tr); font-weight:600 }
+@media print { .ozet-derse, .ozet-ok { display:none } }
+.ozet-hafta > summary.ozet-hafta-bas { font-size:16px; font-weight:400; padding:10px 0 8px; display:flex; align-items:flex-start }
+.ozet-hafta-bas > small { font-size:14px; line-height:1.4 } .ozet-hafta-bas .ozet-konular { font-size:13px; color:var(--soluk) }
+.ozet-hafta-bas .ozet-ok { font-size:22px; line-height:1 }

@@ -13,6 +13,7 @@
      #/hafta-10/odev       haftanın ödevleri: ezber, tecvid avı, haftanın testi, hayatta uygula
      #/canli               canlı yarış: hoca büyük ekranda açar, çocuklar kod ve adla katılır
      #/rozetler            kazanılan ve kazanılacak rozetler
+     #/ozet                tüm haftaların özeti (açık haftalar) + karışık tekrar testi; yazdırılabilir
      #/sinif               sınıf tablosu ve gelişim: sadece giriş yapan çocuklar ve hoca (çocuk ekleme, ezber onayı)
      #/tecvid              tecvid bölümü: bütün kurallar
      #/tecvid/ariz         bir kural
@@ -4323,6 +4324,75 @@ window.DERS = {
     oyun();
   }
 
+
+  // =========================================================
+  // TÜM HAFTALARIN ÖZETİ (#/ozet)
+  // Seçili yaş grubunun açık haftaları, en yeniden eskiye. Her konudan: ilk "ozet" bloğunun başlığı ve
+  // ilk iki maddesi (+ varsa ikinci özet bloğunun başlığı ve ilk maddesi); özet bloğu yoksa hikâyelerin
+  // "ders" cümleleri. Veri eklemeye gerek yok: yeni hafta açılınca kendiliğinden gelir.
+  // Altta bütün açık haftalardan karışık 10 soruluk tekrar testi. "Yazdır" ile kâğıda.
+  // =========================================================
+  function ozetHaftalari() { return grupHaftalari().map(function (id) { return D.haftalar[id]; }).filter(function (h) { return h && !kilitli(h); }); }
+  function ozetKisalt(t) {                               // uzun maddede ilk cümle
+    t = String(t || '');
+    if (t.length <= 120) return t;
+    var m = t.match(/^.{30,}?[.!?](\s|$)/);
+    return m ? m[0].trim() : t.slice(0, 117) + '…';
+  }
+  function ozetBasligi(b) { var x = b.baslik || {}; return { nl: (x.nl || '').replace(/:\s*$/, ''), tr: (x.tr || '').replace(/:\s*$/, '') }; }
+  function konuOzeti(k) {
+    var oz = k.bloklar.filter(function (b) { return b.tur === 'ozet' && b.maddeler && b.maddeler.length; }), l = [];
+    if (oz.length) {
+      oz.slice(0, 2).forEach(function (b, i) {
+        l.push({ baslik: ozetBasligi(b), maddeler: b.maddeler.slice(0, i ? 1 : 2) });
+      });
+    } else {
+      var dersler = [];
+      k.bloklar.forEach(function (b) {
+        if (b.tur === 'sohbet' && b.adimlar) b.adimlar.forEach(function (a) { if (a.ders && dersler.length < 2) dersler.push({ nl: a.nl, tr: a.tr, simge: b.simge }); });
+      });
+      if (dersler.length) l.push({ baslik: null, maddeler: dersler });
+    }
+    return l;
+  }
+  function ozetSayfasi() {
+    document.title = 'Alle weken kort · Ahi Evran Camii';
+    ustGeri('#/', 'Start', 'Ana sayfa', 'Alle weken kort', 'Haftaların özeti');
+    var hl = ozetHaftalari().slice().reverse(), g = grupSecili();
+    var sorular = []; hl.forEach(function (h) { sorular = sorular.concat(haftaSorulari(h)); });
+    govde.innerHTML = '<div class="ozet-sayfa"><h1>Alle weken kort<span class="tr" lang="tr">Bütün haftaların özeti</span></h1>' +
+      '<p class="giris">Wat hebben we tot nu toe geleerd? Per week de belangrijkste punten. Tik op een week om hem open te klappen. ' +
+      '<span class="tr" lang="tr">Şimdiye kadar neler öğrendik? Her haftanın en önemli noktaları. Açmak için haftaya dokun.</span></p>' +
+      '<p class="ozet-ust"><span>' + esc(g.ad.nl) + ' · ' + hl.length + ' weken<small class="tr" lang="tr">' + esc(g.ad.tr) + ' · ' + hl.length + ' hafta</small></span>' +
+      '<button type="button" class="dugme ozet-yazdir">🖨 Afdrukken<small>Yazdır</small></button></p>' +
+      (sorular.length ? '<p class="ozet-test-git"><a class="dugme ana" href="#ozet-test">Test jezelf: 10 vragen ›<small>Kendini dene: 10 soru</small></a></p>' : '') +
+      (hl.length ? hl.map(function (h, hi) {
+        var t = acilisi(h);
+        return '<details class="ozet-hafta"' + (hi === 0 ? ' open' : '') + '><summary class="ozet-hafta-bas"><b>Week ' + esc(h.no) + '</b><small class="tr" lang="tr">' + esc(h.no) + '. hafta' +
+          (t ? ' · ' + new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Amsterdam', day: 'numeric', month: 'long' }).format(new Date(t)) : '') +
+          '<span class="ozet-konular">' + h.konular.map(function (k) { return esc(tr(k.kisa) || tr(k.ad)); }).join(' · ') + '</span></small><span class="ozet-ok" aria-hidden="true">›</span></summary>' +
+          '<p class="ozet-derse"><a href="#/' + esc(h.id) + '">Naar de les van week ' + esc(h.no) + ' ›<span class="tr" lang="tr">' + esc(h.no) + '. haftanın dersine git</span></a></p>' +
+          h.konular.map(function (k) {
+            return '<div class="ozet-konu renk-' + esc(k.renk || 'kuran') + '"><h3><a href="#/' + esc(h.id) + '/' + esc(k.id) + '">' + esc(nl(k.ad)) + '</a><small class="tr" lang="tr">' + esc(tr(k.ad)) + '</small></h3>' +
+              konuOzeti(k).map(function (o) {
+                return (o.baslik && (o.baslik.nl || o.baslik.tr) ? '<p class="ozet-alt">' + esc(o.baslik.nl) + '<span class="tr" lang="tr">' + esc(o.baslik.tr) + '</span></p>' : '') +
+                  '<ul>' + o.maddeler.map(function (m) {
+                    return '<li>' + (m.simge ? '<span class="ozet-simge" aria-hidden="true">' + m.simge + '</span>' : '') + '<span>' + esc(ozetKisalt(m.nl)) + '<span class="tr" lang="tr">' + esc(ozetKisalt(m.tr)) + '</span></span></li>';
+                  }).join('') + '</ul>';
+              }).join('') + '</div>';
+          }).join('') + '</details>';
+      }).join('') : '<p class="not">Nog geen weken open. <span class="tr" lang="tr">Henüz açık hafta yok.</span></p>') +
+      (sorular.length ? '<section class="blok oyun ozet-test" id="ozet-test"><h3>Herhaling: vragen uit alle weken<small class="tr" lang="tr">Tekrar: bütün haftalardan sorular</small></h3><div class="oyun-ic"></div></section>' : '') +
+      '</div>';
+    function hepsiniAc() { govde.querySelectorAll('.ozet-hafta').forEach(function (d) { d.open = true; }); }
+    govde.querySelector('.ozet-yazdir').addEventListener('click', function () { hepsiniAc(); window.print(); });
+    window.addEventListener('beforeprint', hepsiniAc); temizlik.push(function () { window.removeEventListener('beforeprint', hepsiniAc); });
+    var git = govde.querySelector('.ozet-test-git a');
+    if (git) git.addEventListener('click', function (e) { e.preventDefault(); govde.querySelector('#ozet-test').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    var te = govde.querySelector('.ozet-test');
+    if (te) quizKur(te, { sorular: sorular, goster: Math.min(10, sorular.length) }, {});
+  }
+
   // =========================================================
   // HOCALAR İÇİN (#/hocalar): siteyi derste nasıl kullanacakları. Hoca kodu burada yazılmaz.
   // =========================================================
@@ -4477,6 +4547,7 @@ window.DERS = {
     tecvid: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12c2-4 4-4 6 0s4 4 6 0 4-4 4-4"/><path d="M4 18h16"/></svg>',
     canli: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4M3.5 3.5a12 12 0 0 0 0 17M20.5 3.5a12 12 0 0 1 0 17"/></svg>',
     elifba: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M12 14c0 3 2 5 5 5s4-2 4-4-2-3-4-3h-5"/></svg>',
+    ozet: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
     rozet: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>',
   };
 
@@ -4954,6 +5025,7 @@ window.DERS = {
       kapi('#/canli', IKON.canli, 'kirmizi', 'Live wedstrijd', 'Canlı yarış', ''),
       harfListe().length ? kapi('#/elifba', IKON.elifba, 'turuncu', 'Elif-Ba', 'Kur’an okumayı öğren', ebSimdiki() ? 'Les ' + ebSimdiki().no + ' · ' + ebSimdiki().no + '. ders' : '✓') : '',
       kapi('#/rozetler', IKON.rozet, 'sari', 'Badges', 'Rozetlerim', rzN + ' / ' + ROZETLER.length),
+      ozetHaftalari().length > 1 ? kapi('#/ozet', IKON.ozet, 'lacivert', 'Alle weken kort', 'Haftaların özeti', ozetHaftalari().length + ' weken · hafta') : '',
     ];
     return '<nav class="kapilar" aria-label="Snel naar · Hızlı geçiş">' + l.join('') + '</nav>';
   }
@@ -5133,6 +5205,7 @@ window.DERS = {
     }
     else if (p[1] === 'canli') { acik = null; kalemGoster(false); canliSayfasi(); }
     else if (p[1] === 'rozetler') { acik = null; kalemGoster(false); rozetSayfasi(); }
+    else if (p[1] === 'ozet') { acik = null; kalemGoster(false); ozetSayfasi(); }
     else if (p[1] === 'sinif') { acik = null; kalemGoster(false); sinifSayfasi(); }
     else if (p[1] === 'ezber') { acik = null; kalemGoster(false); ezberSayfasi(p[2], p[3]); }
     else if (p[1] === 'elifba') { acik = null; kalemGoster(false); elifbaSayfasi(p[2], p[3]); }
