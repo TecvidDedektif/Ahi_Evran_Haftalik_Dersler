@@ -112,6 +112,8 @@ Kurulum ya da derleme yok. `index.html` dosyasını tarayıcıda açmak yeter.
 
 `#/ozet`: **Haftaların özeti.** Seçili yaş grubunun açık haftaları (yeniden eskiye), her haftanın konuları için özet maddeleri (ders dosyasındaki `ozet` bloklarından kendiliğinden çıkar; hikâye konularında `ders` satırları). Haftalar açılır-kapanır, en yenisi açık gelir. Karışık 10 soruluk test ve Yazdır düğmesi (yazdırırken hepsi açılır). Ana sayfada birden fazla açık hafta varsa lacivert "Haftaların özeti" kutusu çıkar. Kilitli haftalar yalnız hoca modunda görünür.
 
+`davet/`: **3 Ocak sabah namazı davet sayfası** (ayrı sayfa, siteden bağımsız). Geri sayım, 3 soru (her doğruda gökyüzü aydınlanır), hadisin tamamı (Müslim 632), program kartı, yol tarifi, takvime ekle (.ics, 1 saat önce hatırlatır), "Ben de geliyorum" sayacı (Firestore `davetler/sabah-2027-01-03`, isimsiz, telefon başına bir kez), WhatsApp paylaşımı ve davet videosu. Sayacın çalışması için `firestore.rules` Firebase'de yayınlanmış olmalı; yayınlanmadıysa sayaç gizlenir, sayfa yine çalışır.
+
 `#/elifba`: Elif-Ba'daki çocuklar için, haftalara bağlı değil. Ana sayfada turuncu "Elif-Ba" şeridi.
 
 **Ders yolu** (`#/elifba`): Diyanet'in Elif-Ba sırasıyla numaralı dersler. Bir dersin oyununda 2 yıldız alınca sıradaki açılır (hoca koduyla hepsi açık). Liste `js/dersler.js` içinde `EB_YOL`.

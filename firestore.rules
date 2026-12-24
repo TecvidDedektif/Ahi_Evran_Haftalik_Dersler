@@ -407,5 +407,16 @@ service cloud.firestore {
       allow create: if sekil() && katiliyor();
       allow update: if sekil() && cevapliyor();
     }
+
+    // davetler/<etkinlik>: davet sayfalarının "Ben de geliyorum" sayacı (davet/). İsim yok, sadece sayı.
+    // Herkes okur; herkes sadece 1 artırabilir (azaltamaz, silemez). Silmeyi/düzeltmeyi hoca yapar.
+    match /davetler/{id} {
+      allow get: if id.matches('sabah-[0-9]{4}-[0-9]{2}-[0-9]{2}');
+      allow create: if id.matches('sabah-[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && request.resource.data.keys().hasOnly(['sayi']) && request.resource.data.sayi == 1;
+      allow update: if request.resource.data.keys().hasOnly(['sayi'])
+        && request.resource.data.sayi == resource.data.sayi + 1;
+      allow delete: if hoca();
+    }
   }
 }
